@@ -6,7 +6,7 @@
   "phase": "live",
   "displayWeek": 12,
   "lastCompletedWeek": 11,
-  "lastUpdated": "2026-11-29T21:06:08.130Z",
+  "lastUpdated": "2026-11-29T21:16:11.886Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -369,11 +369,11 @@
   },
   "liveDetails": {
     "0001": {
-      "doneScore": 64.48,
-      "liveScore": 29.75,
+      "doneScore": 89.18,
+      "liveScore": 5.05,
       "ytp": 4,
-      "inGame": 3,
-      "finished": 5,
+      "inGame": 1,
+      "finished": 7,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -405,17 +405,17 @@
       "emptySlots": 0
     },
     "0005": {
-      "doneScore": 93.85,
-      "liveScore": 93.05,
+      "doneScore": 156.3,
+      "liveScore": 35.7,
       "ytp": 3,
-      "inGame": 4,
-      "finished": 5,
+      "inGame": 2,
+      "finished": 7,
       "byeStarters": 0,
       "emptySlots": 0
     },
     "0006": {
       "doneScore": 89.19,
-      "liveScore": 11.29,
+      "liveScore": 13.89,
       "ytp": 3,
       "inGame": 3,
       "finished": 6,
@@ -450,11 +450,11 @@
       "emptySlots": 0
     },
     "0010": {
-      "doneScore": 76.27,
-      "liveScore": 32.8,
+      "doneScore": 86.82,
+      "liveScore": 22.85,
       "ytp": 2,
-      "inGame": 4,
-      "finished": 6,
+      "inGame": 3,
+      "finished": 7,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -469,7 +469,7 @@
     },
     "0012": {
       "doneScore": 195.24,
-      "liveScore": 0,
+      "liveScore": 4,
       "ytp": 1,
       "inGame": 1,
       "finished": 10,
@@ -505,7 +505,7 @@
     },
     "0016": {
       "doneScore": 71.32,
-      "liveScore": 9.45,
+      "liveScore": 10.7,
       "ytp": 5,
       "inGame": 1,
       "finished": 6,
@@ -559,7 +559,7 @@
     },
     "0022": {
       "doneScore": 97.27,
-      "liveScore": 53.37,
+      "liveScore": 54.63,
       "ytp": 2,
       "inGame": 3,
       "finished": 7,
@@ -577,7 +577,7 @@
     },
     "0024": {
       "doneScore": 155.43,
-      "liveScore": 14.6,
+      "liveScore": 22.2,
       "ytp": 2,
       "inGame": 1,
       "finished": 9,
