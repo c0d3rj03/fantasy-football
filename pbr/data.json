@@ -6980,9 +6980,9 @@
       "played": false,
       "live": {
         "games_total": 16,
-        "games_final": 14,
-        "games_in_progress": 1,
-        "updated": "2026-11-30T04:45:39.510Z"
+        "games_final": 15,
+        "games_in_progress": 0,
+        "updated": "2026-11-30T05:05:40.171Z"
       },
       "active_divisions": {
         "0002": "00",
