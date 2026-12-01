@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-11-29T17:51:35.404Z",
+  "last_updated": "2026-12-01T17:51:37.782Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -132,9 +132,9 @@
       "start": 0,
       "trades": 0,
       "waivers": 1,
-      "promotions": 0,
+      "promotions": 3,
       "adjustments": 0,
-      "total": 1,
+      "total": 4,
       "by_period": {
         "Offseason": {
           "trades": 0,
@@ -157,7 +157,7 @@
         "Q3": {
           "trades": 0,
           "waivers": 0,
-          "promotions": 0,
+          "promotions": 3,
           "adjustments": 0
         },
         "Post": {
@@ -296,9 +296,9 @@
       "start": 15,
       "trades": 26,
       "waivers": 0,
-      "promotions": 0,
+      "promotions": 5,
       "adjustments": 0,
-      "total": 41,
+      "total": 46,
       "by_period": {
         "Offseason": {
           "trades": 22,
@@ -321,7 +321,7 @@
         "Q3": {
           "trades": 0,
           "waivers": 0,
-          "promotions": 0,
+          "promotions": 5,
           "adjustments": 0
         },
         "Post": {
@@ -2250,6 +2250,24 @@
       "from": "Lower",
       "to": "Middle",
       "tokens": 3
+    },
+    {
+      "quarter": 3,
+      "period": "Q3",
+      "franchise": "0003",
+      "name": "Shankly's Ghost",
+      "from": "Middle",
+      "to": "Upper",
+      "tokens": 3
+    },
+    {
+      "quarter": 3,
+      "period": "Q3",
+      "franchise": "0007",
+      "name": "Norsemen",
+      "from": "Lower",
+      "to": "Middle",
+      "tokens": 5
     }
   ],
   "adjustments": [],
@@ -2284,8 +2302,8 @@
       "division": "Upper",
       "round": 3,
       "year": "2027",
-      "franchise": null,
-      "name": null,
+      "franchise": "0012",
+      "name": "2 Roops, 1 Silva",
       "owned_picks": []
     },
     {
@@ -2294,9 +2312,12 @@
       "division": "Middle",
       "round": 3,
       "year": "2027",
-      "franchise": null,
-      "name": null,
-      "owned_picks": []
+      "franchise": "0005",
+      "name": "Peaky Fookin Blinders",
+      "owned_picks": [
+        "2027 R3 (from The Two Tones)",
+        "2027 R3 (from BattleBots)"
+      ]
     }
   ],
   "token_draw": {
