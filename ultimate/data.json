@@ -6,7 +6,7 @@
   "phase": "results",
   "displayWeek": 12,
   "lastCompletedWeek": 12,
-  "lastUpdated": "2026-12-01T05:36:09.016Z",
+  "lastUpdated": "2026-12-01T10:27:50.825Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -685,6 +685,12 @@
       "rollingScore": 292.62,
       "singleScore": 152.26,
       "franchiseName": "The Headless Horsemen"
+    },
+    "0006": {
+      "eliminatedWeek": 12,
+      "rollingScore": 310.53,
+      "singleScore": 162.68,
+      "franchiseName": "The Crushers"
     }
   },
   "weeklyWinners": {
@@ -786,8 +792,17 @@
         "type": "cash",
         "amount": 30
       }
+    },
+    "12": {
+      "franchiseId": "0005",
+      "franchiseName": "Team David H",
+      "score": 248.85,
+      "prize": {
+        "type": "cash",
+        "amount": 30
+      }
     }
   },
-  "fetchMode": "live",
+  "fetchMode": "full",
   "gamesInProgress": 0
 }
