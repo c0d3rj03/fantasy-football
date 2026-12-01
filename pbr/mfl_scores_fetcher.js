@@ -410,6 +410,8 @@ async function main() {
     console.warn('⚠️ Could not build the postseason block:', e.message);
     if (oldData?.postseason) leagueData.postseason = oldData.postseason;
   }
+  // Postseason recaps (generate_post.js, Weeks 13-17) live in postseason.recaps; keep them.
+  if (leagueData.postseason && oldData?.postseason?.recaps) leagueData.postseason.recaps = oldData.postseason.recaps;
 
   // Keep the old live 'updated' time when nothing else about that week changed, so a quiet day commits nothing.
   Object.entries(leagueData.weekly_data).forEach(([w, obj]) => {

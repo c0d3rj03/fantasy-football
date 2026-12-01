@@ -44,8 +44,8 @@ function stripMentions(text) {
 const DASHBOARD_URL = 'https://c0d3rj03.github.io/fantasy-football/pbr/';
 
 // Posts to #officialcomms open with @channel (so everyone gets notified) and a dashboard link line.
-function withChannelHeader(text, linkLabel = 'Results & standings on the PBR dashboard') {
-  return `<!channel>\n<${DASHBOARD_URL}|📊 ${linkLabel}>\n\n${text}`;
+function withChannelHeader(text, linkLabel = 'Results & standings on the PBR dashboard', url = DASHBOARD_URL) {
+  return `<!channel>\n<${url}|📊 ${linkLabel}>\n\n${text}`;
 }
 
 // Removes that header again (for text pulled back from Slack into data.json).

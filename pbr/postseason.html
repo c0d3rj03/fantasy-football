@@ -102,6 +102,12 @@
       <div id="divisions" class="space-y-4"></div>
     </section>
 
+    <!-- 3. Weekly recaps (generate_post.js saves them to postseason.recaps) -->
+    <section id="recaps-section" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+      <h2 class="text-base font-black text-amber-400 flex items-center gap-2 border-b border-slate-800 pb-3"><span>🎙️</span> Gemmy &amp; Claudine Recaps</h2>
+      <div id="recaps" class="space-y-2"></div>
+    </section>
+
     <p class="text-center text-[11px] text-slate-500">MFL League 63213 · Scores update daily at 2:00 AM PT, and every 10 minutes while games are on · <span id="updated"></span></p>
   </main>
 
@@ -151,6 +157,7 @@
       renderLegend(ps);
       renderTimeline(ps);
       renderDivisions(ps);
+      renderRecaps(ps);
       const live = data.weekly_data?.[ps.as_of_week]?.live?.updated;
       document.getElementById('updated').textContent = live ? 'Last update ' + new Date(live).toLocaleString() : '';
     }
@@ -330,6 +337,25 @@
           </details>
         </div>`;
       }).join('');
+    }
+
+    // Slack mrkdwn → HTML, after escaping: *bold*, _italics_, • bullets. Owner @mentions are Slack-only.
+    function recapHtml(text) {
+      return esc(String(text).replace(/\r/g, '').replace(/ ?\(<@[UW][A-Z0-9]+(\|[^>]*)?>\)|<@[UW][A-Z0-9]+(\|[^>]*)?>/g, ''))
+        .replace(/\*(.+?)\*/g, '<strong class="text-slate-100 font-bold">$1</strong>')
+        .replace(/(^|[\s(])_(.+?)_(?=[\s.,!?)]|$)/gm, '$1<em class="italic text-slate-300">$2</em>')
+        .replace(/^[•\-]\s?(.*)$/gm, '<span class="flex items-start gap-2 ml-1"><span class="text-amber-400">•</span><span>$1</span></span>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function renderRecaps(ps) {
+      const weeks = Object.keys(ps.recaps || {}).map(Number).filter(w => ps.recaps[w]).sort((a, b) => b - a);
+      document.getElementById('recaps-section').classList.toggle('hidden', weeks.length === 0);
+      document.getElementById('recaps').innerHTML = weeks.map((w, i) => `
+        <details class="rounded-xl border border-slate-800 bg-slate-950/40" ${i === 0 ? 'open' : ''}>
+          <summary class="cursor-pointer px-3 py-2 text-sm font-bold text-slate-200">Week ${w}${CUTS[w] ? ` <span class="text-[11px] font-semibold text-rose-400">· cut: ${CUTS[w]} place</span>` : ''}</summary>
+          <div class="px-3 pb-3 text-sm text-slate-300 leading-relaxed">${recapHtml(ps.recaps[w])}</div>
+        </details>`).join('');
     }
 
     // Hover / tap tooltip for bar segments.

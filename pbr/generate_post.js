@@ -20,7 +20,7 @@ const path = require('path');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const { modelCandidates } = require('./gemini_models.js');
 const { recentTransactions, nextYearFirstRoundOwners } = require('./recent_transactions.js');
-const { addMentions, withChannelHeader, teamNamesFrom } = require('./slack_mentions.js');
+const { addMentions, withChannelHeader, teamNamesFrom, DASHBOARD_URL } = require('./slack_mentions.js');
 const { postToOfficialComms } = require('./slack_post.js');
 const { parseTakes, writeClaudineReplies, assembleDuet } = require('./claudine.js');
 
@@ -97,9 +97,74 @@ async function fetchSlackBanter() {
     .map(m => `${names[m.user] || m.user || 'someone'}: ${m.text}`);
 }
 
+// Latest final week: Weeks 1-12 from weekly_data, Weeks 13-17 from postseason.final_weeks.
 function latestPlayedWeek(pbrData) {
   const played = Object.values(pbrData.weekly_data || {}).filter(w => w.played).map(w => Number(w.week));
+  played.push(...postseasonFinalWeeks(pbrData));
   return played.length ? Math.max(...played) : null;
+}
+
+const postseasonFinalWeeks = pbrData => (pbrData.postseason?.status === 'official' ? (pbrData.postseason.final_weeks || []).map(Number) : []);
+
+const ORDINAL = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th' };
+// RULES.md §6: who is cut after each postseason week, and what comes next.
+const POSTSEASON_WEEK_NOTES = {
+  13: 'Week 13: no cut. Next: after Week 14 the lowest running total in each division is eliminated (4th place).',
+  14: 'Week 14: FIRST CUT, the lowest running total in each division is out (4th place). Next: after Week 15 the lowest of the last three is out (3rd).',
+  15: 'Week 15: SECOND CUT, the lowest of the last three is out (3rd place). Two teams per division remain; Weeks 16 and 17 decide 1st and 2nd on running totals.',
+  16: 'Week 16: no cut. One week left: after Week 17 the higher running total wins each division.',
+  17: 'Week 17: FINAL. The higher running total wins each division; the other team is 2nd.'
+};
+// Next season's pick slot (every round) by postseason finish (RULES.md §6).
+const DRAFT_SLOT = { '02': { 1: 'x.01', 2: 'x.02', 3: 'x.03', 4: 'x.04' }, '01': { 1: 'x.05', 2: 'x.06', 3: 'x.07', 4: 'x.08' }, '00': { 1: 'x.12', 2: 'x.11', 3: 'x.10', 4: 'x.09' } };
+
+/**
+ * Postseason week summary (Weeks 13-17) from data.json postseason (the fetcher's guillotine):
+ * per division the live teams' week score and running total, this week's cut, who was already out.
+ * firstRoundOwners (optional): { originalFid: ownerFid } for next year's 1st-round picks.
+ */
+function buildPostseasonSummary(pbrData, weekNum, firstRoundOwners = null) {
+  const post = pbrData.postseason;
+  const round = n => (n == null ? null : Math.round(n * 100) / 100);
+  const nameOf = id => Object.values(post.divisions).flatMap(d => d.teams).find(t => t.id === id)?.name || id;
+  const weekScores = [];
+  const divisions = {};
+  for (const [code, d] of Object.entries(post.divisions)) {
+    const live = d.teams.filter(t => t.cumulative?.[weekNum] != null).sort((a, b) => b.cumulative[weekNum] - a.cumulative[weekNum]);
+    const lowest = live.length ? live[live.length - 1].cumulative[weekNum] : 0;
+    const leader = live.length ? live[0].cumulative[weekNum] : 0;
+    divisions[DIVISION_NAMES[code]] = {
+      teams: live.map(t => {
+        weekScores.push({ team: t.name, division: DIVISION_NAMES[code], score: t.scores?.[weekNum] });
+        const cut = t.out_after === weekNum;
+        const won = weekNum === 17 && t.place === 1;
+        const owner = code === '02' && firstRoundOwners ? firstRoundOwners[t.id] : null;
+        return {
+          team: t.name,
+          week_score: round(t.scores?.[weekNum]),
+          running_total: round(t.cumulative[weekNum]),
+          head_start_bonus: round(t.mfl_bonus ?? t.bonus),
+          behind_leader: round(leader - t.cumulative[weekNum]),
+          ...(cut || won ? {} : { ahead_of_last: round(t.cumulative[weekNum] - lowest) }),
+          ...(cut ? { result: `ELIMINATED this week: ${ORDINAL[t.place]} place (next year's picks: ${DRAFT_SLOT[code][t.place]})` } : {}),
+          ...(won ? { result: `WINS THE DIVISION (next year's picks: ${DRAFT_SLOT[code][1]})${code === '00' ? ', SEASON CHAMPION' : ''}` } : {}),
+          ...(owner ? { owns_own_next_year_1st: owner === t.id, ...(owner !== t.id ? { next_year_1st_owned_by: nameOf(owner) } : {}) } : {})
+        };
+      }),
+      already_out: d.teams.filter(t => t.out_after != null && t.out_after < weekNum).map(t => `${t.name}: ${ORDINAL[t.place]} (out after Week ${t.out_after})`)
+    };
+  }
+  const scored = weekScores.filter(s => s.score != null);
+  const high = scored.reduce((a, b) => (b.score > a.score ? b : a), scored[0]);
+  const low = scored.reduce((a, b) => (b.score < a.score ? b : a), scored[0]);
+  return {
+    week: weekNum,
+    postseason: true,
+    this_week: POSTSEASON_WEEK_NOTES[weekNum],
+    week_high_score: high ? { team: high.team, division: high.division, score: round(high.score) } : null,
+    week_low_score: low ? { team: low.team, division: low.division, score: round(low.score) } : null,
+    divisions
+  };
 }
 
 // Weeks 9-11: the last quarter before the postseason, where each division's stakes differ (see buildPrompt).
@@ -213,17 +278,31 @@ function buildWeekSummary(pbrData, weekNum, firstRoundOwners = null) {
     }
   }
 
-  // Weeks 4/8/12: the fetcher has already applied P&R to next week's divisions.
-  if (weekNum % 4 === 0 && next) {
+  // Weeks 4/8/12: the fetcher's P&R for this quarter (Week 12 has no next week to compare with).
+  const pr = pbrData.promotion_relegation?.[String(w.quarter)];
+  if (weekNum % 4 === 0 && pr) {
+    const up = { '01': '00', '02': '01' };
+    const down = { '00': '01', '01': '02' };
+    summary.promotion_relegation = [
+      ...Object.entries(pr.promoted || {}).map(([div, id]) => `${nameOf(id)}: ${DIVISION_NAMES[div]} -> ${DIVISION_NAMES[up[div]]} (PROMOTED)`),
+      ...Object.entries(pr.relegated || {}).map(([div, id]) => `${nameOf(id)}: ${DIVISION_NAMES[div]} -> ${DIVISION_NAMES[down[div]]} (RELEGATED)`)
+    ];
+  } else if (weekNum % 4 === 0 && next) {
     const moves = [];
     Object.entries(next.active_divisions).forEach(([id, div]) => {
       const before = w.active_divisions[id];
-      if (before !== div) {
-        const name = allScores.find(t => t.id === id)?.name || id;
-        moves.push(`${name}: ${DIVISION_NAMES[before]} -> ${DIVISION_NAMES[div]} (${div < before ? 'PROMOTED' : 'RELEGATED'})`);
-      }
+      if (before !== div) moves.push(`${nameOf(id)}: ${DIVISION_NAMES[before]} -> ${DIVISION_NAMES[div]} (${div < before ? 'PROMOTED' : 'RELEGATED'})`);
     });
     summary.promotion_relegation = moves;
+  }
+
+  // Week 12: the postseason divisions and each team's Week 13 head start.
+  const post = pbrData.postseason;
+  if (weekNum === 12 && post?.status === 'official') {
+    summary.postseason_divisions = Object.fromEntries(Object.entries(post.divisions).map(([code, d]) => [
+      DIVISION_NAMES[code],
+      d.teams.map(t => ({ team: t.name, week_13_head_start_bonus: round(t.mfl_bonus ?? t.bonus), season_avg: t.avg }))
+    ]));
   }
   return summary;
 }
@@ -251,6 +330,16 @@ async function fetchFirstRoundOwners() {
 // What this week is about, for Gemmy's instructions.
 function weekFocus(summary) {
   const { week, quarter, week_of_quarter } = summary;
+  if (summary.postseason) {
+    return {
+      13: 'Week 13 opens the postseason guillotine. Nobody is cut yet, but the head-start bonuses are in: who used theirs, who already trails, and who is closest to the chopping block before the first cut after Week 14 (ahead_of_last).',
+      14: 'Week 14 is the FIRST CUT. Lead with the three teams eliminated (4th place in each division): roast them, and name who survived by a hair (smallest ahead_of_last).',
+      15: 'Week 15 is the SECOND CUT. Lead with the three teams eliminated (3rd place), then set up the two-team, two-week finals in each division: the gap to make up (behind_leader).',
+      16: 'Week 16: no cut, one week left. Frame each division\'s final as a chase: the gap the trailing team must make up in Week 17 (behind_leader).',
+      17: 'Week 17 is the FINAL. Crown the Season Champion (Upper Division winner, $200; runner-up $50), the Middle and Lower Division winners (the Lower winner gets next year\'s 1.01 if it owns its own 1st), and console the runners-up.'
+    }[week] || `Week ${week} of the postseason guillotine.`;
+  }
+  if (week === 12) return 'This is Week 12, the END of the regular season. Final Promotion & Relegation is the headline: celebrate the promoted division winners and roast the relegated teams (relegation is decided by lowest Potential Points, i.e. the shallowest, thinnest roster). These moves set the POSTSEASON divisions (postseason_divisions in the data): tease the Weeks 13-17 guillotine in each division, who got the biggest head start (week_13_head_start_bonus), and that the Upper Division plays for the Season Champion title.';
   if (week_of_quarter === 4) return `This is Week ${week}, the END of Quarter ${quarter}. Promotion & Relegation is the headline: celebrate the promoted division winners and roast the relegated teams (relegation is decided by lowest Potential Points, i.e. the shallowest, thinnest roster).`;
   if (isFinalQuarterStretch(quarter, week_of_quarter)) return `Week ${week} is in Quarter 3, the LAST quarter before the postseason${week_of_quarter === 1 ? ' (VP reset to 0 this week)' : ''}. The divisions teams finish in after Week 12 are the divisions they play the postseason in, so each division has different stakes. Build each division's part around ITS stakes (see FINAL-QUARTER STAKES), using final_quarter_stakes in the data.`;
   if (week_of_quarter >= 2) return `Week ${week} is past the halfway mark of Quarter ${quarter}. Turn up the heat on relegation candidates: the lowest Potential Points in the Upper and Middle divisions, and who is chasing promotion in Middle and Lower.`;
@@ -273,6 +362,33 @@ function leagueContext(summary, banter, transactions = []) {
       : '- Week 12 decides it all, so frame this week as building toward that.'
   ] : [];
 
+  // Weeks 12-17: how the postseason works (RULES.md §6).
+  const postseasonRules = week >= 12 ? [
+    '',
+    'POSTSEASON (Weeks 13-17):',
+    '- Every team plays on, inside its post-Week-12 division. No head-to-head games (MFL shows matchups only to put teams side by side; their W/L means nothing). Each team\'s weekly scores ADD UP into a running total.',
+    '- Week 13 starts with a head-start bonus from the regular season: Upper Division teams above the division\'s average PF get 5x the difference (rewards the best teams); Middle and Lower Division teams get 5x how far their average PP was below the division\'s best (a catch-up for weaker rosters).',
+    '- The guillotine: after Week 14 the lowest running total in each division is eliminated (4th place), after Week 15 the next lowest (3rd). Weeks 16 and 17 decide 1st and 2nd between the last two.',
+    '- Upper Division winner = Season Champion ($200), runner-up $50.',
+    '- Next season\'s draft slot in every round comes from the finish: Lower 1st-4th = x.01-x.04, Middle 1st-4th = x.05-x.08, Upper 1st-4th = x.12, x.11, x.10, x.09. So a Lower Division title is the 1.01 (worth it only if the team owns its own 1st).'
+  ] : [];
+
+  if (summary.postseason) {
+    return [
+      'LEAGUE RULES:',
+      '- 12 teams in 3 divisions of 4 (Upper, Middle, Lower). Superflex, 10 starters. Dynasty league.',
+      ...postseasonRules,
+      '',
+      `POSTSEASON WEEK ${week} DATA: ${JSON.stringify(summary)}`,
+      '',
+      `RECENT TRANSACTIONS (MFL, last ${BANTER_DAYS} days; trades first, then waiver claims with FAAB bids, free-agent moves, IR moves; newest first in each):`,
+      transactions.length ? transactions.join('\n') : '(no transactions this week)',
+      '',
+      `SLACK BANTER (last ${BANTER_DAYS} days, newest first):`,
+      banter.length ? banter.join('\n') : '(quiet week, nobody said anything)'
+    ].join('\n');
+  }
+
   return [
     'LEAGUE RULES:',
     '- 12 teams in 3 divisions of 4 (Upper, Middle, Lower). Superflex, 10 starters.',
@@ -282,6 +398,7 @@ function leagueContext(summary, banter, transactions = []) {
     '- Potential Points (PP) is what the best possible lineup from the whole roster would have scored. Low PP means a shallow roster with no depth (injuries and bye weeks drag it down too). It has NOTHING to do with how well a manager set the lineup, so never blame low PP or relegation on bad lineup decisions. Lineup blunders are bench_points_left (potential minus actual score), a separate thing.',
     '- Weekly high score wins $10.',
     ...finalStakes,
+    ...postseasonRules,
     '',
     `WEEK ${week} DATA: ${JSON.stringify(summary)}`,
     '',
@@ -292,6 +409,14 @@ function leagueContext(summary, banter, transactions = []) {
     banter.length ? banter.join('\n') : '(quiet week, nobody said anything)'
   ].join('\n');
 }
+
+const POSTSEASON_HEADLINES = {
+  13: 'the postseason opener (biggest and smallest scores, and who leads each division with the head start)',
+  14: 'the three teams cut this week (4th place)',
+  15: 'the three teams cut this week (3rd place) and the finals that are set',
+  16: 'the closest and widest final-week gaps',
+  17: 'the Season Champion and the other division winners'
+};
 
 /**
  * Gemmy's prompt. duet: Gemmy writes 5 short takes for Claudine to answer (claudine.js), not a full recap.
@@ -310,15 +435,17 @@ function buildPrompt(summary, banter, extraDirective, transactions = [], { duet 
   const writing = duet ? [
     'WRITE YOUR HALF of a two-voice weekly recap for Slack. You co-host with Claudine, the commissioner\'s AI (a dry numbers nerd built on Claude). She will reply to each of your takes, agreeing or arguing, so be bold and opinionated: give her something to react to.',
     ...common,
-    '- Write exactly 5 takes, in this order: (1) the week\'s headline: the high and low scores; (2) Upper Division; (3) Middle Division; (4) Lower Division; (5) the juiciest transaction or banter roast.',
+    `- Write exactly 5 takes, in this order: (1) the week's headline: ${summary.postseason ? (POSTSEASON_HEADLINES[week] || 'the week\'s biggest postseason story') : 'the high and low scores'}; (2) Upper Division; (3) Middle Division; (4) Lower Division; (5) the juiciest transaction or banter roast.`,
     '- Each take: 1-2 punchy sentences, under 260 characters, with a funny emoji on the punchline.',
     '- Output ONLY the takes, each on its own line in the form "TAKE: <emoji> <SHORT TOPIC> | <take>", e.g. "TAKE: 👑 UPPER | ...". No title, intro or sign-off.'
   ] : [
     'WRITE a hilarious, ruthless weekly recap for Slack:',
     ...common,
-    finalStretch
-      ? '- Cover only the noteworthy stuff: blowouts, nail-biters, the high and low scores, the relegation and promotion races. Skip filler.'
-      : '- Cover only the noteworthy stuff: blowouts, nail-biters, the high and low scores, big points left on the bench, the standings race. Skip filler.',
+    summary.postseason
+      ? '- Cover only the noteworthy stuff: the cuts, who is on the chopping block, the gaps in each division\'s race, the high and low scores. Skip filler.'
+      : finalStretch
+        ? '- Cover only the noteworthy stuff: blowouts, nail-biters, the high and low scores, the relegation and promotion races. Skip filler.'
+        : '- Cover only the noteworthy stuff: blowouts, nail-biters, the high and low scores, big points left on the bench, the standings race. Skip filler.',
     '- Pick the 2-4 juiciest transactions; skip routine ones.',
     '- Short paragraphs and bullet lines starting with •. Keep it under 2,500 characters.',
     `- Layout: open with a title line like "🎙️ *GEMMY'S WEEKLY DISPATCH: WEEK ${week} RECAP* 🎙️". Each section header is a bold line with a fitting emoji at each end (e.g. "👑 *UPPER DIVISION: ...* 🔪"). Drop a funny emoji on most punchlines (🤑 🗑️ 🪦 🍿 👻 🍼), not just at the end.`
@@ -369,19 +496,39 @@ async function generateDuet(summary, banter, notes, transactions) {
   return assembleDuet(summary.week, takes, claudine);
 }
 
-async function publish(pbrData, weekObj, weekNum, recap) {
+// Where a week's recap lives: weekly_data[week].recap (Weeks 1-12) or postseason.recaps[week] (13-17).
+function recapSlot(pbrData, weekNum) {
+  if (weekNum > 12) {
+    if (!postseasonFinalWeeks(pbrData).includes(weekNum)) return null;
+    const post = pbrData.postseason;
+    return {
+      postseason: true,
+      label: `postseason.recaps["${weekNum}"]`,
+      get: () => post.recaps?.[weekNum],
+      set: recap => { post.recaps = { ...(post.recaps || {}), [weekNum]: recap }; }
+    };
+  }
+  const weekObj = pbrData.weekly_data?.[String(weekNum)];
+  if (!weekObj?.played) return null;
+  return { postseason: false, quarter: weekObj.quarter, label: `weekly_data["${weekNum}"].recap`, get: () => weekObj.recap, set: recap => { weekObj.recap = recap; } };
+}
+
+async function publish(pbrData, slot, weekNum, recap) {
   // Post first, save second: a failed post leaves no recap, so a rerun tries again.
   if (POST_TO_SLACK) {
     // @channel, the dashboard link and owner @mentions go only into the Slack copy; data.json (the dashboard) keeps the plain recap.
-    const via = await postToOfficialComms(withChannelHeader(addMentions(recap, teamNamesFrom(pbrData)), `Week ${weekNum} results & standings on the PBR dashboard`));
+    const header = slot.postseason
+      ? withChannelHeader(addMentions(recap, teamNamesFrom(pbrData)), `Week ${weekNum} postseason totals on the PBR dashboard`, `${DASHBOARD_URL}postseason.html`)
+      : withChannelHeader(addMentions(recap, teamNamesFrom(pbrData)), `Week ${weekNum} results & standings on the PBR dashboard`);
+    const via = await postToOfficialComms(header);
     if (!via) throw new Error('Could not post to Slack (no working bot token/channel or webhook)');
     console.log(`Posted to Slack via ${via}.`);
   } else {
     console.log('GEMMY_SLACK=0: not posting to Slack.');
   }
-  weekObj.recap = recap;
+  slot.set(recap);
   fs.writeFileSync(dataPath, JSON.stringify(pbrData, null, 2));
-  console.log(`Saved recap to data.json weekly_data["${weekNum}"].recap.`);
+  console.log(`Saved recap to data.json ${slot.label}.`);
 }
 
 async function generatePost() {
@@ -390,11 +537,11 @@ async function generatePost() {
   const pbrData = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   const [weekArg, ...rest] = process.argv.slice(2).filter(a => a.trim() !== '');
   const weekNum = weekArg ? Number(weekArg) : latestPlayedWeek(pbrData);
-  const weekObj = pbrData.weekly_data?.[String(weekNum)];
-  if (!weekObj || !weekObj.played) throw new Error(`Week ${weekNum} has not been played (or is missing from data.json)`);
+  const slot = recapSlot(pbrData, weekNum);
+  if (!slot) throw new Error(`Week ${weekNum} has not been played (or is missing from data.json)`);
   const draftPath = path.join(draftsDir, `week_${weekNum}.md`);
 
-  if (MODE !== 'draft' && weekObj.recap && !FORCE) {
+  if (MODE !== 'draft' && slot.get() && !FORCE) {
     console.log(`Week ${weekNum} already has a recap. Skipping (set GEMMY_FORCE=1 to post it again).`);
     return;
   }
@@ -404,16 +551,18 @@ async function generatePost() {
     const recap = fs.readFileSync(draftPath, 'utf8').trim();
     if (!recap) throw new Error(`gemmy_drafts/week_${weekNum}.md is empty`);
     console.log(`Publishing gemmy_drafts/week_${weekNum}.md:\n\n${recap}\n`);
-    await publish(pbrData, weekObj, weekNum, recap);
+    await publish(pbrData, slot, weekNum, recap);
     fs.unlinkSync(draftPath);
     return;
   }
 
   const banter = await fetchSlackBanter();
   const transactions = await fetchTransactions();
-  const firstRoundOwners = isFinalQuarterStretch(weekObj.quarter, ((weekNum - 1) % 4) + 1) ? await fetchFirstRoundOwners() : null;
+  // Next year's 1st-round owners: the Weeks 9-11 Lower 1.01 race, and the postseason Lower Division.
+  const wantsOwners = slot.postseason || isFinalQuarterStretch(slot.quarter, ((weekNum - 1) % 4) + 1);
+  const firstRoundOwners = wantsOwners ? await fetchFirstRoundOwners() : null;
   console.log(`Week ${weekNum}: ${banter.length} Slack banter messages, ${transactions.length} MFL transactions.`);
-  const summary = buildWeekSummary(pbrData, weekNum, firstRoundOwners);
+  const summary = slot.postseason ? buildPostseasonSummary(pbrData, weekNum, firstRoundOwners) : buildWeekSummary(pbrData, weekNum, firstRoundOwners);
   const notes = rest.join(' ') || process.env.GEMMY_NOTES || '';
   const recap = DUET
     ? await generateDuet(summary, banter, notes, transactions)
@@ -426,7 +575,7 @@ async function generatePost() {
     console.log(`Draft saved to gemmy_drafts/week_${weekNum}.md. Edit it, then run with GEMMY_MODE=publish.`);
     return;
   }
-  await publish(pbrData, weekObj, weekNum, recap);
+  await publish(pbrData, slot, weekNum, recap);
 }
 
 if (require.main === module) {
@@ -436,4 +585,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { buildWeekSummary, buildPrompt, leagueContext, latestPlayedWeek };
+module.exports = { buildWeekSummary, buildPostseasonSummary, buildPrompt, leagueContext, latestPlayedWeek };
