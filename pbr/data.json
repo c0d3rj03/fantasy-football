@@ -6982,7 +6982,7 @@
         "games_total": 16,
         "games_final": 15,
         "games_in_progress": 1,
-        "updated": "2026-12-01T04:15:39.269Z"
+        "updated": "2026-12-01T04:25:38.242Z"
       },
       "active_divisions": {
         "0002": "00",
@@ -7026,8 +7026,8 @@
             "score": 163.98,
             "vp_earned": 1,
             "ytp": 0,
-            "in_game": 1,
-            "done": 9
+            "in_game": 0,
+            "done": 10
           },
           "team2": {
             "id": "0005",
@@ -7075,8 +7075,8 @@
             "score": 150.37,
             "vp_earned": 1,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           }
         },
         {
@@ -7092,11 +7092,11 @@
           "team2": {
             "id": "0011",
             "name": "The Wild Cards",
-            "score": 78.7,
+            "score": 80.4,
             "vp_earned": 0,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           }
         },
         {
@@ -7106,17 +7106,17 @@
             "score": 163.98,
             "vp_earned": 1,
             "ytp": 0,
-            "in_game": 1,
-            "done": 9
+            "in_game": 0,
+            "done": 10
           },
           "team2": {
             "id": "0004",
             "name": "Hamsterdam",
-            "score": 101.29,
+            "score": 103.89,
             "vp_earned": 0,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           }
         },
         {
@@ -7135,8 +7135,8 @@
             "score": 109.37,
             "vp_earned": 0,
             "ytp": 0,
-            "in_game": 1,
-            "done": 9
+            "in_game": 0,
+            "done": 10
           }
         },
         {
@@ -7172,11 +7172,11 @@
           "team2": {
             "id": "0011",
             "name": "The Wild Cards",
-            "score": 78.7,
+            "score": 80.4,
             "vp_earned": 0,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           }
         },
         {
@@ -7192,11 +7192,11 @@
           "team2": {
             "id": "0004",
             "name": "Hamsterdam",
-            "score": 101.29,
+            "score": 103.89,
             "vp_earned": 0,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           }
         },
         {
@@ -7206,8 +7206,8 @@
             "score": 150.37,
             "vp_earned": 1,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           },
           "team2": {
             "id": "0007",
@@ -7215,8 +7215,8 @@
             "score": 109.37,
             "vp_earned": 0,
             "ytp": 0,
-            "in_game": 1,
-            "done": 9
+            "in_game": 0,
+            "done": 10
           }
         },
         {
@@ -7251,8 +7251,8 @@
             "battle_vp": 1,
             "total_weekly_vp": 3,
             "ytp": 0,
-            "in_game": 1,
-            "done": 9
+            "in_game": 0,
+            "done": 10
           },
           {
             "id": "0001",
@@ -7282,7 +7282,7 @@
             "id": "0002",
             "name": "BattleBots",
             "score": 97.71,
-            "pp": 124.57,
+            "pp": 125.85,
             "h2h_vp": 1,
             "battle_vp": 0,
             "total_weekly_vp": 1,
@@ -7313,8 +7313,8 @@
             "battle_vp": 1,
             "total_weekly_vp": 3,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           },
           {
             "id": "0005",
@@ -7363,32 +7363,32 @@
             "battle_vp": 1,
             "total_weekly_vp": 1,
             "ytp": 0,
-            "in_game": 1,
-            "done": 9
+            "in_game": 0,
+            "done": 10
           },
           {
             "id": "0004",
             "name": "Hamsterdam",
-            "score": 101.29,
-            "pp": 120.99,
+            "score": 103.89,
+            "pp": 123.19,
             "h2h_vp": 0,
             "battle_vp": 0,
             "total_weekly_vp": 0,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           },
           {
             "id": "0011",
             "name": "The Wild Cards",
-            "score": 78.7,
-            "pp": 96,
+            "score": 80.4,
+            "pp": 97.7,
             "h2h_vp": 0,
             "battle_vp": 0,
             "total_weekly_vp": 0,
             "ytp": 0,
-            "in_game": 2,
-            "done": 8
+            "in_game": 0,
+            "done": 10
           }
         ]
       },
@@ -7427,7 +7427,7 @@
             "battle_vp": 2,
             "vp": 7,
             "pf": 513.59,
-            "pp": 592.02,
+            "pp": 593.3000000000001,
             "wins": 5,
             "losses": 3,
             "ties": 0,
@@ -7521,8 +7521,8 @@
             "h2h_vp": 1,
             "battle_vp": 3,
             "vp": 4,
-            "pf": 439.64000000000004,
-            "pp": 499.86,
+            "pf": 442.24,
+            "pp": 502.06,
             "wins": 1,
             "losses": 7,
             "ties": 0,
@@ -7547,8 +7547,8 @@
             "h2h_vp": 0,
             "battle_vp": 0,
             "vp": 0,
-            "pf": 338.41999999999996,
-            "pp": 405.67,
+            "pf": 340.12,
+            "pp": 407.37,
             "wins": 0,
             "losses": 8,
             "ties": 0,
@@ -7578,7 +7578,7 @@
             "battle_vp": 10,
             "vp": 27,
             "pf": 1718.2400000000002,
-            "pp": 1984.2900000000002,
+            "pp": 1985.5700000000002,
             "wins": 17,
             "losses": 7,
             "ties": 0,
@@ -7685,8 +7685,8 @@
             "h2h_vp": 9,
             "battle_vp": 7,
             "vp": 16,
-            "pf": 1329.7799999999997,
-            "pp": 1589.4799999999998,
+            "pf": 1332.3799999999999,
+            "pp": 1591.6799999999998,
             "wins": 9,
             "losses": 15,
             "ties": 0,
@@ -7711,8 +7711,8 @@
             "h2h_vp": 3,
             "battle_vp": 2,
             "vp": 5,
-            "pf": 1132.76,
-            "pp": 1349.96,
+            "pf": 1134.46,
+            "pp": 1351.66,
             "wins": 3,
             "losses": 21,
             "ties": 0,
@@ -7963,18 +7963,18 @@
       "02": {
         "name": "Lower Division",
         "stat": "pp",
-        "reference": 132.46,
+        "reference": 132.64,
         "ties": [],
         "teams": [
           {
             "id": "0011",
-            "season_total": 1349.96,
-            "avg": 112.5,
-            "diff": -19.96,
-            "bonus": 99.8,
+            "season_total": 1351.66,
+            "avg": 112.64,
+            "diff": -20,
+            "bonus": 100.01,
             "name": "The Wild Cards",
             "scores": {},
-            "total": 99.8,
+            "total": 100.01,
             "cumulative": {},
             "place": null,
             "out_after": null,
@@ -7984,11 +7984,11 @@
             "id": "0008",
             "season_total": 1395.89,
             "avg": 116.32,
-            "diff": -16.13,
-            "bonus": 80.66,
+            "diff": -16.32,
+            "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {},
-            "total": 80.66,
+            "total": 81.58,
             "cumulative": {},
             "place": null,
             "out_after": null,
@@ -7998,12 +7998,12 @@
             "id": "0005",
             "season_total": 1588.52,
             "avg": 132.38,
-            "diff": -0.08,
-            "bonus": 0.4,
+            "diff": -0.26,
+            "bonus": 1.32,
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {},
-            "total": 0.4,
+            "total": 1.32,
             "cumulative": {},
             "place": null,
             "out_after": null,
@@ -8011,8 +8011,8 @@
           },
           {
             "id": "0004",
-            "season_total": 1589.48,
-            "avg": 132.46,
+            "season_total": 1591.68,
+            "avg": 132.64,
             "diff": 0,
             "bonus": 0,
             "name": "Hamsterdam",
