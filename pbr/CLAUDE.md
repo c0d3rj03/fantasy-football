@@ -34,7 +34,7 @@ The `pbr/` scripts are currently **CommonJS** (`require`), not ES Modules. See K
   * `postseasonGuillotine(teams, finalWeeks)`: one division's Weeks 13-17 running totals; the lowest is cut after final Weeks 14 (4th) and 15 (3rd), Week 17 decides 1st/2nd. In a week in progress the would-be cut is only flagged `on_block`. A tie at the cut is reported (the rules have no tiebreaker).
 * **`mfl_scores_fetcher.js`**: Reads MFL exports (league, weekly results; no login). Computes per-week H2H VP, in-division VP, PF/PP, quarter and season standings, and P&R after Weeks 4/8/12. Writes `data.json`, including `quarter_slots` and `promotion_relegation`. Starts from `Q1_SLOTS`; later quarters' divisions come from its own P&R. Its old `TYPE=adjustScores` VP push was removed 2026-10-27.
   * **Week in progress (2026-11-07):** MFL `weeklyResults` has no scores until a week is final, so once the MFL live week's first NFL game kicks off the fetcher reads `liveScoring&DETAILS=1`, `nflSchedule` and `players` and writes that week as `played: false` with a `live` block and tentative scores, VP, PP and standings. Tentative PP is the best legal lineup from every rostered player's points so far (`pbr_rules.js` `optimalLineupPoints`, built from the `league` export's `starters` rules; it matched MFL `opt_pts` for all 12 teams in Week 8). Per team it adds `ytp` / `in_game` / `done` starter counts; a bye starter is YTP until the week's last kickoff.
-  * **Postseason (2026-11-17):** writes `data.json` `postseason`. Until Week 12 is final it is `status: 'projected'`: divisions from P&R applied to the current Q3 standings, bonus from per-week averages through the latest scored week. After that it is `official` (`quarter_slots["4"]`, 12-week totals). It reads `weeklyResults` for Weeks 13-17; the 2026 postseason has no MFL matchups, so franchises come as a top-level `franchise` list (handled, also in `liveScoring`). MFL's `score` includes `adj_score` (checked on 2025 Week 13), so week scores are `score − adj_score`, and once the bonus is on MFL its `adj_score` is the bonus used (`mfl_bonus`). A live postseason week uses the starters' points (`starter_points`).
+  * **Postseason (2026-11-17):** writes `data.json` `postseason`. Until Week 12 is final it is `status: 'projected'`: divisions from P&R applied to the current Q3 standings, bonus from per-week averages through the latest scored week. After that it is `official` (`quarter_slots["4"]`, 12-week totals). It reads `weeklyResults` for Weeks 13-17, with franchises inside matchups or as a top-level `franchise` list (both handled, also in `liveScoring`; a week without matchups lists them on their own). From 2026-11-30 `commish_mfl_actions.js` uploads in-division postseason matchups, as in 2025; a `BYE` entry (Week 15 leader) is ignored. Weeks 14-17 carry each team's running total as an MFL score adjustment, so `score − adj_score` is still the week's own points. MFL's `score` includes `adj_score` (checked on 2025 Week 13), so week scores are `score − adj_score`, and once the bonus is on MFL its `adj_score` is the bonus used (`mfl_bonus`). A live postseason week uses the starters' points (`starter_points`).
   * The live week never feeds the running totals, so later weeks, P&R and every consumer that checks `played` (VP push, Gemmy recap, prizes) see only final weeks. A week with MFL results also stays in progress while any of its NFL games is not final.
 * **`commish_mfl_actions.js`**: The commissioner's MFL steps for week W (RULES.md §10). Reads MFL, compares it with `data.json`, prints a checklist (also to the Actions run summary), writes only what MFL is missing, then re-reads MFL and fails if a written step isn't there. See "MFL commish automation" below. Replaced `mfl_updater.js` (removed 2026-10-27).
 
@@ -123,7 +123,7 @@ External dispatches come from Google Apps Script (same project and `GITHUB_PAT` 
 
 **Reviewing a recap before it posts:** run `pbr_endweek.yml` with `recap_mode = draft`, edit the committed `pbr/gemmy_drafts/week_<N>.md` (or rerun draft with `recap_notes`), then run with `recap_mode = publish`. The second run's MFL step finds nothing missing, so it writes nothing.
 
-**Weekly commish checklist** (from `reference/PBR Commish Actions.xlsx`): a normal week (not 4/5/8/9/12) is just confirm results, add In-Division Top 2 VPs (explanation "In-Division Top 2 Score"), and post the recap. Weeks 4/8 add P&R and the next-quarter schedule upload; weeks 5/9 add the W-L-T and VP resets and `DIVCONF` moves; week 12 adds final P&R, the postseason schedule, and the Week 13 bonus. See RULES.md §10. Nothing should dispatch `pbr-sync-trigger` (see Known Issues).
+**Weekly commish checklist** (from `reference/PBR Commish Actions.xlsx`): a normal week (not 4/5/8/9/12) is just confirm results, add In-Division Top 2 VPs (explanation "In-Division Top 2 Score"), and post the recap. Weeks 4/8 add P&R and the next-quarter schedule upload; weeks 5/9 add the W-L-T and VP resets and `DIVCONF` moves; week 12 adds final P&R, the postseason `DIVCONF` moves, the postseason schedule, and the Week 13 bonus; Weeks 13-16 add the running-total carryover and, after Weeks 14 and 15, the next matchups. See RULES.md §10. Nothing should dispatch `pbr-sync-trigger` (see Known Issues).
 
 `pbr_endweek.yml` is rerun-safe: `commish_mfl_actions.js` pushes only the difference between `data.json` and MFL, and `generate_post.js` skips weeks that have a recap.
 
@@ -144,7 +144,7 @@ Without MFL credentials, a dry run still reads the public exports and prints the
 
 **Write gates:**
 * `--apply` (workflow `mfl_mode = apply`) writes every automated step.
-* Repo variable `PBR_MFL_WRITES=1` (workflow `mfl_mode = auto`, used by the Tuesday dispatch) writes the weekly VP step and the Weeks 5/9 quarter start (W-L-T reset, VP reset, division moves; item scope `quarterStart`). The user approved that on 2026-11-10 after the Q2 and Q3 starts applied cleanly. The steps after Weeks 4, 8 and 12 (schedule upload, Week 13 bonus; scope `quarter`) stay dry runs until someone reads the dry run and runs `apply`. What to automate after Weeks 12 and 13 is still to be decided.
+* Repo variable `PBR_MFL_WRITES=1` (workflow `mfl_mode = auto`, used by the Tuesday dispatch) writes the weekly VP step and the Weeks 5/9 quarter start (W-L-T reset, VP reset, division moves; item scope `quarterStart`). The user approved that on 2026-11-10 after the Q2 and Q3 starts applied cleanly. It also writes every postseason step (scope `postseason`): the user chose on 2026-11-30 to automate the after-Week-12 setup and the Weeks 13-16 steps, set up on MFL the way 2025 was. The schedule uploads after Weeks 4 and 8 (scope `quarter`) stay dry runs until someone reads the dry run and runs `apply`.
 * Anything else is a dry run.
 
 **Steps by week** (✅ already done on MFL, 🤖 automated, ✋ manual with exact numbers listed, ❌ needs a person):
@@ -157,8 +157,12 @@ Without MFL credentials, a dry run still reads the public exports and prints the
 | 5, 9 | Division moves 🤖 | Compares MFL divisions with `data.json` `quarter_slots` and sets `FRANCHISE_DIVISION<fid>` (`00`/`01`/`02`) on `C=DIVCONF` for the teams that moved; re-reads the `league` export. |
 | 4, 8, 12 | P&R ✅ | From `data.json` `promotion_relegation[q]` and `quarter_slots[q+1]` (`"4"` = postseason). Printed for the announcement. An exact tie is ❌ (coin flip). |
 | 4, 8 | Next quarter schedule 🤖 | Builds the quarter's 48 games from the new slots and compares them with MFL's `schedule` export. If they differ, it takes the live `SCHEDULE` textarea on `options?O=168` (the whole season, 192 lines on 2026-10-27, Weeks 13-16 as `BYE,BYE` lines), replaces only that quarter's lines, posts it, and re-reads the export. |
-| 12 | Week 13 Postseason Bonus 🤖 | `postseasonBonus` from season standings and postseason divisions. Checks `weeklyResults W=13` `adj_score`, then uses `import?TYPE=franchiseScoreAdjustment` ("Postseason Bonus"). |
-| 12 | Postseason schedule, `DIVCONF` ✋ | Not automated. |
+| 12 | Postseason division moves 🤖 | Same as Weeks 5/9, to `quarter_slots["4"]`. Held (✋) with everything below while the Week 12 P&R needs a coin flip. |
+| 12 | Weeks 13-14 matchups 🤖 | `pbr_rules.js` `postseasonSchedule`: in each division slot #1 vs #2 and #3 vs #4, both weeks, uploaded like the quarter schedule (only those weeks' lines replaced). The matchups only put the teams side by side on MFL; results there mean nothing. |
+| 12 | Week 13 Postseason Bonus 🤖 | `postseasonBonus` from season standings and postseason divisions. Checks `weeklyResults W=13` `adj_score`, then uses `import?TYPE=franchiseScoreAdjustment` ("Postseason Bonus"). A different amount already on MFL is ❌ (never stacked). |
+| 13-17 | Postseason results ✅ | Each division's running totals and cuts from `data.json` `postseason` (the fetcher's guillotine). A tie at a cut is ❌ and holds the steps below (✋). The run targets the latest final postseason week once Week 13 is final. |
+| 13-16 | Score carryover 🤖 | Each live team's running total through Week W (bonus included) becomes its Week W+1 score adjustment ("Postseason total through Week W"), as MFL had in 2025, so MFL shows running totals. Same import and checks as the bonus. |
+| 14, 15 | Next matchups 🤖 | After Week 14: Week 15 = leader vs `BYE`, 2nd vs 3rd. After Week 15: Weeks 16 and 17 = the final two. |
 
 **STANDADJ forms have two submit buttons:** `ASUBMIT` (Adjust Standings) and `DSUBMIT` (Delete Selected Standings Adjustments, with `D_<week>_<fid>` checkboxes for existing adjustments). A browser sends only the clicked button, so `common/mfl_csetup_form.js` keeps only the first submit and the PBR script names `ASUBMIT` explicitly.
 
@@ -169,7 +173,8 @@ Without MFL credentials, a dry run still reads the public exports and prints the
 
 **Not yet verified live:**
 * Whether STANDADJ accepts fractional VP (a tie for 2nd gives 0.5, a three-way tie 0.6667).
-* The Week 13 Postseason Bonus import. The W-L-T reset, DIVCONF and schedule writes have run live (Week 9 `apply` on 2026-11-10: reset, 4 moves, VP in pass 2, MFL re-read all ✅).
+* The Week 13 Postseason Bonus import and the postseason carryover on PBR (the same import has run every Tuesday on Ultimate since 2026-11-03, including before the week is played). The W-L-T reset, DIVCONF and schedule writes have run live (Week 9 `apply` on 2026-11-10: reset, 4 moves, VP in pass 2, MFL re-read all ✅).
+* A `BYE` line in the schedule box (first used for Week 15, after Week 14). 2025's Week 15 had BYE matchups and the 2026 box held `BYE` lines, but none has been posted by this script. If MFL drops it, the re-read fails the run.
 
 ### Lessons from Ultimate MFL automation
 
@@ -201,6 +206,5 @@ Without MFL credentials, a dry run still reads the public exports and prints the
 5. **Module system:** PBR scripts use CommonJS while the repo convention (and `ultimate/`, `common/`) is ES Modules. `commish_mfl_actions.js` loads `common/` with a dynamic `import()` until `pbr/` is migrated.
 6. ~~Gemini model set in two places~~ (one place since 2026-10-28: `gemini_models.js`).
 7. **Q1 slots are hardcoded** in `config.js` (2026). Later quarters come from the fetcher's P&R. Next season's Q1 slots must be set from the postseason finish.
-8. **Manual steps not yet automated** (`commish_mfl_actions.js` lists them with exact numbers):
-   * Postseason schedule (after Week 12). Guillotine tracking is on the dashboard (`postseason.html`) since 2026-11-17, but nothing records the cuts on MFL.
+8. ~~Postseason schedule not automated~~ (2026-11-30: matchups, bonus and carryover are automated; cuts show on MFL only as the cut team dropping out of the matchups).
 9. ~~`mfl_updater.js` VP push~~ (rebuilt as `commish_mfl_actions.js` 2026-10-27; see "Not yet verified live" above).

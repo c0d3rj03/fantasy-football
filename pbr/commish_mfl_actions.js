@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { LEAGUE_ID, YEAR, MFL_HOST, DIVISION_NAMES, DIVISION_ORDER } = require('./config.js');
-const { QUARTER_WEEKS, quarterSchedule, scheduleLine, postseasonBonus } = require('./pbr_rules.js');
+const { QUARTER_WEEKS, POSTSEASON_WEEKS, quarterSchedule, scheduleLine, postseasonBonus, postseasonSchedule } = require('./pbr_rules.js');
 
 /**
  * PBR End-of-Week MFL Actions (commish_mfl_actions.js), RULES.md §10.
@@ -13,7 +13,11 @@ const { QUARTER_WEEKS, quarterSchedule, scheduleLine, postseasonBonus } = requir
  *                     VP reset, folded into the VP step    (C=STANDADJ&VICTORY_POINTS=1)
  *                     Division moves                       (csetup C=DIVCONF)
  *   Weeks 4, 8        P&R result, next quarter schedule    (options O=168)
- *   Week 12           P&R result, Week 13 Postseason Bonus (import franchiseScoreAdjustment)
+ *   Week 12           P&R result, postseason division moves (C=DIVCONF),
+ *                     Weeks 13-14 matchups (options O=168),
+ *                     Week 13 Postseason Bonus             (import franchiseScoreAdjustment)
+ *   Weeks 13-16       Running total as next week's score adjustment (import franchiseScoreAdjustment),
+ *                     next matchups once the cut decides them (Week 15 after 14, Weeks 16-17 after 15)
  *
  * Every step reads MFL first, so a step already done shows as OK and is never repeated.
  * The VP step pushes the difference between data.json's quarter VP and MFL's VP, so a
@@ -21,10 +25,11 @@ const { QUARTER_WEEKS, quarterSchedule, scheduleLine, postseasonBonus } = requir
  *
  * Writes:
  *   --apply           writes every automated step.
- *   PBR_MFL_WRITES=1  writes the weekly VP step and the Weeks 5 and 9 quarter start
- *                     (W-L-T reset, VP reset, division moves), for the Tuesday dispatch.
- *                     The P&R steps after Weeks 4, 8 and 12 (schedule upload, Week 13
- *                     bonus) stay dry runs until run with --apply.
+ *   PBR_MFL_WRITES=1  writes the weekly VP step, the Weeks 5 and 9 quarter start
+ *                     (W-L-T reset, VP reset, division moves) and every postseason step
+ *                     from Week 12 on (scope 'postseason'), for the Tuesday dispatch.
+ *                     The schedule uploads after Weeks 4 and 8 stay dry runs until run
+ *                     with --apply.
  * Otherwise it is a dry run: with MFL credentials it still loads each form and logs the
  * exact fields it would change. After writing, it re-reads MFL and fails unless every
  * written step shows as done. A step that only becomes possible after another (the VP
@@ -58,11 +63,11 @@ async function fetchExport(type, params = {}) {
  * Reads the MFL state the checklist depends on (read-only exports).
  */
 async function fetchMflState() {
-  const [standingsJson, leagueJson, scheduleJson, week13Json] = await Promise.all([
+  const [standingsJson, leagueJson, scheduleJson, ...postseasonJson] = await Promise.all([
     fetchExport('leagueStandings'),
     fetchExport('league'),
     fetchExport('schedule'),
-    fetchExport('weeklyResults', { W: '13' })
+    ...POSTSEASON_WEEKS.map(w => fetchExport('weeklyResults', { W: String(w) }))
   ]);
   const standings = {};
   for (const f of asArray(standingsJson.leagueStandings?.franchise)) {
@@ -77,13 +82,18 @@ async function fetchMflState() {
   for (const w of asArray(scheduleJson.schedule?.weeklySchedule)) {
     schedule[Number(w.week)] = asArray(w.matchup).map(m => asArray(m.franchise).map(f => f.id));
   }
-  // adj_score is the franchise score adjustment MFL already holds for Week 13.
-  const week13Adjustments = {};
-  const week13 = week13Json.weeklyResults || {};
-  for (const f of [...asArray(week13.franchise), ...asArray(week13.matchup).flatMap(m => asArray(m.franchise))]) {
-    if (f.adj_score !== undefined) week13Adjustments[f.id] = Number(f.adj_score);
-  }
-  return { standings, divisions, names, schedule, week13Adjustments };
+  // adj_score is the franchise score adjustment MFL already holds for that postseason week
+  // (also before the week is played; Ultimate's carryover relies on the same). Unscheduled
+  // teams are listed on their own, scheduled ones inside their matchup.
+  const adjustments = {};
+  POSTSEASON_WEEKS.forEach((week, i) => {
+    const res = postseasonJson[i].weeklyResults || {};
+    adjustments[week] = {};
+    for (const f of [...asArray(res.franchise), ...asArray(res.matchup).flatMap(m => asArray(m.franchise))]) {
+      if (f.adj_score !== undefined && f.id !== 'BYE') adjustments[week][f.id] = Number(f.adj_score);
+    }
+  });
+  return { standings, divisions, names, schedule, adjustments };
 }
 
 const flatStandings = groups => Object.fromEntries(Object.values(groups || {}).flat().map(t => [t.id, t]));
@@ -100,10 +110,12 @@ function slotsText(mfl, slots) {
 
 /**
  * Builds the checklist for week W (pure; no network).
- * Each item: { step, status: 'ok' | 'auto' | 'manual' | 'error', scope: 'weekly' | 'quarterStart' | 'quarter',
- * detail, lines? } plus what an 'auto' item writes (vpChanges, schedule, bonus).
+ * Each item: { step, status: 'ok' | 'auto' | 'manual' | 'error',
+ * scope: 'weekly' | 'quarterStart' | 'quarter' | 'postseason', detail, lines? } plus what an
+ * 'auto' item writes (vpChanges, wltChanges, divChanges, schedule, scoreAdjustments).
  */
 function planWeekActions(data, mfl, week) {
+  if (week > 12) return planPostseasonWeek(data, mfl, week);
   const weekObj = data.weekly_data?.[String(week)];
   if (!weekObj) throw new Error(`Week ${week} is not in data.json.`);
   if (!weekObj.played) throw new Error(`Week ${week} has no results in data.json yet. Run mfl_scores_fetcher.js after the week is final.`);
@@ -112,7 +124,7 @@ function planWeekActions(data, mfl, week) {
   const items = [];
 
   // MFL standings are always current, so only the latest played week can be checked.
-  const latest = Math.max(...Object.keys(data.weekly_data).filter(k => data.weekly_data[k].played).map(Number));
+  const latest = targetWeek(data);
   if (week < latest) {
     items.push({ step: 'In-division VP', status: 'ok', scope: 'weekly', detail: `Skipped: Week ${latest} is played, and MFL standings only show the current total.` });
   } else if (week <= 12) {
@@ -124,7 +136,7 @@ function planWeekActions(data, mfl, week) {
     if (week < 12) planScheduleUpload(items, data, mfl, quarter + 1);
     else planPostseason(items, data, mfl, weekObj);
   }
-  return { week, quarter, items };
+  return { week, quarter, label: `Q${quarter}`, items };
 }
 
 function planVictoryPoints(items, weekObj, mfl, week, quarter, firstWeekOfQuarter, data) {
@@ -205,10 +217,12 @@ function planVictoryPoints(items, weekObj, mfl, week, quarter, firstWeekOfQuarte
   });
 }
 
-function planDivisionMoves(items, data, mfl, quarter) {
+// quarter 4 = the postseason divisions (quarter_slots["4"], set by the Week 12 P&R).
+function planDivisionMoves(items, data, mfl, quarter, scope = 'quarterStart') {
   const slots = data.quarter_slots?.[String(quarter)];
+  const label = quarter === 4 ? 'postseason' : `Q${quarter}`;
   if (!slots) {
-    items.push({ step: 'Division moves', status: 'error', scope: 'quarterStart', detail: `data.json has no Q${quarter} slots (was the Week ${QUARTER_WEEKS[quarter][0] - 1} P&R computed?).` });
+    items.push({ step: 'Division moves', status: 'error', scope, detail: `data.json has no ${label} slots (was the Week ${4 * (quarter - 1)} P&R computed?).` });
     return;
   }
   const moves = [];
@@ -221,8 +235,8 @@ function planDivisionMoves(items, data, mfl, quarter) {
     }
   }
   items.push(moves.length === 0
-    ? { step: 'Division moves', status: 'ok', scope: 'quarterStart', detail: `MFL divisions match Q${quarter}.` }
-    : { step: 'Division moves', status: 'auto', scope: 'quarterStart', detail: `Move these teams on C=DIVCONF to their Q${quarter} divisions.`, lines: moves, divChanges });
+    ? { step: 'Division moves', status: 'ok', scope, detail: `MFL divisions match ${label}.` }
+    : { step: 'Division moves', status: 'auto', scope, detail: `Move these teams on C=DIVCONF to their ${label} divisions.`, lines: moves, divChanges });
 }
 
 function planPromotionRelegation(items, data, mfl, quarter) {
@@ -267,34 +281,138 @@ function planScheduleUpload(items, data, mfl, nextQuarter) {
   });
 }
 
+/**
+ * After Week 12 (RULES.md §10): postseason divisions, Weeks 13-14 matchups and the Week 13 bonus.
+ * All scope 'postseason', which PBR_MFL_WRITES writes (the user chose that on 2026-11-30).
+ */
 function planPostseason(items, data, mfl, weekObj) {
   const slots = data.quarter_slots?.['4'];
-  if (!slots) return;
-  items.push({ step: 'Postseason schedule', status: 'manual', scope: 'quarter', detail: 'Set up the Weeks 13-17 postseason on MFL (not automated yet).' });
+  if (!slots) return; // The P&R item already reports the error.
+  if ((data.promotion_relegation?.['3']?.coin_flips || []).length > 0) {
+    items.push({ step: 'Postseason setup', status: 'manual', scope: 'postseason', detail: 'Waits for the P&R coin flip above: division moves, matchups and the bonus all depend on the postseason divisions.' });
+    return;
+  }
+  planDivisionMoves(items, data, mfl, 4, 'postseason');
+  planPostseasonSchedule(items, data, mfl, slots);
   const season = flatStandings(weekObj.season_standings);
   const bonus = postseasonBonus(season, slots);
+  const lines = Object.entries(bonus).map(([id, points]) => `${teamName(mfl, id)} (${id}): ${points.toFixed(2)}`);
+  planScoreAdjustments(items, mfl, {
+    step: 'Postseason Bonus', week: 13, explanation: 'Postseason Bonus', lines,
+    wanted: Object.entries(bonus).filter(([, points]) => points > 0).map(([id, points]) => ({ id, points }))
+  });
+}
+
+/**
+ * Score adjustments for one postseason week (the bonus, or the running-total carryover).
+ * wanted: [{ id, points }]. A missing one is added; a matching one is OK; a different one is an
+ * error to fix by hand, never stacked on top.
+ */
+function planScoreAdjustments(items, mfl, { step, week, explanation, wanted, lines }) {
   const toAdd = [];
   const conflicts = [];
-  for (const [id, points] of Object.entries(bonus)) {
-    if (points <= 0) continue;
-    const existing = mfl.week13Adjustments[id];
+  for (const { id, points } of wanted) {
+    const existing = mfl.adjustments[week]?.[id];
     if (existing === undefined || existing === 0) toAdd.push({ id, points });
-    else if (Math.abs(existing - points) > 0.005) conflicts.push(`${teamName(mfl, id)}: MFL has ${existing}, expected ${points}`);
+    else if (Math.abs(existing - points) > 0.005) conflicts.push(`${teamName(mfl, id)}: MFL has ${existing}, expected ${points.toFixed(2)}`);
   }
-  const lines = Object.entries(bonus).map(([id, points]) => `${teamName(mfl, id)} (${id}): ${points.toFixed(2)}`);
   if (conflicts.length > 0) {
-    items.push({ step: 'Postseason Bonus', status: 'error', scope: 'quarter', detail: `Fix by hand (C=FSCOREADJ), Week 13: ${conflicts.join('; ')}.`, lines });
+    items.push({ step, status: 'error', scope: 'postseason', detail: `Fix by hand (C=FSCOREADJ), Week ${week}: ${conflicts.join('; ')}.`, lines });
   } else if (toAdd.length > 0) {
-    items.push({ step: 'Postseason Bonus', status: 'auto', scope: 'quarter', detail: `Add Week 13 score adjustments (import franchiseScoreAdjustment, explanation "Postseason Bonus") for ${toAdd.length} team(s).`, lines, bonus: toAdd });
+    items.push({ step, status: 'auto', scope: 'postseason', detail: `Add Week ${week} score adjustments (import franchiseScoreAdjustment, explanation "${explanation}") for ${toAdd.length} team(s).`, lines, scoreAdjustments: { week, explanation, list: toAdd } });
   } else {
-    items.push({ step: 'Postseason Bonus', status: 'ok', scope: 'quarter', detail: 'MFL has every Week 13 bonus.', lines });
+    items.push({ step, status: 'ok', scope: 'postseason', detail: `MFL has every Week ${week} adjustment.`, lines });
   }
+}
+
+/**
+ * Postseason matchups on MFL (pbr_rules.js postseasonSchedule): Weeks 13-14 after Week 12,
+ * Week 15 after the Week 14 cut, Weeks 16-17 after the Week 15 cut. Uploads the known weeks
+ * that differ from MFL, keeping every other line of the season box.
+ */
+function planPostseasonSchedule(items, data, mfl, slots) {
+  const post = data.postseason;
+  const finalWeeks = post?.status === 'official' ? post.final_weeks : [];
+  const byWeek = postseasonSchedule(slots, post?.divisions, finalWeeks);
+  const weeks = Object.keys(byWeek).map(Number).sort((a, b) => a - b);
+  const differs = weeks.filter(w => {
+    const want = byWeek[w].map(g => pairKey([g.home, g.away])).sort();
+    const have = (mfl.schedule[w] || []).map(pairKey).sort();
+    return JSON.stringify(want) !== JSON.stringify(have);
+  });
+  if (differs.length === 0) {
+    items.push({ step: 'Postseason matchups', status: 'ok', scope: 'postseason', detail: `MFL Weeks ${weeks.join(', ')} have the postseason matchups.` });
+    return;
+  }
+  const games = differs.flatMap(w => byWeek[w]);
+  items.push({
+    step: 'Postseason matchups',
+    status: 'auto',
+    scope: 'postseason',
+    detail: `In the season schedule box (options O=168), replace the Week(s) ${differs.join(', ')} lines with these in-division matchups (they only show the teams side by side; the guillotine uses running totals). Every other line stays as MFL has it.`,
+    lines: games.map(g => `${scheduleLine(g)}  ${teamName(mfl, g.home)} vs ${teamName(mfl, g.away)}`),
+    schedule: { weeks: differs, games }
+  });
+}
+
+const ORDINAL = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th' };
+
+/**
+ * A final postseason week (13-17), from data.json postseason (the fetcher's guillotine):
+ * running totals and cuts, next week's starting adjustment (each live team's total so far,
+ * as in 2025, so MFL shows running totals), and any matchups the cut just decided.
+ */
+function planPostseasonWeek(data, mfl, week) {
+  const post = data.postseason;
+  if (!POSTSEASON_WEEKS.includes(week)) throw new Error(`Week ${week} is not a PBR week (1-17).`);
+  if (post?.status !== 'official' || !(post.final_weeks || []).map(Number).includes(week)) {
+    throw new Error(`Postseason Week ${week} is not final in data.json yet. Run mfl_scores_fetcher.js after the week is final.`);
+  }
+  const items = [];
+  const lines = [];
+  const ties = [];
+  const carry = [];
+  const missing = [];
+  for (const div of DIVISION_ORDER) {
+    const d = post.divisions?.[div];
+    if (!d) continue;
+    const ranked = d.teams.filter(t => t.cumulative?.[week] != null).sort((a, b) => b.cumulative[week] - a.cumulative[week]);
+    const note = t => (t.place != null && (t.out_after === week || (week === 17 && t.place === 1)) ? ` (${ORDINAL[t.place]})` : '');
+    lines.push(`${DIVISION_NAMES[div]}: ${ranked.map(t => `${t.name} ${t.cumulative[week].toFixed(2)}${note(t)}`).join(' · ')}`);
+    ties.push(...(d.ties || []).filter(text => text.startsWith(`Week ${week}:`)));
+    if (week < 17) {
+      for (const t of d.teams) {
+        if (t.out_after != null && t.out_after <= week) continue;
+        if (t.cumulative?.[week] == null) missing.push(t.name);
+        else carry.push({ id: t.id, points: t.cumulative[week] });
+      }
+    }
+  }
+  const cutText = { 14: ' Lowest total in each division is out (4th).', 15: ' Lowest total in each division is out (3rd).', 17: ' Final: the higher total wins the division.' }[week] || '';
+  items.push(ties.length > 0
+    ? { step: 'Postseason results', status: 'error', scope: 'postseason', detail: `Tie at the cut (the rules have no tiebreaker); decide it by hand: ${ties.join('; ')}.`, lines }
+    : { step: 'Postseason results', status: 'ok', scope: 'postseason', detail: `Week ${week} running totals (bonus included), from data.json postseason.${cutText}`, lines });
+  if (ties.length > 0 && week < 17) {
+    items.push({ step: 'Score carryover', status: 'manual', scope: 'postseason', detail: 'Waits for the tie above: who is still alive decides who gets a carryover and the next matchups.' });
+  } else if (week < 17) {
+    if (missing.length > 0) {
+      items.push({ step: 'Score carryover', status: 'error', scope: 'postseason', detail: `No Week ${week} total in data.json for ${missing.join(', ')}. Rerun mfl_scores_fetcher.js.` });
+    } else {
+      planScoreAdjustments(items, mfl, {
+        step: 'Score carryover', week: week + 1, explanation: `Postseason total through Week ${week}`,
+        wanted: carry, lines: carry.map(c => `${teamName(mfl, c.id)} (${c.id}): ${c.points.toFixed(2)}`)
+      });
+    }
+    const slots = data.quarter_slots?.['4'];
+    if (slots) planPostseasonSchedule(items, data, mfl, slots);
+  }
+  return { week, quarter: 4, label: 'Postseason', items };
 }
 
 const STATUS_ICON = { ok: '✅', auto: '🤖', manual: '✋', error: '❌' };
 
 function printChecklist(title, plan, modeFor) {
-  const out = [`## ${title}: Week ${plan.week} (Q${plan.quarter})`, ''];
+  const out = [`## ${title}: Week ${plan.week} (${plan.label})`, ''];
   for (const item of plan.items) {
     const suffix = item.status === 'auto' ? ` (${modeFor(item)})` : '';
     out.push(`- ${STATUS_ICON[item.status]} **${item.step}**${suffix}: ${item.detail}`);
@@ -402,12 +520,13 @@ async function runAutoItems(client, plan, canWrite, items = plan.items.filter(i 
         ? `O=168: ${name}: ${next.removed.length} lines for Weeks ${item.schedule.weeks.join('/')} replaced by ${item.schedule.games.length} (${next.before} → ${next.after} lines). Removed: ${removedSummary || 'none'}${next.removed.length > 6 ? ', …' : ''}`
         : `O=168: ${line}`));
     }
-    if (item.bonus) {
-      for (const { id, points } of item.bonus) {
-        item.formChanges.push(`import franchiseScoreAdjustment FRANCHISE=${id} WEEK=13 POINTS=${points.toFixed(2)}`);
+    if (item.scoreAdjustments) {
+      const { week, explanation, list } = item.scoreAdjustments;
+      for (const { id, points } of list) {
+        item.formChanges.push(`import franchiseScoreAdjustment FRANCHISE=${id} WEEK=${week} POINTS=${points.toFixed(2)} EXPLANATION="${explanation}"`);
         if (dryRun) continue;
         await client.apiRequest('import', {
-          TYPE: 'franchiseScoreAdjustment', FRANCHISE: id, WEEK: '13', POINTS: points.toFixed(2), EXPLANATION: 'Postseason Bonus'
+          TYPE: 'franchiseScoreAdjustment', FRANCHISE: id, WEEK: String(week), POINTS: points.toFixed(2), EXPLANATION: explanation
         }, 'POST');
       }
     }
@@ -433,11 +552,13 @@ async function inspectCommishForms() {
   }
 }
 
+// The latest final week: regular-season weeks from weekly_data, Weeks 13-17 from postseason.final_weeks.
 function targetWeek(data, arg) {
   if (arg) return Number(arg);
   const played = Object.keys(data.weekly_data || {}).filter(k => data.weekly_data[k].played).map(Number);
-  if (played.length === 0) throw new Error('No played weeks in data.json.');
-  return Math.max(...played);
+  const postseason = data.postseason?.status === 'official' ? (data.postseason.final_weeks || []).map(Number) : [];
+  if (played.length + postseason.length === 0) throw new Error('No played weeks in data.json.');
+  return Math.max(...played, ...postseason);
 }
 
 async function runCommishMflActions({ week, apply, weeklyWrites, syncVp }) {
@@ -452,8 +573,9 @@ async function runCommishMflActions({ week, apply, weeklyWrites, syncVp }) {
     return plan;
   };
   // PBR_MFL_WRITES covers the weekly VP and the Weeks 5/9 quarter start (applied cleanly
-  // at the Q2 and Q3 starts; the user approved automating them 2026-11-10).
-  const canWrite = item => apply || (weeklyWrites && (item.scope === 'weekly' || item.scope === 'quarterStart'));
+  // at the Q2 and Q3 starts; the user approved automating them 2026-11-10), and every
+  // postseason step from Week 12 on (the user chose that on 2026-11-30).
+  const canWrite = item => apply || (weeklyWrites && ['weekly', 'quarterStart', 'postseason'].includes(item.scope));
   const hasCredentials = Boolean(process.env.MFL_USERNAME && process.env.MFL_PASSWORD);
   const modeFor = item => canWrite(item) && hasCredentials ? 'applied'
     : hasCredentials ? 'dry run: not posted'

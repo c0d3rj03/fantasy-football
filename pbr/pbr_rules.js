@@ -210,6 +210,43 @@ function postseasonGuillotine(teams, finalWeeks) {
   return { teams: [...out.filter(r => r.place === 1), ...alive, ...out.filter(r => r.place !== 1)].map(({ scores, bonus, ...r }) => r), ties };
 }
 
+/**
+ * MFL matchups for the postseason. RULES.md §6 has no H2H games; the matchups only put each
+ * division's live teams side by side on MFL, as in 2025 (results there mean nothing).
+ * Weeks 13-14: slot #1 vs #2 and #3 vs #4. Week 15 (after the Week 14 cut): the leader vs BYE
+ * and the two trailing teams play (2025's MFL Week 15 had the same BYE matchups). Weeks 16-17:
+ * the final two.
+ * slots: quarter_slots["4"] ({ div: [4 ids] }). divisions: data.json postseason.divisions
+ * ({ div: { teams: [{ id, cumulative: { week }, out_after }] } }). finalWeeks: postseason weeks
+ * that are final. Returns { week: [{ week, home, away }] } for each week whose teams are known.
+ */
+function postseasonSchedule(slots, divisions, finalWeeks) {
+  const finals = new Set((finalWeeks || []).map(Number));
+  const out = {};
+  const add = (week, home, away) => (out[week] = out[week] || []).push({ week, home, away });
+  const aliveAfter = (teams, week) => teams.filter(t => t.out_after == null || t.out_after > week);
+  const byTotal = (teams, week) => [...teams].sort((a, b) => (b.cumulative?.[week] ?? 0) - (a.cumulative?.[week] ?? 0));
+  for (const [div, ids] of Object.entries(slots)) {
+    for (const week of [13, 14]) {
+      add(week, ids[0], ids[1]);
+      add(week, ids[2], ids[3]);
+    }
+    const teams = divisions?.[div]?.teams || [];
+    if (finals.has(14)) {
+      const [first, second, third] = byTotal(aliveAfter(teams, 14), 14);
+      if (first && second && third) {
+        add(15, first.id, 'BYE');
+        add(15, second.id, third.id);
+      }
+    }
+    if (finals.has(15)) {
+      const [first, second] = byTotal(aliveAfter(teams, 15), 15);
+      if (first && second) [16, 17].forEach(week => add(week, first.id, second.id));
+    }
+  }
+  return out;
+}
+
 const round2 = n => Math.round(n * 100) / 100;
 
 /**
@@ -260,6 +297,7 @@ module.exports = {
   postseasonBonus,
   postseasonBonusDetail,
   postseasonGuillotine,
+  postseasonSchedule,
   POSTSEASON_WEEKS,
   optimalLineupPoints
 };
