@@ -6981,8 +6981,8 @@
       "live": {
         "games_total": 16,
         "games_final": 15,
-        "games_in_progress": 0,
-        "updated": "2026-12-01T01:35:45.283Z"
+        "games_in_progress": 1,
+        "updated": "2026-12-01T01:45:37.202Z"
       },
       "active_divisions": {
         "0002": "00",
@@ -7072,7 +7072,7 @@
           "team2": {
             "id": "0009",
             "name": "Springfield Isotopes",
-            "score": 127.73,
+            "score": 127.93,
             "vp_earned": 0,
             "ytp": 0,
             "in_game": 2,
@@ -7203,7 +7203,7 @@
           "team1": {
             "id": "0009",
             "name": "Springfield Isotopes",
-            "score": 127.73,
+            "score": 127.93,
             "vp_earned": 1,
             "ytp": 0,
             "in_game": 2,
@@ -7307,7 +7307,7 @@
           {
             "id": "0009",
             "name": "Springfield Isotopes",
-            "score": 127.73,
+            "score": 127.93,
             "pp": 156.43,
             "h2h_vp": 1,
             "battle_vp": 1,
@@ -7467,7 +7467,7 @@
             "h2h_vp": 5,
             "battle_vp": 3,
             "vp": 8,
-            "pf": 479.25,
+            "pf": 479.45,
             "pp": 551.96,
             "wins": 5,
             "losses": 3,
@@ -7644,7 +7644,7 @@
             "h2h_vp": 11,
             "battle_vp": 6,
             "vp": 17,
-            "pf": 1505.5800000000002,
+            "pf": 1505.7800000000002,
             "pp": 1757.9700000000003,
             "wins": 11,
             "losses": 13,
