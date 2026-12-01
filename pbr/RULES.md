@@ -115,7 +115,7 @@ Applied once as an MFL score adjustment to Week 13 with explanation "Postseason 
 * **Middle and Lower Divisions (rewards weaker teams, based on PP):**
   * `avg = PP / 12` per team. `ref = max(avg)` in the division.
   * `bonus = 5 × (ref − avg)` (0 for the top team).
-* The bylaws round to 2 decimals (e.g. `5 × (140.91 − 137.50) = 17.03`).
+* **Rounding:** use the exact (unrounded) averages, midpoint, and top average. Only the final bonus is rounded to 2 decimals, like an MFL score. The bylaws never say to round the averages; their tables just show them to 2 decimals. Their own example works out only with exact values: Two Tones 2025, `avg = 1690.9 / 12 = 140.9083`, `midpoint = 137.5021`, `5 × 3.4062 = 17.03` (rounding first would give `5 × (140.91 − 137.50) = 17.05`). Hand math done with the rounded averages on the dashboard can be off by a few hundredths.
 
 ### Outcomes
 * **Season Champion** = Upper Division postseason winner.
