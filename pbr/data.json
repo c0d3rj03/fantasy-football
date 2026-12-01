@@ -6977,13 +6977,7 @@
     "12": {
       "week": 12,
       "quarter": 3,
-      "played": false,
-      "live": {
-        "games_total": 16,
-        "games_final": 15,
-        "games_in_progress": 1,
-        "updated": "2026-12-01T04:35:38.328Z"
-      },
+      "played": true,
       "active_divisions": {
         "0002": "00",
         "0010": "00",
@@ -7004,19 +6998,13 @@
             "id": "0002",
             "name": "BattleBots",
             "score": 97.71,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           },
           "team2": {
             "id": "0006",
             "name": "Ted Lasso",
             "score": 190.34,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           }
         },
         {
@@ -7024,19 +7012,13 @@
             "id": "0010",
             "name": "The Meaty Ogres",
             "score": 163.98,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0005",
             "name": "Peaky Fookin Blinders",
             "score": 125.47,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7044,19 +7026,13 @@
             "id": "0001",
             "name": "Orcan Terror",
             "score": 148.57,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0003",
             "name": "Shankly's Ghost",
             "score": 105.44,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7064,19 +7040,13 @@
             "id": "0012",
             "name": "2 Roops, 1 Silva",
             "score": 148,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           },
           "team2": {
             "id": "0009",
             "name": "Springfield Isotopes",
             "score": 150.37,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           }
         },
         {
@@ -7084,19 +7054,13 @@
             "id": "0002",
             "name": "BattleBots",
             "score": 97.71,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0011",
             "name": "The Wild Cards",
             "score": 80.4,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7104,19 +7068,13 @@
             "id": "0010",
             "name": "The Meaty Ogres",
             "score": 163.98,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0004",
             "name": "Hamsterdam",
             "score": 103.89,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7124,19 +7082,13 @@
             "id": "0001",
             "name": "Orcan Terror",
             "score": 148.57,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0007",
             "name": "Norsemen",
             "score": 109.37,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7144,19 +7096,13 @@
             "id": "0012",
             "name": "2 Roops, 1 Silva",
             "score": 148,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0008",
             "name": "The Two Tones",
             "score": 119.68,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7164,19 +7110,13 @@
             "id": "0005",
             "name": "Peaky Fookin Blinders",
             "score": 125.47,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0011",
             "name": "The Wild Cards",
             "score": 80.4,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7184,19 +7124,13 @@
             "id": "0003",
             "name": "Shankly's Ghost",
             "score": 105.44,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0004",
             "name": "Hamsterdam",
             "score": 103.89,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7204,19 +7138,13 @@
             "id": "0009",
             "name": "Springfield Isotopes",
             "score": 150.37,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0007",
             "name": "Norsemen",
             "score": 109.37,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         },
         {
@@ -7224,19 +7152,13 @@
             "id": "0006",
             "name": "Ted Lasso",
             "score": 190.34,
-            "vp_earned": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 1
           },
           "team2": {
             "id": "0008",
             "name": "The Two Tones",
             "score": 119.68,
-            "vp_earned": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "vp_earned": 0
           }
         }
       ],
@@ -7249,10 +7171,7 @@
             "pp": 210.61,
             "h2h_vp": 2,
             "battle_vp": 1,
-            "total_weekly_vp": 3,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 3
           },
           {
             "id": "0001",
@@ -7261,10 +7180,7 @@
             "pp": 162.12,
             "h2h_vp": 2,
             "battle_vp": 1,
-            "total_weekly_vp": 3,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 3
           },
           {
             "id": "0012",
@@ -7273,10 +7189,7 @@
             "pp": 157.3,
             "h2h_vp": 1,
             "battle_vp": 0,
-            "total_weekly_vp": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 1
           },
           {
             "id": "0002",
@@ -7285,10 +7198,7 @@
             "pp": 125.85,
             "h2h_vp": 1,
             "battle_vp": 0,
-            "total_weekly_vp": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 1
           }
         ],
         "Middle Division": [
@@ -7299,10 +7209,7 @@
             "pp": 222.14,
             "h2h_vp": 2,
             "battle_vp": 1,
-            "total_weekly_vp": 3,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 3
           },
           {
             "id": "0009",
@@ -7311,10 +7218,7 @@
             "pp": 168.42,
             "h2h_vp": 2,
             "battle_vp": 1,
-            "total_weekly_vp": 3,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 3
           },
           {
             "id": "0005",
@@ -7323,10 +7227,7 @@
             "pp": 156.47,
             "h2h_vp": 1,
             "battle_vp": 0,
-            "total_weekly_vp": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 1
           },
           {
             "id": "0003",
@@ -7335,10 +7236,7 @@
             "pp": 114.34,
             "h2h_vp": 1,
             "battle_vp": 0,
-            "total_weekly_vp": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 1
           }
         ],
         "Lower Division": [
@@ -7349,10 +7247,7 @@
             "pp": 119.68,
             "h2h_vp": 0,
             "battle_vp": 1,
-            "total_weekly_vp": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 1
           },
           {
             "id": "0007",
@@ -7361,10 +7256,7 @@
             "pp": 122.01,
             "h2h_vp": 0,
             "battle_vp": 1,
-            "total_weekly_vp": 1,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 1
           },
           {
             "id": "0004",
@@ -7373,10 +7265,7 @@
             "pp": 123.19,
             "h2h_vp": 0,
             "battle_vp": 0,
-            "total_weekly_vp": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 0
           },
           {
             "id": "0011",
@@ -7385,10 +7274,7 @@
             "pp": 97.7,
             "h2h_vp": 0,
             "battle_vp": 0,
-            "total_weekly_vp": 0,
-            "ytp": 0,
-            "in_game": 0,
-            "done": 10
+            "total_weekly_vp": 0
           }
         ]
       },
@@ -7784,6 +7670,26 @@
         "0008",
         "0011"
       ]
+    },
+    "4": {
+      "00": [
+        "0010",
+        "0001",
+        "0002",
+        "0003"
+      ],
+      "01": [
+        "0012",
+        "0009",
+        "0006",
+        "0007"
+      ],
+      "02": [
+        "0005",
+        "0004",
+        "0008",
+        "0011"
+      ]
     }
   },
   "promotion_relegation": {
@@ -7808,14 +7714,8 @@
         "01": "0004"
       },
       "coin_flips": []
-    }
-  },
-  "postseason": {
-    "status": "projected",
-    "as_of_week": 12,
-    "as_of_live": true,
-    "weeks_counted": 12,
-    "projected_moves": {
+    },
+    "3": {
       "promoted": {
         "01": "0003",
         "02": "0007"
@@ -7825,7 +7725,14 @@
         "01": "0005"
       },
       "coin_flips": []
-    },
+    }
+  },
+  "postseason": {
+    "status": "official",
+    "as_of_week": 12,
+    "as_of_live": false,
+    "weeks_counted": 12,
+    "projected_moves": null,
     "final_weeks": [],
     "live_week": null,
     "divisions": {
