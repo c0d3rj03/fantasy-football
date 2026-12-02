@@ -6,7 +6,8 @@
  *   node ktc_fetcher.js 2026-11    # a given month's file name
  *   node ktc_fetcher.js --force    # overwrite an existing file
  *
- * Source: the keeptradecut.com/dynasty-rankings page (its playersArray has MFL IDs and SF/TEP values).
+ * Source: the keeptradecut.com/dynasty-rankings page and, since Dec 2026, the player-pool JSON it
+ * loads (MFL IDs and SF/TEP values).
  * Fallback: Kushan's feed (the sheet's old source), which has no MFL IDs.
  * The file is normalized to { name, position, team, mflid, "sf-tep-value" } (see ktc_snapshots.js).
  */
@@ -24,20 +25,50 @@ const thisMonth = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York
   .format(new Date()).slice(0, 7);
 const month = args.find(a => /^\d{4}-\d{2}$/.test(a)) || thisMonth;
 
-async function fetchText(url) {
+const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
+async function fetchPage(url, extraHeaders = {}) {
   const res = await fetch(url, {
     headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-      'Accept': 'text/html,application/json;q=0.9,*/*;q=0.8'
+      'User-Agent': USER_AGENT,
+      'Accept': 'text/html,application/json;q=0.9,*/*;q=0.8',
+      ...extraHeaders
     },
-    signal: AbortSignal.timeout(30000)
+    signal: AbortSignal.timeout(60000)
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
-  return res.text();
+  if (!res.ok) throw new Error(`HTTP ${res.status} from ${url.split('?')[0]}`);
+  return { text: await res.text(), cookies: res.headers.getSetCookie().map(c => c.split(';')[0]) };
 }
 
-// The rankings page carries its players as JSON in <script id="ktc-players">; older pages had a
-// `playersArray = [...]` literal instead.
+const fetchText = async url => (await fetchPage(url)).text;
+
+/**
+ * Since Dec 2026 the rankings page ships `var playersArray = [];` and loads the players afterwards
+ * from /dynasty-rankings/player-pool?v=<playersVersion>, which answers 403 without the page's
+ * cookie. The page then keeps only the rows in `filteredPlayersIds` (its 500 ranked players and picks).
+ */
+async function fetchKtcPlayers() {
+  const page = await fetchPage(KTC_URL);
+  const embedded = extractPlayersArray(page.text);
+  if (embedded.length) return embedded;
+
+  const version = page.text.match(/playersVersion\s*=\s*['"]([^'"]+)['"]/)?.[1];
+  if (!version) throw new Error('the KTC page has no players and no playersVersion');
+  const pool = JSON.parse((await fetchPage(`${KTC_URL}/player-pool?v=${encodeURIComponent(version)}&sr=2`, {
+    'Accept': 'application/json',
+    'Referer': KTC_URL,
+    ...(page.cookies.length ? { 'Cookie': page.cookies.join('; ') } : {})
+  })).text);
+  const ids = page.text.match(/filteredPlayersIds\s*=\s*\[([^\]]*)\]/)?.[1];
+  if (!ids) return pool;
+  const wanted = new Set(ids.split(',').map(Number));
+  // The pool isn't in rank order; earlier snapshots were (highest SF TEP value first).
+  return pool.filter(p => wanted.has(p.playerID))
+    .sort((a, b) => (b.superflexValues?.tep?.value ?? 0) - (a.superflexValues?.tep?.value ?? 0));
+}
+
+// Older rankings pages carried the players as JSON in <script id="ktc-players"> or as a
+// `playersArray = [...]` literal. The current page's literal is empty (see fetchKtcPlayers).
 function extractPlayersArray(html) {
   const tag = html.match(/<script[^>]*id=["']ktc-players["'][^>]*>([\s\S]*?)<\/script>/);
   if (tag) return JSON.parse(tag[1]);
@@ -79,7 +110,7 @@ async function main() {
 
   let rows, source;
   try {
-    rows = normalizeKtc(extractPlayersArray(await fetchText(KTC_URL)));
+    rows = normalizeKtc(await fetchKtcPlayers());
     source = 'keeptradecut.com';
     check(rows, source);
   } catch (err) {

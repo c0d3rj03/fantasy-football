@@ -80,7 +80,8 @@ Replaces the Token Tracker sheet's Apps Script (`grabDailyMFLTransactions`, `upd
   * `ktc_names`: MFL ID → KTC spelling, if an old snapshot name doesn't match.
   * `relegation_forfeits` (`Q2-00`, `Q2-01`, `Q3-00`, `Q3-01`): the exact pick each relegated team forfeits, recorded on token-draw day. The team comes from `data.json` P&R; `tokens_data.json` `relegation_penalties` also lists the matching next-year picks it owns now (MFL `futureDraftPicks`).
   * `token_draw`: `committed` tokens per team and `results` (`franchise`, `slot`, `award` id from `token_rules.js` `drawAwards`). Shown on the tokens page's "Draw & Penalties" tab (the sheet's TokenAwards tab).
-* **`ktc_fetcher.js`** (first daily run each month): Saves `ktc-values/KTC-YYYY-MM.json` from the `keeptradecut.com/dynasty-rankings` page (`<script id="ktc-players">`; has `mflid`), normalized to `{name, position, team, mflid, "sf-tep-value"}`.
+* **`ktc_fetcher.js`** (first daily run each month): Saves `ktc-values/KTC-YYYY-MM.json` from the `keeptradecut.com/dynasty-rankings` page (has `mflid`), normalized to `{name, position, team, mflid, "sf-tep-value"}`, highest value first.
+  * Since 2026-12-01 the page ships `playersArray = []` and loads players from `/dynasty-rankings/player-pool?v=<playersVersion>&sr=2`, which answers 403 without the page's cookie. The fetcher loads the page, sends its cookie and a Referer to the pool, and keeps the page's `filteredPlayersIds` (500 rows, 36 of them picks). The user approved this on 2026-12-01; the 12-01 run failed until then.
   * Kushan's feed (`173.230.138.125/ktc_values.json`, the sheet's source) is a fallback. It returned an empty list on 2026-10-27.
   * Does nothing if the month's file exists (`--force` to refetch).
 * **`ktc_snapshots.js`**: Reads all three snapshot formats. Kushan's (through Sep 2026) has repeated rows (the first wins) and no MFL IDs, so players are matched by normalized name + position.
