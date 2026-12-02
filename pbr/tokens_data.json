@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-02T03:51:33.137Z",
+  "last_updated": "2026-12-02T18:15:01.320Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -48,11 +48,11 @@
     "0001": {
       "name": "Orcan Terror",
       "start": 15,
-      "trades": 20,
-      "waivers": 8,
+      "trades": 28,
+      "waivers": 10,
       "promotions": 0,
       "adjustments": 0,
-      "total": 43,
+      "total": 53,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -79,8 +79,8 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 0,
-          "waivers": 0,
+          "trades": 8,
+          "waivers": 2,
           "promotions": 0,
           "adjustments": 0
         }
@@ -131,10 +131,10 @@
       "name": "Shankly's Ghost",
       "start": 0,
       "trades": 0,
-      "waivers": 1,
+      "waivers": 2,
       "promotions": 3,
       "adjustments": 0,
-      "total": 4,
+      "total": 5,
       "by_period": {
         "Offseason": {
           "trades": 0,
@@ -162,7 +162,7 @@
         },
         "Post": {
           "trades": 0,
-          "waivers": 0,
+          "waivers": 1,
           "promotions": 0,
           "adjustments": 0
         }
@@ -212,11 +212,11 @@
     "0005": {
       "name": "Peaky Fookin Blinders",
       "start": 0,
-      "trades": 24,
+      "trades": 32,
       "waivers": 2,
       "promotions": 0,
       "adjustments": 0,
-      "total": 26,
+      "total": 34,
       "by_period": {
         "Offseason": {
           "trades": 10,
@@ -243,7 +243,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 0,
+          "trades": 8,
           "waivers": 0,
           "promotions": 0,
           "adjustments": 0
@@ -254,10 +254,10 @@
       "name": "Ted Lasso",
       "start": 3,
       "trades": 6,
-      "waivers": 0,
+      "waivers": 1,
       "promotions": 3,
       "adjustments": 0,
-      "total": 12,
+      "total": 13,
       "by_period": {
         "Offseason": {
           "trades": 2,
@@ -285,7 +285,7 @@
         },
         "Post": {
           "trades": 0,
-          "waivers": 0,
+          "waivers": 1,
           "promotions": 0,
           "adjustments": 0
         }
@@ -418,10 +418,10 @@
       "name": "The Meaty Ogres",
       "start": 13,
       "trades": 26,
-      "waivers": 6,
+      "waivers": 7,
       "promotions": 1,
       "adjustments": 0,
-      "total": 46,
+      "total": 47,
       "by_period": {
         "Offseason": {
           "trades": 14,
@@ -449,7 +449,7 @@
         },
         "Post": {
           "trades": 0,
-          "waivers": 0,
+          "waivers": 1,
           "promotions": 0,
           "adjustments": 0
         }
@@ -539,6 +539,66 @@
     }
   },
   "trades": [
+    {
+      "id": "1796187967",
+      "date": "2026-12-02",
+      "period": "Post",
+      "ktc_month": "2026-12",
+      "sides": [
+        {
+          "franchise": "0001",
+          "name": "Orcan Terror",
+          "assets": [
+            {
+              "code": "16622",
+              "name": "Ricky Pearsall (WR, SFO)",
+              "value": 2691
+            },
+            {
+              "code": "FP_0001_2027_1",
+              "name": "2027 1st Round Pick (Orcan Terror)",
+              "value": 5630
+            },
+            {
+              "code": "FP_0001_2027_2",
+              "name": "2027 2nd Round Pick (Orcan Terror)",
+              "value": 3540
+            },
+            {
+              "code": "FP_0001_2027_3",
+              "name": "2027 3rd Round Pick (Orcan Terror)",
+              "value": 2606
+            }
+          ],
+          "value": 14467
+        },
+        {
+          "franchise": "0005",
+          "name": "Peaky Fookin Blinders",
+          "assets": [
+            {
+              "code": "16152",
+              "name": "Anthony Richardson (QB, IND)",
+              "value": 2936
+            },
+            {
+              "code": "14797",
+              "name": "D'Andre Swift (RB, CHI)",
+              "value": 4720
+            },
+            {
+              "code": "FP_0012_2027_2",
+              "name": "2027 2nd Round Pick (2 Roops, 1 Silva)",
+              "value": 3540
+            }
+          ],
+          "value": 11196
+        }
+      ],
+      "total_value": 25663,
+      "tokens_each": 8,
+      "tokens_awarded": 8
+    },
     {
       "id": "1795049267",
       "date": "2026-11-18",
@@ -1836,6 +1896,70 @@
   ],
   "waivers": [
     {
+      "id": "1796227200|0001|15303",
+      "timestamp": 1796227200,
+      "date": "2026-12-02",
+      "franchise": "0001",
+      "name": "Orcan Terror",
+      "player_id": "15303",
+      "player": "Simi Fehoko (WR, ARI)",
+      "dropped": "Josh Johnson (QB, ARI)",
+      "bid": 33,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
+      "id": "1796227200|0010|17109",
+      "timestamp": 1796227200,
+      "date": "2026-12-02",
+      "franchise": "0010",
+      "name": "The Meaty Ogres",
+      "player_id": "17109",
+      "player": "Mitchell Evans (TE, CAR)",
+      "dropped": "Ashton Dulin (WR, IND)",
+      "bid": 41,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
+      "id": "1796227200|0003|16595",
+      "timestamp": 1796227200,
+      "date": "2026-12-02",
+      "franchise": "0003",
+      "name": "Shankly's Ghost",
+      "player_id": "16595",
+      "player": "Audric Estime (RB, NOS)",
+      "dropped": "Jordan James (RB, SFO)",
+      "bid": 71,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
+      "id": "1796227200|0001|16207",
+      "timestamp": 1796227200,
+      "date": "2026-12-02",
+      "franchise": "0001",
+      "name": "Orcan Terror",
+      "player_id": "16207",
+      "player": "Andrei Iosivas (WR, CIN)",
+      "bid": 96,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
+      "id": "1796227200|0006|16586",
+      "timestamp": 1796227200,
+      "date": "2026-12-02",
+      "franchise": "0006",
+      "name": "Ted Lasso",
+      "player_id": "16586",
+      "player": "Spencer Rattler (QB, NOS)",
+      "dropped": "Tanner McKee (QB, PHI)",
+      "bid": 175,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
       "id": "1795622400|0001|14143",
       "timestamp": 1795622400,
       "date": "2026-11-25",
@@ -2316,7 +2440,8 @@
       "name": "Peaky Fookin Blinders",
       "owned_picks": [
         "2027 R3 (from The Two Tones)",
-        "2027 R3 (from BattleBots)"
+        "2027 R3 (from BattleBots)",
+        "2027 R3 (from Orcan Terror)"
       ]
     }
   ],
