@@ -54,7 +54,7 @@ async function fetchFranchises() {
 /**
  * The week in progress, from MFL liveScoring (weeklyResults has no scores until the week is final).
  * Returns null when MFL has no live week or none of its NFL games has kicked off yet. Otherwise:
- *   { week, allFinal, games: { total, final, inProgress }, teams: { fid: { score, pp, ytp, in_game, done } },
+ *   { week, allFinal, games: { total, final, inProgress }, teams: { fid: { score, starter_points, in_game_points, pp, ytp, in_game, done } },
  *     matchups: [[fid, fid]] }
  * A starter counts as yet to play (ytp) before kickoff and done once his game is final. A starter on bye
  * counts as yet to play until the week's last kickoff (he can still be benched), then as done.
@@ -117,14 +117,14 @@ async function fetchLiveWeek(starterRules) {
   Object.entries(rosters).forEach(([fid, f]) => {
     const players = asArray(f.players?.player);
     const starters = players.filter(p => (p.status || '').toLowerCase() === 'starter');
-    let ytp = 0, inGame = 0, done = 0;
+    let ytp = 0, inGame = 0, done = 0, inGamePoints = 0;
     starters.forEach(p => {
       const secs = parseInt(p.gameSecondsRemaining, 10);
       const team = info[p.id]?.team;
       const onBye = team && !teamsPlaying.has(team) && !(parseFloat(p.score) > 0);
       if (onBye) { if (notStarted > 0) ytp++; else done++; }
       else if (Number.isNaN(secs) || secs >= FULL_GAME_SECONDS) ytp++;
-      else if (secs > 0) inGame++;
+      else if (secs > 0) { inGame++; inGamePoints += parseFloat(p.score) || 0; }
       else done++;
     });
     const score = Math.round((parseFloat(f.score) || 0) * 100) / 100;
@@ -133,7 +133,8 @@ async function fetchLiveWeek(starterRules) {
       : score;
     // Starters' points alone, without any MFL score adjustment (the Week 13 Postseason Bonus).
     const starterPoints = Math.round(starters.reduce((s, p) => s + (parseFloat(p.score) || 0), 0) * 100) / 100;
-    teams[fid] = { score, starter_points: starterPoints, pp: Math.max(pp, score), ytp, in_game: inGame, done };
+    // in_game_points: the part of starter_points from games still being played (the rest is banked).
+    teams[fid] = { score, starter_points: starterPoints, in_game_points: Math.round(inGamePoints * 100) / 100, pp: Math.max(pp, score), ytp, in_game: inGame, done };
   });
 
   return { week, allFinal: games.final === games.total, games, teams, matchups };
@@ -525,7 +526,7 @@ async function buildPostseason(leagueData, franchises, liveWeek) {
       ties: g.ties,
       teams: g.teams.map(r => {
         const lt = live?.teams[r.id];
-        return { ...byId[r.id], ...r, live: lt ? { ytp: lt.ytp, in_game: lt.in_game, done: lt.done } : undefined };
+        return { ...byId[r.id], ...r, live: lt ? { ytp: lt.ytp, in_game: lt.in_game, done: lt.done, in_game_points: lt.in_game_points } : undefined };
       })
     };
   }

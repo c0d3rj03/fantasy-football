@@ -18,10 +18,27 @@
       --seg-bonus: #d97706; --seg-13: #2563eb; --seg-14: #0d9488;
       --seg-15: #9333ea; --seg-16: #db2777; --seg-17: #4d7c0f;
     }
-    .bar-track { display: flex; gap: 2px; height: 20px; width: 100%; background: rgb(var(--c-slate-950)); border-radius: 4px; overflow: hidden; }
+    .bar-track { display: flex; gap: 2px; height: 20px; width: 100%; min-width: 0; background: rgb(var(--c-slate-950)); border-radius: 4px; overflow: hidden; }
     .seg { height: 100%; flex-shrink: 0; display: flex; align-items: center; padding: 0 5px; font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; cursor: default; }
     .seg:last-child { border-radius: 0 4px 4px 0; }
     .seg.live { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.28) 0 4px, transparent 4px 8px); }
+    /* Week in progress, like Ultimate: banked points (games final) striped, points from games still on pulse.
+       The in-game part keeps the week's color (a 7th hue fails the palette check against Weeks 13/15). */
+    .seg.ingame { box-shadow: inset 0 0 0 2px rgb(var(--c-violet-400)); animation: ingame 1.6s ease-in-out infinite;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.3) 0 3px, transparent 3px 6px), linear-gradient(rgb(var(--c-slate-950) / 0.45), rgb(var(--c-slate-950) / 0.45)); }
+    @keyframes ingame { 50% { box-shadow: inset 0 0 0 2px rgb(var(--c-violet-400) / 0.3); } }
+    @media (prefers-reduced-motion: reduce) { .seg.ingame { animation: none; } }
+    .live-label { flex-shrink: 0; width: 40px; padding-left: 4px; font-size: 10px; font-weight: 800; color: rgb(var(--c-violet-300)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    /* Ultimate's status chips: yet to play / playing now / done */
+    .stat { width: 22px; text-align: center; border-radius: 3px; font-size: 10px; font-weight: 800; line-height: 16px; }
+    .stat-ytp { background: rgb(var(--c-slate-400) / 0.15); color: rgb(var(--c-slate-400)); border: 1px solid rgb(var(--c-slate-400) / 0.25); }
+    .stat-live { background: rgb(var(--c-violet-600) / 0.3); color: rgb(var(--c-violet-300)); border: 1px solid rgb(var(--c-violet-600) / 0.5); }
+    .stat-done { background: rgb(var(--c-red-600) / 0.2); color: rgb(var(--c-red-400)); border: 1px solid rgb(var(--c-red-600) / 0.4); }
+    .stat-hdr { width: 22px; text-align: center; font-size: 9px; font-weight: 800; color: rgb(var(--c-slate-500)); }
+    .live-indicator { display: inline-flex; align-items: center; gap: 5px; color: rgb(var(--c-red-500)); font-weight: 800; font-size: 0.75rem; background: rgb(var(--c-red-500) / 0.12); padding: 2px 8px; border-radius: 4px; border: 1px solid rgb(var(--c-red-500) / 0.3); }
+    .live-dot { width: 8px; height: 8px; background-color: rgb(var(--c-red-500)); border-radius: 50%; box-shadow: 0 0 8px rgb(var(--c-red-500)); animation: blink 1.2s infinite; }
+    @keyframes blink { 50% { opacity: 0.25; } }
+    .week-indicator { display: inline-flex; align-items: center; color: rgb(var(--c-slate-300)); font-weight: 800; font-size: 0.75rem; background: rgb(var(--c-slate-800)); padding: 2px 8px; border-radius: 4px; border: 1px solid rgb(var(--c-slate-700)); }
     .chop-line { display: flex; align-items: center; gap: 8px; color: rgb(var(--c-red-400)); font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
     .chop-line::before, .chop-line::after { content: ''; flex: 1; border-top: 1px dashed rgb(var(--c-red-500)); }
     #tip { position: fixed; z-index: 60; pointer-events: none; display: none; }
@@ -167,9 +184,17 @@
       const tag = document.getElementById('bonus-tag');
       if (ps.live_week) {
         banner.className = 'rounded-xl px-4 py-3 text-sm border border-blue-500/30 bg-blue-950/40 text-blue-100';
-        banner.innerHTML = `<span class="font-black uppercase tracking-wider text-blue-300">Week ${ps.live_week} in progress</span>
-          <span class="text-slate-300"> · ${ps.live.games_final}/${ps.live.games_total} NFL games final${ps.live.games_in_progress ? `, ${ps.live.games_in_progress} playing now` : ''}.
-          Week ${ps.live_week} points (striped) and any cut are tentative.</span>`;
+        // Like Ultimate: the chip glows LIVE only while an NFL game is on; between game windows it reads In Progress.
+        const chip = ps.live.games_in_progress
+          ? `<span class="live-indicator"><span class="live-dot"></span>LIVE - WEEK ${ps.live_week}</span>`
+          : `<span class="week-indicator">Week ${ps.live_week} In Progress</span>`;
+        banner.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">${chip}
+              <span class="text-slate-300">${ps.live.games_final}/${ps.live.games_total} NFL games final${ps.live.games_in_progress ? `, ${ps.live.games_in_progress} playing now` : ''}.
+              Week ${ps.live_week} points and any cut are tentative.</span></div>
+            <a href="https://www42.myfantasyleague.com/2026/live_scoring?L=63213" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-semibold uppercase tracking-wide text-red-400 hover:underline whitespace-nowrap">MFL Live Scoring ↗</a>
+          </div>`;
       } else if (ps.status === 'projected') {
         banner.className = 'rounded-xl px-4 py-3 text-sm border border-amber-500/40 bg-amber-950/30 text-amber-100';
         banner.innerHTML = `<span class="font-black uppercase tracking-wider text-amber-300">Projected</span>
@@ -251,7 +276,8 @@
       const items = [['bonus', 'Bonus'], ...WEEKS.map(w => [w, `Wk ${w}`])];
       document.getElementById('legend').innerHTML = items.map(([k, label]) =>
         `<span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:${segColor(k)}"></span>${label}</span>`
-      ).join('') + (ps.live_week ? '<span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm seg live" style="background-color:#64748b;padding:0"></span>In progress</span>' : '');
+      ).join('') + (ps.live_week ? `<span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm seg live" style="background-color:${segColor(ps.live_week)};padding:0"></span>Wk ${ps.live_week} banked</span>`
+        + `<span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm seg ingame" style="background-color:${segColor(ps.live_week)};padding:0"></span>Wk ${ps.live_week} in game</span>` : '');
     }
 
     function renderTimeline(ps) {
@@ -270,11 +296,19 @@
 
     function renderDivisions(ps) {
       const finals = new Set(ps.final_weeks);
+      // A team still alive in the week in progress (cut teams carry no running total for it).
+      const inLiveWeek = t => ps.live_week && t.live && t.cumulative?.[ps.live_week] != null;
+      // Like Ultimate, every track leaves room at the end for the in-game label once any team has in-game points.
+      const showLiveLabels = Object.values(ps.divisions).some(d => d.teams.some(t => inLiveWeek(t) && t.live.in_game_points > 0));
       document.getElementById('divisions').innerHTML = DIV_ORDER.map(div => {
         const d = ps.divisions[div];
         if (!d) return '';
         const max = Math.max(1, ...d.teams.map(t => t.total || 0));
-        let rows = '';
+        const anyLive = d.teams.some(inLiveWeek);
+        // Header for the status chips, lined up with each row's chips (Ultimate's YTP / LIVE / DONE).
+        let rows = anyLive ? `<div class="flex justify-end gap-x-2 px-2 border border-transparent">
+            <div class="flex gap-0.5"><span class="stat-hdr" title="Yet to play">YTP</span><span class="stat-hdr" title="Playing now">LIVE</span><span class="stat-hdr" title="Done">DONE</span></div>
+            <div class="w-16"></div></div>` : '';
         let rank = 0;
         d.teams.forEach(t => {
           const out = t.place != null && t.place !== 1;
@@ -283,21 +317,32 @@
           const segs = [{ key: 'bonus', label: 'Postseason Bonus', pts: t.mfl_bonus ?? t.bonus, cum: t.mfl_bonus ?? t.bonus }]
             .concat(WEEKS.filter(w => t.scores?.[w] != null && t.cumulative?.[w] != null)
               .map(w => ({ key: w, label: `Week ${w}`, pts: t.scores[w], cum: t.cumulative[w], live: !finals.has(w) })));
+          // The week in progress splits like Ultimate's live bar: banked points (starters whose game is final), then
+          // points from games still on, labeled just past the bar.
+          const inGamePts = inLiveWeek(t) ? t.live.in_game_points || 0 : 0;
           const segHtml = segs.filter(s => s.pts > 0).map(s => {
-            const pct = (s.pts / max) * 100;
-            const tip = `${s.label}${s.live ? ' (in progress)' : ''}: <b>${f2(s.pts)}</b><br>Running total: <b>${f2(s.cum)}</b>`;
-            const label = pct > 12 ? f2(s.pts) : '';
-            return `<div class="seg${s.live ? ' live' : ''}" style="width:calc(${pct}% - 2px);background-color:${segColor(s.key)}" data-tip="${esc(tip)}">${label}</div>`;
+            const parts = s.live && inGamePts > 0
+              ? [{ cls: 'live', pts: s.pts - inGamePts, what: 'banked' }, { cls: 'ingame', pts: inGamePts, what: 'in games still on' }]
+              : [{ cls: s.live ? 'live' : '', pts: s.pts, what: s.live ? 'in progress' : '' }];
+            return parts.filter(p => p.pts > 0).map(p => {
+              const pct = (p.pts / max) * 100;
+              const head = p.what ? `${s.label} ${p.what}: <b>${f2(p.pts)}</b>${parts.length > 1 ? `<br>${s.label} so far: <b>${f2(s.pts)}</b>` : ''}` : `${s.label}: <b>${f2(p.pts)}</b>`;
+              const tip = `${head}<br>Running total: <b>${f2(s.cum)}</b>`;
+              const label = p.cls !== 'ingame' && pct > 12 ? f2(p.pts) : '';
+              return `<div class="seg ${p.cls}" style="width:calc(${pct}% - 2px);background-color:${segColor(s.key)}" data-tip="${esc(tip)}">${label}</div>`;
+            }).join('');
           }).join('');
+          const liveLabel = showLiveLabels ? `<span class="live-label" title="Points from games still on">${inGamePts > 0 ? '+' + inGamePts.toFixed(1) : ''}</span>` : '';
           let badge = '';
           if (t.place === 1) badge = `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500 text-slate-950">${div === '00' ? '🏆 CHAMP' : '1ST'}</span>`;
           else if (out) badge = `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-red-600 text-[#fff]" title="Cut after Week ${t.out_after}">${ordinal(t.place).toUpperCase()} · WK ${t.out_after}</span>`;
           else if (t.on_block) badge = '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40">ON THE BLOCK</span>';
           const moved = t.came_from ? (t.came_from > div ? ' <span title="Promoted into this division">⬆️</span>' : ' <span title="Relegated into this division">⬇️</span>') : '';
-          const liveChips = t.live ? `<span class="flex shrink-0 gap-0.5 text-[9px] font-bold">
-              <span class="px-1 rounded border bg-blue-500/20 text-blue-300 border-blue-500/40" title="Yet to play">${t.live.ytp}</span>
-              <span class="px-1 rounded border bg-yellow-400/20 text-yellow-300 border-yellow-400/50" title="Playing now">${t.live.in_game}</span>
-              <span class="px-1 rounded border bg-red-500/20 text-red-400 border-red-500/40" title="Done">${t.live.done}</span></span>` : '';
+          const liveChips = inLiveWeek(t) ? `<span class="flex shrink-0 gap-0.5">
+              <span class="stat stat-ytp" title="Yet to play: ${t.live.ytp} starter(s)">${t.live.ytp}</span>
+              <span class="stat stat-live" title="Playing now: ${t.live.in_game} starter(s)">${t.live.in_game}</span>
+              <span class="stat stat-done" title="Done: ${t.live.done} starter(s)">${t.live.done}</span></span>`
+            : anyLive ? '<span class="shrink-0" style="width:70px"></span>' : '';
           const place = t.place ?? rank;
           const pick = DRAFT_SLOT[div][place - 1];
           rows += `<div class="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 rounded-lg border px-2 py-1.5 ${out ? 'border-red-900/60 bg-red-950/20 opacity-70' : t.on_block ? 'border-red-800/60 bg-red-950/10' : 'border-slate-800 bg-slate-900'}">
@@ -306,7 +351,7 @@
               <div class="text-[13px] font-bold text-slate-100 truncate" title="${esc(t.name)}">${esc(t.name)}${moved}</div>
               <div class="flex items-center gap-1 mt-0.5">${badge}<span class="text-[10px] text-slate-500" title="Next season's pick in every round at this finish">${t.place != null || ps.final_weeks.length ? `x.${pick}` : ''}</span></div>
             </div>
-            <div class="basis-full order-last sm:order-none sm:basis-auto sm:flex-1 min-w-0"><div class="bar-track">${segHtml}</div></div>
+            <div class="basis-full order-last sm:order-none sm:basis-auto sm:flex-1 min-w-0"><div class="flex items-center"><div class="bar-track">${segHtml}</div>${liveLabel}</div></div>
             ${liveChips}
             <div class="w-16 shrink-0 text-right text-sm font-black tabular-nums ${out ? 'text-slate-400' : 'text-slate-100'}">${f2(t.total)}</div>
           </div>`;
