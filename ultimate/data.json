@@ -1,12 +1,12 @@
 {
   "leagueId": "25918",
   "seasonYear": "2026",
-  "currentWeek": 12,
+  "currentWeek": 13,
   "isLive": false,
   "phase": "results",
   "displayWeek": 12,
   "lastCompletedWeek": 12,
-  "lastUpdated": "2026-12-02T10:26:55.136Z",
+  "lastUpdated": "2026-12-03T10:26:58.848Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -379,21 +379,21 @@
   },
   "liveDetails": {
     "0001": {
-      "doneScore": 159.88,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
     "0002": {
-      "doneScore": 232.45,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
-      "byeStarters": 0,
+      "finished": 0,
+      "byeStarters": 1,
       "emptySlots": 0
     },
     "0003": {
@@ -415,20 +415,20 @@
       "emptySlots": 0
     },
     "0005": {
-      "doneScore": 248.85,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
     "0006": {
-      "doneScore": 162.68,
+      "doneScore": 0,
       "liveScore": 0,
       "ytp": 0,
       "inGame": 0,
-      "finished": 12,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -460,11 +460,11 @@
       "emptySlots": 0
     },
     "0010": {
-      "doneScore": 162.72,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -478,11 +478,11 @@
       "emptySlots": 0
     },
     "0012": {
-      "doneScore": 232.14,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -514,11 +514,11 @@
       "emptySlots": 0
     },
     "0016": {
-      "doneScore": 172.67,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -568,12 +568,12 @@
       "emptySlots": 0
     },
     "0022": {
-      "doneScore": 232.85,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
-      "byeStarters": 0,
+      "finished": 0,
+      "byeStarters": 1,
       "emptySlots": 0
     },
     "0023": {
@@ -586,11 +586,11 @@
       "emptySlots": 0
     },
     "0024": {
-      "doneScore": 196.25,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 12,
       "inGame": 0,
-      "finished": 12,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     }
