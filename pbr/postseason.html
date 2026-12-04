@@ -68,18 +68,16 @@
 
   <main class="max-w-5xl mx-auto px-4 mt-6 space-y-6">
 
-    <div id="status-banner" class="rounded-xl px-4 py-3 text-sm border"></div>
-
-    <!-- Team focus: same picker and saved choice (localStorage pbr_focused_team) as the dashboard -->
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-xl flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <div class="flex items-center gap-2 w-full sm:w-auto">
+    <!-- Status on the left; team focus on the right (same picker and saved choice, localStorage pbr_focused_team, as the dashboard) -->
+    <div id="status-banner" class="rounded-xl px-4 py-3 text-sm border flex flex-col md:flex-row md:items-center md:justify-between gap-x-4 gap-y-3">
+      <div id="status-text" class="min-w-0"></div>
+      <div class="flex items-center gap-2 shrink-0 w-full md:w-auto" title="Puts your team's division first and highlights your team">
         <label for="team-focus-select" class="text-xs font-black uppercase tracking-wider text-sky-400 flex items-center gap-1 shrink-0">🎯 Focus:</label>
         <select id="team-focus-select" onchange="onTeamFocusChange(this.value)"
-          class="bg-slate-950 border border-sky-500/40 text-sky-300 font-bold text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-sky-400 cursor-pointer w-full sm:w-auto">
+          class="bg-slate-950 border border-sky-500/40 text-sky-300 font-bold text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-sky-400 cursor-pointer w-full md:w-auto md:max-w-[14rem]">
           <option value="">All Teams (No Focus)</option>
         </select>
       </div>
-      <span class="text-[11px] text-slate-400">Puts your team's division first and highlights your team.</span>
     </div>
 
     <!-- 1. Postseason bonus (collapsed by default; the 2-minute refresh leaves it as the viewer set it) -->
@@ -196,16 +194,15 @@
         data = JSON.parse(text);
         render();
       } catch (e) {
-        document.getElementById('status-banner').textContent = 'Could not load data.json: ' + e.message;
+        document.getElementById('status-text').textContent = 'Could not load data.json: ' + e.message;
       }
     }
 
     function render() {
       const ps = data.postseason;
-      const banner = document.getElementById('status-banner');
       if (!ps) {
-        banner.className = 'rounded-xl px-4 py-3 text-sm border border-slate-700 bg-slate-900 text-slate-300';
-        banner.textContent = 'The postseason projection appears once the next score sync runs.';
+        document.getElementById('status-banner').className = BANNER_BASE + ' border-slate-700 bg-slate-900 text-slate-300';
+        document.getElementById('status-text').textContent = 'The postseason projection appears once the next score sync runs.';
         return;
       }
       renderBanner(ps);
@@ -225,16 +222,20 @@
       return isNaN(d) ? '' : d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
     }
 
+    // The banner box keeps its layout classes; only its colors change with the state. The text goes in #status-text.
+    const BANNER_BASE = 'rounded-xl px-4 py-3 text-sm border flex flex-col md:flex-row md:items-center md:justify-between gap-x-4 gap-y-3';
+
     function renderBanner(ps) {
-      const banner = document.getElementById('status-banner');
+      const box = document.getElementById('status-banner');
+      const banner = document.getElementById('status-text');
       const tag = document.getElementById('bonus-tag');
       if (ps.live_week) {
-        banner.className = 'rounded-xl px-4 py-3 text-sm border border-blue-500/30 bg-blue-950/40 text-blue-100';
+        box.className = BANNER_BASE + ' border-blue-500/30 bg-blue-950/40 text-blue-100';
         // Like Ultimate: the chip glows LIVE only while an NFL game is on; between game windows it reads In Progress.
         const chip = ps.live.games_in_progress
           ? `<span class="live-indicator"><span class="live-dot"></span>LIVE - WEEK ${ps.live_week}</span>`
           : `<span class="week-indicator">Week ${ps.live_week} In Progress</span>`;
-        banner.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+        banner.innerHTML = `<div class="flex flex-col gap-y-1.5">
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">${chip}
               <span class="text-slate-300">${ps.live.games_final}/${ps.live.games_total} NFL games final${ps.live.games_in_progress ? `, ${ps.live.games_in_progress} playing now` : ''}.
               Week ${ps.live_week} points and any cut are tentative.</span></div>
@@ -245,13 +246,13 @@
             </div>
           </div>`;
       } else if (ps.status === 'projected') {
-        banner.className = 'rounded-xl px-4 py-3 text-sm border border-amber-500/40 bg-amber-950/30 text-amber-100';
+        box.className = BANNER_BASE + ' border-amber-500/40 bg-amber-950/30 text-amber-100';
         banner.innerHTML = `<span class="font-black uppercase tracking-wider text-amber-300">Projected</span>
           <span class="text-slate-300"> · Divisions assume the Week 12 promotion &amp; relegation goes as the Q3 standings sit now, and bonuses use
           per-week averages through Week ${ps.as_of_week}${ps.as_of_live ? ' (in progress)' : ''}. Everything locks when Week 12 is final.</span>`;
       } else {
         const last = ps.final_weeks[ps.final_weeks.length - 1];
-        banner.className = 'rounded-xl px-4 py-3 text-sm border border-emerald-500/30 bg-emerald-950/30 text-emerald-100';
+        box.className = BANNER_BASE + ' border-emerald-500/30 bg-emerald-950/30 text-emerald-100';
         banner.innerHTML = `<span class="font-black uppercase tracking-wider text-emerald-300">${last === 17 ? 'Final' : 'Official'}</span>
           <span class="text-slate-300"> · ${last ? `Results through Week ${last}.` : 'Divisions and bonuses are locked from the 12-week regular season. Week 13 is next.'}</span>`;
       }
