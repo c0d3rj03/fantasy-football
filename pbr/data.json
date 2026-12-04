@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T02:25:40.183Z"
+      "updated": "2026-12-04T02:35:38.719Z"
     },
     "divisions": {
       "00": {
@@ -7911,11 +7911,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 14.4
+              "13": 14.9
             },
-            "total": 14.4,
+            "total": 14.9,
             "cumulative": {
-              "13": 14.4
+              "13": 14.9
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 14.4
+              "in_game_points": 14.9
             }
           },
           {
