@@ -6,7 +6,7 @@
   "phase": "live",
   "displayWeek": 13,
   "lastCompletedWeek": 12,
-  "lastUpdated": "2026-12-04T02:46:06.708Z",
+  "lastUpdated": "2026-12-04T02:56:10.379Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -573,7 +573,7 @@
       "ytp": 10,
       "inGame": 2,
       "finished": 0,
-      "byeStarters": 1,
+      "byeStarters": 0,
       "emptySlots": 0
     },
     "0023": {
