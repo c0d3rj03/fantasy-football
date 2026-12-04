@@ -7734,12 +7734,7 @@
     "weeks_counted": 12,
     "projected_moves": null,
     "final_weeks": [],
-    "live_week": 13,
-    "live": {
-      "games_total": 14,
-      "games_final": 0,
-      "games_in_progress": 1
-    },
+    "live_week": null,
     "divisions": {
       "00": {
         "name": "Upper Division",
@@ -7754,22 +7749,12 @@
             "diff": 5.64,
             "bonus": 28.22,
             "name": "The Meaty Ogres",
-            "scores": {
-              "13": 2.16
-            },
-            "total": 30.38,
-            "cumulative": {
-              "13": 30.38
-            },
+            "scores": {},
+            "total": 28.22,
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 2.16
-            }
+            "on_block": false
           },
           {
             "id": "0002",
@@ -7778,22 +7763,12 @@
             "diff": 2.92,
             "bonus": 14.6,
             "name": "BattleBots",
-            "scores": {
-              "13": 0
-            },
+            "scores": {},
             "total": 14.6,
-            "cumulative": {
-              "13": 14.6
-            },
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0001",
@@ -7802,22 +7777,12 @@
             "diff": -0.22,
             "bonus": 0,
             "name": "Orcan Terror",
-            "scores": {
-              "13": 2.84
-            },
-            "total": 2.84,
-            "cumulative": {
-              "13": 2.84
-            },
+            "scores": {},
+            "total": 0,
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 2.84
-            }
+            "on_block": false
           },
           {
             "id": "0003",
@@ -7827,22 +7792,12 @@
             "bonus": 0,
             "name": "Shankly's Ghost",
             "came_from": "01",
-            "scores": {
-              "13": 0
-            },
+            "scores": {},
             "total": 0,
-            "cumulative": {
-              "13": 0
-            },
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 10,
-              "in_game": 0,
-              "done": 0,
-              "in_game_points": 0
-            }
+            "on_block": false
           }
         ]
       },
@@ -7860,22 +7815,12 @@
             "bonus": 80.43,
             "name": "Norsemen",
             "came_from": "02",
-            "scores": {
-              "13": 1.5
-            },
-            "total": 81.93,
-            "cumulative": {
-              "13": 81.93
-            },
+            "scores": {},
+            "total": 80.43,
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 1.5
-            }
+            "on_block": false
           },
           {
             "id": "0009",
@@ -7884,22 +7829,12 @@
             "diff": -4.75,
             "bonus": 23.75,
             "name": "Springfield Isotopes",
-            "scores": {
-              "13": 0
-            },
+            "scores": {},
             "total": 23.75,
-            "cumulative": {
-              "13": 23.75
-            },
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0006",
@@ -7908,22 +7843,12 @@
             "diff": -2.46,
             "bonus": 12.31,
             "name": "Ted Lasso",
-            "scores": {
-              "13": 0
-            },
+            "scores": {},
             "total": 12.31,
-            "cumulative": {
-              "13": 12.31
-            },
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0012",
@@ -7933,22 +7858,12 @@
             "bonus": 0,
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
-            "scores": {
-              "13": 5.7
-            },
-            "total": 5.7,
-            "cumulative": {
-              "13": 5.7
-            },
+            "scores": {},
+            "total": 0,
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 5.7
-            }
+            "on_block": false
           }
         ]
       },
@@ -7965,22 +7880,12 @@
             "diff": -20,
             "bonus": 100.01,
             "name": "The Wild Cards",
-            "scores": {
-              "13": 0
-            },
+            "scores": {},
             "total": 100.01,
-            "cumulative": {
-              "13": 100.01
-            },
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 10,
-              "in_game": 0,
-              "done": 0,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0008",
@@ -7989,46 +7894,12 @@
             "diff": -16.32,
             "bonus": 81.58,
             "name": "The Two Tones",
-            "scores": {
-              "13": 2.5
-            },
-            "total": 84.08,
-            "cumulative": {
-              "13": 84.08
-            },
+            "scores": {},
+            "total": 81.58,
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 2.5
-            }
-          },
-          {
-            "id": "0004",
-            "season_total": 1591.68,
-            "avg": 132.64,
-            "diff": 0,
-            "bonus": 0,
-            "name": "Hamsterdam",
-            "scores": {
-              "13": 3
-            },
-            "total": 3,
-            "cumulative": {
-              "13": 3
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 3
-            }
+            "on_block": false
           },
           {
             "id": "0005",
@@ -8038,22 +7909,26 @@
             "bonus": 1.32,
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
-            "scores": {
-              "13": 0
-            },
+            "scores": {},
             "total": 1.32,
-            "cumulative": {
-              "13": 1.32
-            },
+            "cumulative": {},
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 10,
-              "in_game": 0,
-              "done": 0,
-              "in_game_points": 0
-            }
+            "on_block": false
+          },
+          {
+            "id": "0004",
+            "season_total": 1591.68,
+            "avg": 132.64,
+            "diff": 0,
+            "bonus": 0,
+            "name": "Hamsterdam",
+            "scores": {},
+            "total": 0,
+            "cumulative": {},
+            "place": null,
+            "out_after": null,
+            "on_block": false
           }
         ]
       }
