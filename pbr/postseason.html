@@ -247,11 +247,10 @@
         const statLabel = d.stat === 'pf' ? 'PF' : 'PP';
         const refLabel = isUpper ? 'Midpoint' : 'Top';
         const rows = [...d.teams].sort((a, b) => b.bonus - a.bonus || b.avg - a.avg).map(t => {
-          const moved = t.came_from ? (t.came_from > div ? '<span title="Promoted" class="text-amber-400">⬆️</span>' : '<span title="Relegated" class="text-red-400">⬇️</span>') : '';
           const applied = t.mfl_bonus != null && Math.abs(t.mfl_bonus - t.bonus) > 0.005
             ? `<div class="text-[10px] text-amber-300">MFL: ${f2(t.mfl_bonus)}</div>` : '';
           return `<tr class="border-t border-slate-800/70">
-            <td class="py-1.5 pr-2"><div class="flex items-center gap-1 min-w-0">${moved}<span class="font-bold text-slate-100 truncate">${esc(t.name)}</span></div></td>
+            <td class="py-1.5 pr-2"><div class="flex items-center gap-1 min-w-0"><span class="font-bold text-slate-100 truncate">${esc(t.name)}</span></div></td>
             <td class="n py-1.5 px-1 text-slate-300" title="Season ${statLabel} ${f2(t.season_total)} over ${weeks} weeks">${f2(t.avg)}</td>
             <td class="n py-1.5 px-1 text-slate-400">${signed(t.diff)}</td>
             <td class="n py-1.5 pl-1 font-black ${t.bonus > 0 ? 'text-amber-300' : 'text-slate-500'}">${f2(t.bonus)}${applied}</td>
@@ -337,7 +336,6 @@
           if (t.place === 1) badge = `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500 text-slate-950">${div === '00' ? '🏆 CHAMP' : '1ST'}</span>`;
           else if (out) badge = `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-red-600 text-[#fff]" title="Cut after Week ${t.out_after}">${ordinal(t.place).toUpperCase()} · WK ${t.out_after}</span>`;
           else if (t.on_block) badge = '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40">ON THE BLOCK</span>';
-          const moved = t.came_from ? (t.came_from > div ? ' <span title="Promoted into this division">⬆️</span>' : ' <span title="Relegated into this division">⬇️</span>') : '';
           const liveChips = inLiveWeek(t) ? `<span class="flex shrink-0 gap-0.5">
               <span class="stat stat-ytp" title="Yet to play: ${t.live.ytp} starter(s)">${t.live.ytp}</span>
               <span class="stat stat-live" title="Playing now: ${t.live.in_game} starter(s)">${t.live.in_game}</span>
@@ -348,7 +346,7 @@
           rows += `<div class="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 rounded-lg border px-2 py-1.5 ${out ? 'border-red-900/60 bg-red-950/20 opacity-70' : t.on_block ? 'border-red-800/60 bg-red-950/10' : 'border-slate-800 bg-slate-900'}">
             <div class="w-5 text-right text-xs font-black text-slate-500 shrink-0">${place}</div>
             <div class="flex-1 sm:flex-none sm:w-44 min-w-0">
-              <div class="text-[13px] font-bold text-slate-100 truncate" title="${esc(t.name)}">${esc(t.name)}${moved}</div>
+              <div class="text-[13px] font-bold text-slate-100 truncate" title="${esc(t.name)}">${esc(t.name)}</div>
               <div class="flex items-center gap-1 mt-0.5">${badge}<span class="text-[10px] text-slate-500" title="Next season's pick in every round at this finish">${t.place != null || ps.final_weeks.length ? `x.${pick}` : ''}</span></div>
             </div>
             <div class="basis-full order-last sm:order-none sm:basis-auto sm:flex-1 min-w-0"><div class="flex items-center"><div class="bar-track">${segHtml}</div>${liveLabel}</div></div>
