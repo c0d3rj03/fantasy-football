@@ -215,8 +215,14 @@
       renderTimeline(ps);
       renderDivisions(ps);
       renderRecaps(ps);
-      const live = data.weekly_data?.[ps.as_of_week]?.live?.updated;
-      document.getElementById('updated').textContent = live ? 'Last update ' + new Date(live).toLocaleString() : '';
+      const live = ps.live?.updated || data.weekly_data?.[ps.as_of_week]?.live?.updated;
+      document.getElementById('updated').textContent = live ? 'Last update ' + asOf(live) : '';
+    }
+
+    // Viewer's local time, like Ultimate's header: "Thu, Dec 3, 6:52 PM PST".
+    function asOf(iso) {
+      const d = new Date(iso);
+      return isNaN(d) ? '' : d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
     }
 
     function renderBanner(ps) {
@@ -232,8 +238,11 @@
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">${chip}
               <span class="text-slate-300">${ps.live.games_final}/${ps.live.games_total} NFL games final${ps.live.games_in_progress ? `, ${ps.live.games_in_progress} playing now` : ''}.
               Week ${ps.live_week} points and any cut are tentative.</span></div>
-            <a href="https://www42.myfantasyleague.com/2026/live_scoring?L=63213" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold uppercase tracking-wide text-red-400 hover:underline whitespace-nowrap">MFL Live Scoring ↗</a>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              ${ps.live.updated ? `<span class="text-xs text-slate-400 whitespace-nowrap" title="When these scores last changed">Scores as of <b class="text-slate-200">${esc(asOf(ps.live.updated))}</b></span>` : ''}
+              <a href="https://www42.myfantasyleague.com/2026/live_scoring?L=63213" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-semibold uppercase tracking-wide text-red-400 hover:underline whitespace-nowrap">MFL Live Scoring ↗</a>
+            </div>
           </div>`;
       } else if (ps.status === 'projected') {
         banner.className = 'rounded-xl px-4 py-3 text-sm border border-amber-500/40 bg-amber-950/30 text-amber-100';

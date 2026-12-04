@@ -435,6 +435,12 @@ async function main() {
     const strip = o => JSON.stringify({ ...o, live: { ...o.live, updated: null } });
     if (strip(obj) === strip(old)) obj.live.updated = old.live.updated;
   });
+  // Same for the postseason week in progress (the page shows it as the scores' as-of time).
+  const ps = leagueData.postseason;
+  if (ps?.live && oldData?.postseason?.live?.updated) {
+    const strip = o => JSON.stringify({ ...o, live: { ...o.live, updated: null } });
+    if (strip(ps) === strip(oldData.postseason)) ps.live.updated = oldData.postseason.live.updated;
+  }
 
   fs.writeFileSync(dataPath, JSON.stringify(leagueData, null, 2));
   console.log(`Successfully generated complete data.json at ${dataPath}`);
@@ -517,7 +523,7 @@ async function buildPostseason(leagueData, franchises, liveWeek) {
     projected_moves: projectedMoves,
     final_weeks: finalWeeks,
     live_week: live ? live.week : null,
-    live: live ? { games_total: live.games_total, games_final: live.games_final, games_in_progress: live.games_in_progress } : undefined,
+    live: live ? { games_total: live.games_total, games_final: live.games_final, games_in_progress: live.games_in_progress, updated: new Date().toISOString() } : undefined,
     divisions: {}
   };
   for (const [div, d] of Object.entries(detail)) {
