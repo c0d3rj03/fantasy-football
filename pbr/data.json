@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T03:35:39.018Z"
+      "updated": "2026-12-04T03:45:38.223Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 7.71
+              "13": 9.95
             },
-            "total": 35.93,
+            "total": 38.17,
             "cumulative": {
-              "13": 35.93
+              "13": 38.17
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 7.71
+              "in_game_points": 9.95
             }
           },
           {
@@ -7804,11 +7804,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 10.86
+              "13": 14.16
             },
-            "total": 10.86,
+            "total": 14.16,
             "cumulative": {
-              "13": 10.86
+              "13": 14.16
             },
             "place": null,
             "out_after": null,
@@ -7817,7 +7817,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 10.86
+              "in_game_points": 14.16
             }
           },
           {
@@ -7879,6 +7879,31 @@
             }
           },
           {
+            "id": "0012",
+            "season_total": 1826.95,
+            "avg": 152.25,
+            "diff": 0,
+            "bonus": 0,
+            "name": "2 Roops, 1 Silva",
+            "came_from": "00",
+            "scores": {
+              "13": 32.75
+            },
+            "total": 32.75,
+            "cumulative": {
+              "13": 32.75
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 8,
+              "in_game": 2,
+              "done": 0,
+              "in_game_points": 32.75
+            }
+          },
+          {
             "id": "0009",
             "season_total": 1769.96,
             "avg": 147.5,
@@ -7900,31 +7925,6 @@
               "in_game": 1,
               "done": 0,
               "in_game_points": 4.8
-            }
-          },
-          {
-            "id": "0012",
-            "season_total": 1826.95,
-            "avg": 152.25,
-            "diff": 0,
-            "bonus": 0,
-            "name": "2 Roops, 1 Silva",
-            "came_from": "00",
-            "scores": {
-              "13": 24.2
-            },
-            "total": 24.2,
-            "cumulative": {
-              "13": 24.2
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 24.2
             }
           },
           {
@@ -7991,11 +7991,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 14.3
+              "13": 16.5
             },
-            "total": 95.88,
+            "total": 98.08,
             "cumulative": {
-              "13": 95.88
+              "13": 98.08
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 14.3
+              "in_game_points": 16.5
             }
           },
           {
