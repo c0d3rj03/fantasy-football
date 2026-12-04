@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T03:25:40.480Z"
+      "updated": "2026-12-04T03:35:39.018Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 6.19
+              "13": 7.71
             },
-            "total": 34.41,
+            "total": 35.93,
             "cumulative": {
-              "13": 34.41
+              "13": 35.93
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 6.19
+              "in_game_points": 7.71
             }
           },
           {
@@ -7804,11 +7804,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 10.74
+              "13": 10.86
             },
-            "total": 10.74,
+            "total": 10.86,
             "cumulative": {
-              "13": 10.74
+              "13": 10.86
             },
             "place": null,
             "out_after": null,
@@ -7817,7 +7817,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 10.74
+              "in_game_points": 10.86
             }
           },
           {
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 3.7
+              "13": 8.5
             },
-            "total": 84.13,
+            "total": 88.93,
             "cumulative": {
-              "13": 84.13
+              "13": 88.93
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 3.7
+              "in_game_points": 8.5
             }
           },
           {
@@ -7991,11 +7991,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 12.5
+              "13": 14.3
             },
-            "total": 94.08,
+            "total": 95.88,
             "cumulative": {
-              "13": 94.08
+              "13": 95.88
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 12.5
+              "in_game_points": 14.3
             }
           },
           {
