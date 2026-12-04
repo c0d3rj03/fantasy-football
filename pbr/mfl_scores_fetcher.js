@@ -82,16 +82,20 @@ async function fetchLiveWeek(starterRules) {
     console.warn(`⚠️ Could not fetch the NFL schedule for Week ${week} (no live week):`, e.message);
     return null;
   }
-  // MFL sometimes leaves gameSecondsRemaining off a game that has kicked off (Week 13 2026: the first ~20 minutes
-  // of the Thursday game), so a missing value falls back to the kickoff time: not started before it, in progress
-  // for 4.5 h after it (as the Apps Script live tick assumes), final after that.
+  // MFL's schedule servers disagree during a game: some answers leave gameSecondsRemaining off or still say
+  // 3600 (not started) well after kickoff (Week 13 2026, the Thursday game: no live week for ~20 minutes;
+  // back-to-back requests later gave 3600, 3600, 3196). So once kickoff has passed, a missing or full-game
+  // value counts as in progress for 4.5 h (as the Apps Script live tick assumes); a missing value after that
+  // counts as final.
   const nowSecs = Date.now() / 1000;
   const secsOf = g => {
     const n = parseInt(g.gameSecondsRemaining, 10);
-    if (!Number.isNaN(n)) return n;
     const kickoff = parseInt(g.kickoff, 10);
-    if (!kickoff || nowSecs < kickoff) return FULL_GAME_SECONDS;
-    return nowSecs < kickoff + 4.5 * 3600 ? FULL_GAME_SECONDS - 1 : 0;
+    const started = kickoff > 0 && nowSecs >= kickoff;
+    const window = started && nowSecs < kickoff + 4.5 * 3600;
+    if (!Number.isNaN(n) && !(window && n >= FULL_GAME_SECONDS)) return n;
+    if (!started) return FULL_GAME_SECONDS;
+    return window ? FULL_GAME_SECONDS - 1 : 0;
   };
   const games = {
     total: schedule.length,

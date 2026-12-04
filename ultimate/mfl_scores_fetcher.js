@@ -206,9 +206,23 @@ export async function runFetcher() {
     const sched = await fetchMFL('nflSchedule', { W: String(currentWeek) }, { nflData: true });
     const matchups = normalizeArray(sched.nflSchedule?.matchup);
     nflTeamsPlaying = new Set();
+    // MFL's schedule servers disagree during a game: some answers leave gameSecondsRemaining off or still say
+    // 3600 (not started) well after kickoff (Week 13 2026, the Thursday game: back-to-back requests gave 3600,
+    // 3600, 3196). So once kickoff has passed, a missing or full-game value counts as in progress for 4.5 h
+    // (as the Apps Script live tick assumes); a missing value after that counts as final.
+    const nowSecs = Date.now() / 1000;
+    const secsOf = m => {
+      const n = parseInt(m.gameSecondsRemaining, 10);
+      const kickoff = parseInt(m.kickoff, 10);
+      const started = kickoff > 0 && nowSecs >= kickoff;
+      const window = started && nowSecs < kickoff + 4.5 * 3600;
+      if (!Number.isNaN(n) && !(window && n >= FULL_GAME_SECONDS)) return n;
+      if (!started) return FULL_GAME_SECONDS;
+      return window ? FULL_GAME_SECONDS - 1 : 0;
+    };
     matchups.forEach(m => {
       normalizeArray(m.team).forEach(t => nflTeamsPlaying.add(t.id));
-      const secs = parseInt(m.gameSecondsRemaining, 10);
+      const secs = secsOf(m);
       if (secs > 0 && secs < FULL_GAME_SECONDS) gamesInProgress++;
       if (!(secs < FULL_GAME_SECONDS)) gamesNotStarted++;
     });
