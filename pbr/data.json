@@ -7803,11 +7803,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 4.87
+              "13": 7.87
             },
-            "total": 4.87,
+            "total": 7.87,
             "cumulative": {
-              "13": 4.87
+              "13": 7.87
             },
             "place": null,
             "out_after": null,
@@ -7816,7 +7816,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 4.87
+              "in_game_points": 7.87
             }
           },
           {
@@ -7885,11 +7885,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 2.9
+              "13": 4.8
             },
-            "total": 26.65,
+            "total": 28.55,
             "cumulative": {
-              "13": 26.65
+              "13": 28.55
             },
             "place": null,
             "out_after": null,
@@ -7898,7 +7898,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 2.9
+              "in_game_points": 4.8
             }
           },
           {
@@ -7909,11 +7909,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 1.25
+              "13": 1.95
             },
-            "total": 13.56,
+            "total": 14.26,
             "cumulative": {
-              "13": 13.56
+              "13": 14.26
             },
             "place": null,
             "out_after": null,
@@ -7922,7 +7922,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 1.25
+              "in_game_points": 1.95
             }
           },
           {
