@@ -7755,11 +7755,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 1.28
+              "13": 1.84
             },
-            "total": 29.5,
+            "total": 30.06,
             "cumulative": {
-              "13": 29.5
+              "13": 30.06
             },
             "place": null,
             "out_after": null,
@@ -7768,7 +7768,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 1.28
+              "in_game_points": 1.84
             }
           },
           {
@@ -7803,11 +7803,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 3.61
+              "13": 4.87
             },
-            "total": 3.61,
+            "total": 4.87,
             "cumulative": {
-              "13": 3.61
+              "13": 4.87
             },
             "place": null,
             "out_after": null,
@@ -7816,7 +7816,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 3.61
+              "in_game_points": 4.87
             }
           },
           {
@@ -7885,11 +7885,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 0
+              "13": 2.9
             },
-            "total": 23.75,
+            "total": 26.65,
             "cumulative": {
-              "13": 23.75
+              "13": 26.65
             },
             "place": null,
             "out_after": null,
@@ -7898,7 +7898,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0
+              "in_game_points": 2.9
             }
           },
           {
@@ -7909,11 +7909,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 0.85
+              "13": 1.25
             },
-            "total": 13.16,
+            "total": 13.56,
             "cumulative": {
-              "13": 13.16
+              "13": 13.56
             },
             "place": null,
             "out_after": null,
@@ -7922,7 +7922,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0.85
+              "in_game_points": 1.25
             }
           },
           {
@@ -7934,11 +7934,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 6.2
+              "13": 8
             },
-            "total": 6.2,
+            "total": 8,
             "cumulative": {
-              "13": 6.2
+              "13": 8
             },
             "place": null,
             "out_after": null,
@@ -7947,7 +7947,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 6.2
+              "in_game_points": 8
             }
           }
         ]
@@ -7990,11 +7990,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 2.8
+              "13": 3.6
             },
-            "total": 84.38,
+            "total": 85.18,
             "cumulative": {
-              "13": 84.38
+              "13": 85.18
             },
             "place": null,
             "out_after": null,
@@ -8003,7 +8003,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 2.8
+              "in_game_points": 3.6
             }
           },
           {
