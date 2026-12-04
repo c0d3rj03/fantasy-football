@@ -70,12 +70,17 @@
 
     <div id="status-banner" class="rounded-xl px-4 py-3 text-sm border"></div>
 
-    <!-- 1. Postseason bonus -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-800 pb-3">
-        <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>🧮</span> Postseason Bonus</h2>
-        <span id="bonus-tag" class="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded"></span>
-      </div>
+    <!-- 1. Postseason bonus (collapsed by default; the 2-minute refresh leaves it as the viewer set it) -->
+    <details id="bonus-section" class="group bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
+      <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none p-4 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>🧮</span> Postseason Bonus
+          <span class="text-[11px] font-semibold text-slate-400 group-open:hidden">· how the head start works</span></h2>
+        <span class="flex items-center gap-2">
+          <span id="bonus-tag" class="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded"></span>
+          <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd"/></svg>
+        </span>
+      </summary>
+      <div class="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 border-t border-slate-800 space-y-4">
 
       <p class="text-sm text-slate-300 leading-relaxed">
         Every team plays inside its post-Q3 division. There are no head-to-head games: weekly scores add up across Weeks 13-17,
@@ -105,7 +110,8 @@
       <div id="projected-moves" class="hidden text-xs text-slate-300 bg-indigo-950/30 border border-indigo-500/30 rounded-xl px-3 py-2"></div>
 
       <div id="bonus-tables" class="grid grid-cols-1 lg:grid-cols-3 gap-3"></div>
-    </section>
+      </div>
+    </details>
 
     <!-- 2. Guillotine bars -->
     <section class="space-y-3">
