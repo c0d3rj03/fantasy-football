@@ -70,6 +70,18 @@
 
     <div id="status-banner" class="rounded-xl px-4 py-3 text-sm border"></div>
 
+    <!-- Team focus: same picker and saved choice (localStorage pbr_focused_team) as the dashboard -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 shadow-xl flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <label for="team-focus-select" class="text-xs font-black uppercase tracking-wider text-sky-400 flex items-center gap-1 shrink-0">🎯 Focus:</label>
+        <select id="team-focus-select" onchange="onTeamFocusChange(this.value)"
+          class="bg-slate-950 border border-sky-500/40 text-sky-300 font-bold text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-sky-400 cursor-pointer w-full sm:w-auto">
+          <option value="">All Teams (No Focus)</option>
+        </select>
+      </div>
+      <span class="text-[11px] text-slate-400">Puts your team's division first and highlights your team.</span>
+    </div>
+
     <!-- 1. Postseason bonus (collapsed by default; the 2-minute refresh leaves it as the viewer set it) -->
     <details id="bonus-section" class="group bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
       <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none p-4 sm:px-5 flex flex-wrap items-center justify-between gap-2">
@@ -147,6 +159,27 @@
 
     let data = null;
     let lastText = null;
+    let focusedTeamId = '';
+    try { focusedTeamId = localStorage.getItem('pbr_focused_team') || ''; } catch (e) { /* storage blocked */ }
+
+    // The focused team's division comes first; the rest keep Upper, Middle, Lower order.
+    function divOrder(ps) {
+      const mine = DIV_ORDER.find(div => ps.divisions[div]?.teams.some(t => t.id === focusedTeamId));
+      return mine ? [mine, ...DIV_ORDER.filter(div => div !== mine)] : DIV_ORDER;
+    }
+
+    function populateTeamFocusDropdown(ps) {
+      const select = document.getElementById('team-focus-select');
+      const teams = Object.values(ps.divisions).flatMap(d => d.teams).sort((a, b) => a.name.localeCompare(b.name));
+      select.innerHTML = '<option value="">All Teams (No Focus)</option>' + teams.map(t =>
+        `<option value="${esc(t.id)}"${t.id === focusedTeamId ? ' selected' : ''}>${esc(t.name)}</option>`).join('');
+    }
+
+    function onTeamFocusChange(val) {
+      focusedTeamId = val;
+      try { localStorage.setItem('pbr_focused_team', val); } catch (e) { /* storage blocked */ }
+      if (data?.postseason) render();
+    }
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const f2 = n => (Number(n) || 0).toFixed(2);
@@ -176,6 +209,7 @@
         return;
       }
       renderBanner(ps);
+      populateTeamFocusDropdown(ps);
       renderBonus(ps);
       renderLegend(ps);
       renderTimeline(ps);
@@ -246,7 +280,7 @@
       }
 
       const weeks = ps.weeks_counted;
-      document.getElementById('bonus-tables').innerHTML = DIV_ORDER.map(div => {
+      document.getElementById('bonus-tables').innerHTML = divOrder(ps).map(div => {
         const d = ps.divisions[div];
         if (!d) return '';
         const isUpper = div === '00';
@@ -255,14 +289,16 @@
         const rows = [...d.teams].sort((a, b) => b.bonus - a.bonus || b.avg - a.avg).map(t => {
           const applied = t.mfl_bonus != null && Math.abs(t.mfl_bonus - t.bonus) > 0.005
             ? `<div class="text-[10px] text-amber-300">MFL: ${f2(t.mfl_bonus)}</div>` : '';
-          return `<tr class="border-t border-slate-800/70">
-            <td class="py-1.5 pr-2"><div class="flex items-center gap-1 min-w-0"><span class="font-bold text-slate-100 truncate">${esc(t.name)}</span></div></td>
+          const mine = t.id === focusedTeamId;
+          return `<tr class="border-t border-slate-800/70${mine ? ' bg-sky-950/80' : ''}">
+            <td class="py-1.5 pr-2"><div class="flex items-center gap-1 min-w-0"><span class="${mine ? 'font-black text-sky-300' : 'font-bold text-slate-100'} truncate">${esc(t.name)}</span></div></td>
             <td class="n py-1.5 px-1 text-slate-300" title="Season ${statLabel} ${f2(t.season_total)} over ${weeks} weeks">${f2(t.avg)}</td>
             <td class="n py-1.5 px-1 text-slate-400">${signed(t.diff)}</td>
             <td class="n py-1.5 pl-1 font-black ${t.bonus > 0 ? 'text-amber-300' : 'text-slate-500'}">${f2(t.bonus)}${applied}</td>
           </tr>`;
         }).join('');
-        return `<div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
+        const hasMine = d.teams.some(t => t.id === focusedTeamId);
+        return `<div class="bg-slate-950/60 border ${hasMine ? 'border-sky-500/50' : 'border-slate-800'} rounded-xl p-3">
           <div class="flex items-baseline justify-between mb-1">
             <h3 class="text-sm font-black text-slate-100">${esc(d.name)}</h3>
             <span class="text-[11px] text-slate-400">${refLabel} <b class="text-slate-200">${f2(d.reference)}</b> ${statLabel}/wk</span>
@@ -305,7 +341,7 @@
       const inLiveWeek = t => ps.live_week && t.live && t.cumulative?.[ps.live_week] != null;
       // Like Ultimate, every track leaves room at the end for the in-game label once any team has in-game points.
       const showLiveLabels = Object.values(ps.divisions).some(d => d.teams.some(t => inLiveWeek(t) && t.live.in_game_points > 0));
-      document.getElementById('divisions').innerHTML = DIV_ORDER.map(div => {
+      document.getElementById('divisions').innerHTML = divOrder(ps).map(div => {
         const d = ps.divisions[div];
         if (!d) return '';
         const max = Math.max(1, ...d.teams.map(t => t.total || 0));
@@ -349,10 +385,13 @@
             : anyLive ? '<span class="shrink-0" style="width:70px"></span>' : '';
           const place = t.place ?? rank;
           const pick = DRAFT_SLOT[div][place - 1];
-          rows += `<div class="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 rounded-lg border px-2 py-1.5 ${out ? 'border-red-900/60 bg-red-950/20 opacity-70' : t.on_block ? 'border-red-800/60 bg-red-950/10' : 'border-slate-800 bg-slate-900'}">
+          const mine = t.id === focusedTeamId;
+          const rowCls = mine ? `border-sky-400/80 ring-1 ring-sky-400/50 bg-sky-950/60${out ? ' opacity-70' : ''}`
+            : out ? 'border-red-900/60 bg-red-950/20 opacity-70' : t.on_block ? 'border-red-800/60 bg-red-950/10' : 'border-slate-800 bg-slate-900';
+          rows += `<div class="flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1 rounded-lg border px-2 py-1.5 ${rowCls}">
             <div class="w-5 text-right text-xs font-black text-slate-500 shrink-0">${place}</div>
             <div class="flex-1 sm:flex-none sm:w-44 min-w-0">
-              <div class="text-[13px] font-bold text-slate-100 truncate" title="${esc(t.name)}">${esc(t.name)}</div>
+              <div class="text-[13px] ${mine ? 'font-black text-sky-300' : 'font-bold text-slate-100'} truncate" title="${esc(t.name)}">${esc(t.name)}</div>
               <div class="flex items-center gap-1 mt-0.5">${badge}<span class="text-[10px] text-slate-500" title="Next season's pick in every round at this finish">${t.place != null || ps.final_weeks.length ? `x.${pick}` : ''}</span></div>
             </div>
             <div class="basis-full order-last sm:order-none sm:basis-auto sm:flex-1 min-w-0"><div class="flex items-center"><div class="bar-track">${segHtml}</div>${liveLabel}</div></div>
@@ -361,8 +400,8 @@
           </div>`;
         });
 
-        const tableRows = d.teams.map(t => `<tr class="border-t border-slate-800/70">
-            <td class="py-1 pr-2 text-slate-200">${esc(t.name)}</td>
+        const tableRows = d.teams.map(t => `<tr class="border-t border-slate-800/70${t.id === focusedTeamId ? ' bg-sky-950/80' : ''}">
+            <td class="py-1 pr-2 ${t.id === focusedTeamId ? 'font-black text-sky-300' : 'text-slate-200'}">${esc(t.name)}</td>
             <td class="n px-1">${f2(t.mfl_bonus ?? t.bonus)}</td>
             ${WEEKS.map(w => `<td class="n px-1">${t.scores?.[w] != null && t.cumulative?.[w] != null ? f2(t.scores[w]) : '–'}</td>`).join('')}
             <td class="n pl-1 font-black text-slate-100">${f2(t.total)}</td>
