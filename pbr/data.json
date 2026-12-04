@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T02:55:36.919Z"
+      "updated": "2026-12-04T03:05:37.748Z"
     },
     "divisions": {
       "00": {
@@ -7804,11 +7804,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 9.7
+              "13": 10.62
             },
-            "total": 9.7,
+            "total": 10.62,
             "cumulative": {
-              "13": 9.7
+              "13": 10.62
             },
             "place": null,
             "out_after": null,
@@ -7817,7 +7817,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 9.7
+              "in_game_points": 10.62
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 1.95
+              "13": 2.25
             },
-            "total": 14.26,
+            "total": 14.56,
             "cumulative": {
-              "13": 14.26
+              "13": 14.56
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 1.95
+              "in_game_points": 2.25
             }
           }
         ]
@@ -7991,11 +7991,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 4.1
+              "13": 12.8
             },
-            "total": 85.68,
+            "total": 94.38,
             "cumulative": {
-              "13": 85.68
+              "13": 94.38
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 4.1
+              "in_game_points": 12.8
             }
           },
           {
@@ -8015,11 +8015,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 4.9
+              "13": 7.1
             },
-            "total": 4.9,
+            "total": 7.1,
             "cumulative": {
-              "13": 4.9
+              "13": 7.1
             },
             "place": null,
             "out_after": null,
@@ -8028,7 +8028,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 4.9
+              "in_game_points": 7.1
             }
           },
           {
