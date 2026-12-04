@@ -7755,11 +7755,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 0.72
+              "13": 0.92
             },
-            "total": 28.94,
+            "total": 29.14,
             "cumulative": {
-              "13": 28.94
+              "13": 29.14
             },
             "place": null,
             "out_after": null,
@@ -7768,7 +7768,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0.72
+              "in_game_points": 0.92
             }
           },
           {
@@ -7861,11 +7861,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 0
+              "13": 1.5
             },
-            "total": 80.43,
+            "total": 81.93,
             "cumulative": {
-              "13": 80.43
+              "13": 81.93
             },
             "place": null,
             "out_after": null,
@@ -7874,7 +7874,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0
+              "in_game_points": 1.5
             }
           },
           {
@@ -7990,11 +7990,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 0
+              "13": 1.5
             },
-            "total": 81.58,
+            "total": 83.08,
             "cumulative": {
-              "13": 81.58
+              "13": 83.08
             },
             "place": null,
             "out_after": null,
@@ -8003,7 +8003,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 0
+              "in_game_points": 1.5
             }
           },
           {
