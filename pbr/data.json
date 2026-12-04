@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T03:45:38.223Z"
+      "updated": "2026-12-04T03:55:41.117Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 9.95
+              "13": 10.65
             },
-            "total": 38.17,
+            "total": 38.87,
             "cumulative": {
-              "13": 38.17
+              "13": 38.87
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 9.95
+              "in_game_points": 10.65
             }
           },
           {
@@ -7804,11 +7804,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 14.16
+              "13": 15.04
             },
-            "total": 14.16,
+            "total": 15.04,
             "cumulative": {
-              "13": 14.16
+              "13": 15.04
             },
             "place": null,
             "out_after": null,
@@ -7817,7 +7817,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 14.16
+              "in_game_points": 15.04
             }
           },
           {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 32.75
+              "13": 34.05
             },
-            "total": 32.75,
+            "total": 34.05,
             "cumulative": {
-              "13": 32.75
+              "13": 34.05
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 32.75
+              "in_game_points": 34.05
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 4.8
+              "13": 6.3
             },
-            "total": 28.55,
+            "total": 30.05,
             "cumulative": {
-              "13": 28.55
+              "13": 30.05
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 4.8
+              "in_game_points": 6.3
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 2.25
+              "13": 2.65
             },
-            "total": 14.56,
+            "total": 14.96,
             "cumulative": {
-              "13": 14.56
+              "13": 14.96
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 2.25
+              "in_game_points": 2.65
             }
           }
         ]
@@ -7959,6 +7959,30 @@
         "reference": 132.64,
         "ties": [],
         "teams": [
+          {
+            "id": "0008",
+            "season_total": 1395.89,
+            "avg": 116.32,
+            "diff": -16.32,
+            "bonus": 81.58,
+            "name": "The Two Tones",
+            "scores": {
+              "13": 20.7
+            },
+            "total": 102.28,
+            "cumulative": {
+              "13": 102.28
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 8,
+              "in_game": 2,
+              "done": 0,
+              "in_game_points": 20.7
+            }
+          },
           {
             "id": "0011",
             "season_total": 1351.66,
@@ -7981,30 +8005,6 @@
               "in_game": 0,
               "done": 0,
               "in_game_points": 0
-            }
-          },
-          {
-            "id": "0008",
-            "season_total": 1395.89,
-            "avg": 116.32,
-            "diff": -16.32,
-            "bonus": 81.58,
-            "name": "The Two Tones",
-            "scores": {
-              "13": 16.5
-            },
-            "total": 98.08,
-            "cumulative": {
-              "13": 98.08
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 16.5
             }
           },
           {
