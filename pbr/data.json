@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T03:05:37.748Z"
+      "updated": "2026-12-04T03:15:44.167Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 7.35
+              "13": 5.95
             },
-            "total": 35.57,
+            "total": 34.17,
             "cumulative": {
-              "13": 35.57
+              "13": 34.17
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 7.35
+              "in_game_points": 5.95
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 18.4
+              "13": 21.8
             },
-            "total": 18.4,
+            "total": 21.8,
             "cumulative": {
-              "13": 18.4
+              "13": 21.8
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 18.4
+              "in_game_points": 21.8
             }
           },
           {
