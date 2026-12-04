@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T03:15:44.167Z"
+      "updated": "2026-12-04T03:25:40.480Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 5.95
+              "13": 6.19
             },
-            "total": 34.17,
+            "total": 34.41,
             "cumulative": {
-              "13": 34.17
+              "13": 34.41
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 5.95
+              "in_game_points": 6.19
             }
           },
           {
@@ -7780,11 +7780,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 5.45
+              "13": 5.35
             },
-            "total": 20.05,
+            "total": 19.95,
             "cumulative": {
-              "13": 20.05
+              "13": 19.95
             },
             "place": null,
             "out_after": null,
@@ -7793,7 +7793,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 5.45
+              "in_game_points": 5.35
             }
           },
           {
@@ -7804,11 +7804,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 10.62
+              "13": 10.74
             },
-            "total": 10.62,
+            "total": 10.74,
             "cumulative": {
-              "13": 10.62
+              "13": 10.74
             },
             "place": null,
             "out_after": null,
@@ -7817,7 +7817,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 10.62
+              "in_game_points": 10.74
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 21.8
+              "13": 24.2
             },
-            "total": 21.8,
+            "total": 24.2,
             "cumulative": {
-              "13": 21.8
+              "13": 24.2
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 21.8
+              "in_game_points": 24.2
             }
           },
           {
@@ -7991,11 +7991,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 12.8
+              "13": 12.5
             },
-            "total": 94.38,
+            "total": 94.08,
             "cumulative": {
-              "13": 94.38
+              "13": 94.08
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 12.8
+              "in_game_points": 12.5
             }
           },
           {
@@ -8015,11 +8015,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 7.1
+              "13": 8.9
             },
-            "total": 7.1,
+            "total": 8.9,
             "cumulative": {
-              "13": 7.1
+              "13": 8.9
             },
             "place": null,
             "out_after": null,
@@ -8028,7 +8028,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 7.1
+              "in_game_points": 8.9
             }
           },
           {
