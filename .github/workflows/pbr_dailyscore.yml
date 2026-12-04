@@ -6,9 +6,19 @@ name: PBR Score Sync (daily and live)
 # Refetches MFL into pbr/data.json. While a week is in progress the dashboard shows its
 # tentative scores, VP and standings (weekly_data[w].live); the week stays "played: false",
 # so the VP push and the Gemmy recap still wait for the Tuesday end-of-week run.
-# Read-only on MFL; no secrets needed. Commits only when the numbers changed.
+#
+# The daily run (not the live ticks) also rebuilds the Owner Pulse (pbr/pulse_data.json, pulse.html).
+# On Saturday and Sunday mornings (Eastern) it posts the week's lineup watch to #officialcomms, but only
+# when repo variable PBR_PULSE_SLACK is 1 (or by hand with pulse_post). It posts only if a starter is
+# flagged, and at most once a day.
+# Read-only on MFL. Commits only when the numbers changed.
 on:
   workflow_dispatch:
+    inputs:
+      pulse_post:
+        description: 'Owner Pulse: post the lineup watch to #officialcomms now (if anything is flagged)'
+        type: boolean
+        default: false
   repository_dispatch:
     types: [pbr-dailyscore-trigger, pbr-livescore-trigger]
 
@@ -37,13 +47,34 @@ jobs:
       - name: Fetch MFL results and the week in progress (data.json)
         run: node mfl_scores_fetcher.js
 
-      - name: Commit data.json
+      - name: Owner Pulse (pulse_data.json, weekend lineup watch)
+        if: github.event.action != 'pbr-livescore-trigger'
+        # A pulse failure must not hold back the score sync.
+        continue-on-error: true
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_PBR_BOT_TOKEN }}
+          PBR_SLACK_CHANNEL_OFFICIALCOMMS: ${{ secrets.PBR_SLACK_CHANNEL_OFFICIALCOMMS }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          PULSE_SLACK: ${{ vars.PBR_PULSE_SLACK }}
+          PULSE_POST_INPUT: ${{ github.event.inputs.pulse_post }}
+        run: |
+          DOW=$(TZ=America/New_York date +%u)
+          FLAG=""
+          if [ "$PULSE_POST_INPUT" = "true" ]; then
+            FLAG="--post"
+          elif [ "$PULSE_SLACK" = "1" ] && [ "${{ github.event.action }}" = "pbr-dailyscore-trigger" ] && { [ "$DOW" = "6" ] || [ "$DOW" = "7" ]; }; then
+            FLAG="--post"
+          fi
+          node owner_pulse.js $FLAG
+
+      - name: Commit data.json and pulse_data.json
         env:
           KIND: ${{ github.event.action == 'pbr-livescore-trigger' && 'live' || 'daily' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
+          if [ -f pulse_data.json ]; then git add pulse_data.json; fi
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

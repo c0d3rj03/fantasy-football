@@ -1,0 +1,2049 @@
+{
+  "version": 1,
+  "updated": "2026-12-04T02:32:25.206Z",
+  "season": "2026",
+  "through_week": 12,
+  "rules": {
+    "major_points": 4,
+    "rolling_weeks": 3,
+    "combo_multiplier": 1.5,
+    "levels": [
+      {
+        "key": "healthy",
+        "label": "Healthy",
+        "below": 1
+      },
+      {
+        "key": "tender",
+        "label": "Tender",
+        "below": 2.5
+      },
+      {
+        "key": "bruised",
+        "label": "Bruised",
+        "below": 4
+      },
+      {
+        "key": "battered",
+        "label": "Battered",
+        "below": 6
+      },
+      {
+        "key": "black",
+        "label": "Black & Blue",
+        "below": null
+      }
+    ],
+    "lineup": [
+      0,
+      0,
+      1,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "pickups": [
+      0,
+      0,
+      0.5,
+      1,
+      1.5,
+      1.5,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "trades": [
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      1,
+      1,
+      1,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+    ]
+  },
+  "teams": [
+    {
+      "id": "0004",
+      "name": "Hamsterdam",
+      "score": 2.33,
+      "prev_score": 2.17,
+      "level": "tender",
+      "level_label": "Tender",
+      "trend": "worsening",
+      "out_after": null,
+      "last_pickup": 1789083098,
+      "last_trade": 1792027539,
+      "last_move": 1792903597,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 5,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.5
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 5 weeks",
+              "points": 1.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 6 weeks",
+              "points": 1.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1.33
+        },
+        {
+          "week": 8,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 7 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.67
+        },
+        {
+          "week": 9,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 8 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.83
+        },
+        {
+          "week": 10,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 9 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 2
+        },
+        {
+          "week": 11,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 10 weeks",
+              "points": 2
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 5 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 2.5,
+          "combo": false,
+          "total": 2.5,
+          "score": 2.17
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 11 weeks",
+              "points": 2
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 6 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 2.5,
+          "combo": false,
+          "total": 2.5,
+          "score": 2.33
+        }
+      ]
+    },
+    {
+      "id": "0011",
+      "name": "The Wild Cards",
+      "score": 2,
+      "prev_score": 2,
+      "level": "tender",
+      "level_label": "Tender",
+      "trend": "steady",
+      "out_after": null,
+      "last_pickup": 1788798432,
+      "last_trade": 1793110208,
+      "last_move": 1793110208,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 5,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.5
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 5 weeks",
+              "points": 1.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 6 weeks",
+              "points": 1.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1.33
+        },
+        {
+          "week": 8,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 7 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.67
+        },
+        {
+          "week": 9,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 8 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.83
+        },
+        {
+          "week": 10,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 9 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 2
+        },
+        {
+          "week": 11,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 10 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 2
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 11 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 2
+        }
+      ]
+    },
+    {
+      "id": "0008",
+      "name": "The Two Tones",
+      "score": 1.5,
+      "prev_score": 1,
+      "level": "tender",
+      "level_label": "Tender",
+      "trend": "worsening",
+      "out_after": null,
+      "last_pickup": 1793199600,
+      "last_trade": 1778452371,
+      "last_move": 1793199600,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 4,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.5
+        },
+        {
+          "week": 5,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.5
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 5 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.5
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 6 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.33
+        },
+        {
+          "week": 8,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 7 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.5
+        },
+        {
+          "week": 9,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 8 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.5
+        },
+        {
+          "week": 10,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 9 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.67
+        },
+        {
+          "week": 11,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 10 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 11 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.5
+        }
+      ]
+    },
+    {
+      "id": "0003",
+      "name": "Shankly's Ghost",
+      "score": 1,
+      "prev_score": 1.33,
+      "level": "tender",
+      "level_label": "Tender",
+      "trend": "healing",
+      "out_after": null,
+      "last_pickup": 1796227200,
+      "last_trade": null,
+      "last_move": 1796227200,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 5 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 6 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.33
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 7 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.5
+        },
+        {
+          "week": 8,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 8 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.67
+        },
+        {
+          "week": 9,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 9 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.17
+        },
+        {
+          "week": 10,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 10 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 1.33
+        },
+        {
+          "week": 11,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 11 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 1.33
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 12 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "0001",
+      "name": "Orcan Terror",
+      "score": 0.67,
+      "prev_score": 0.5,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "worsening",
+      "out_after": null,
+      "last_pickup": 1796227200,
+      "last_trade": 1796187967,
+      "last_move": 1796227200,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 6,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 7,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 8,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 5 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 9,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 6 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.33
+        },
+        {
+          "week": 10,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 7 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.5
+        },
+        {
+          "week": 11,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 8 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.5
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 9 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.67
+        }
+      ]
+    },
+    {
+      "id": "0012",
+      "name": "2 Roops, 1 Silva",
+      "score": 0.5,
+      "prev_score": 0.17,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "worsening",
+      "out_after": null,
+      "last_pickup": 1793288312,
+      "last_trade": 1795043078,
+      "last_move": 1795366822,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 5 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 0.67
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 5 weeks",
+              "points": 1.5
+            },
+            {
+              "kind": "trades",
+              "label": "No trades in 6 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.33
+        },
+        {
+          "week": 8,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 1.17
+        },
+        {
+          "week": 9,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.67
+        },
+        {
+          "week": 10,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 11,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "id": "0007",
+      "name": "Norsemen",
+      "score": 0.17,
+      "prev_score": 0,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "worsening",
+      "out_after": null,
+      "last_pickup": 1793912474,
+      "last_trade": 1793112959,
+      "last_move": 1793912474,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 5,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.5
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 5 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.67
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 6 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.67
+        },
+        {
+          "week": 8,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.33
+        },
+        {
+          "week": 9,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.17
+        },
+        {
+          "week": 10,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 11,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        }
+      ]
+    },
+    {
+      "id": "0006",
+      "name": "Ted Lasso",
+      "score": 0.17,
+      "prev_score": 0,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "worsening",
+      "out_after": null,
+      "last_pickup": 1796227200,
+      "last_trade": 1795036903,
+      "last_move": 1796227200,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.5
+        },
+        {
+          "week": 8,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 5 weeks",
+              "points": 1.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1
+        },
+        {
+          "week": 9,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.83
+        },
+        {
+          "week": 10,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.5
+        },
+        {
+          "week": 11,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 12,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        }
+      ]
+    },
+    {
+      "id": "0002",
+      "name": "BattleBots",
+      "score": 0,
+      "prev_score": 0,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "steady",
+      "out_after": null,
+      "last_pickup": 1796338423,
+      "last_trade": 1794838043,
+      "last_move": 1796338423,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 6,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 7,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 8,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 9,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 10,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 11,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 12,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": "0005",
+      "name": "Peaky Fookin Blinders",
+      "score": 0,
+      "prev_score": 0,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "steady",
+      "out_after": null,
+      "last_pickup": 1795622400,
+      "last_trade": 1796187967,
+      "last_move": 1796187967,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 5 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "trades",
+              "label": "No trades in 6 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.33
+        },
+        {
+          "week": 8,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.33
+        },
+        {
+          "week": 9,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.17
+        },
+        {
+          "week": 10,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 11,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 12,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": "0009",
+      "name": "Springfield Isotopes",
+      "score": 0,
+      "prev_score": 0,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "steady",
+      "out_after": null,
+      "last_pickup": 1795622400,
+      "last_trade": 1795049267,
+      "last_move": 1796254644,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 6,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 7,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 8,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 9,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 10,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 11,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 12,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": "0010",
+      "name": "The Meaty Ogres",
+      "score": 0,
+      "prev_score": 0.67,
+      "level": "healthy",
+      "level_label": "Healthy",
+      "trend": "healing",
+      "out_after": null,
+      "last_pickup": 1796227200,
+      "last_trade": 1795049267,
+      "last_move": 1796227200,
+      "weeks": [
+        {
+          "week": 1,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 2,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 3,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 4,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        },
+        {
+          "week": 5,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 3 weeks",
+              "points": 0.5
+            }
+          ],
+          "major": 0,
+          "minor": 0.5,
+          "combo": false,
+          "total": 0.5,
+          "score": 0.17
+        },
+        {
+          "week": 6,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 4 weeks",
+              "points": 1
+            }
+          ],
+          "major": 0,
+          "minor": 1,
+          "combo": false,
+          "total": 1,
+          "score": 0.5
+        },
+        {
+          "week": 7,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 5 weeks",
+              "points": 1.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1
+        },
+        {
+          "week": 8,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 6 weeks",
+              "points": 1.5
+            }
+          ],
+          "major": 0,
+          "minor": 1.5,
+          "combo": false,
+          "total": 1.5,
+          "score": 1.33
+        },
+        {
+          "week": 9,
+          "hits": [
+            {
+              "kind": "pickups",
+              "label": "No pickups in 7 weeks",
+              "points": 2
+            }
+          ],
+          "major": 0,
+          "minor": 2,
+          "combo": false,
+          "total": 2,
+          "score": 1.67
+        },
+        {
+          "week": 10,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 1.17
+        },
+        {
+          "week": 11,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0.67
+        },
+        {
+          "week": 12,
+          "hits": [],
+          "major": 0,
+          "minor": 0,
+          "combo": false,
+          "total": 0,
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "watch": {
+    "week": 13,
+    "checked": "2026-12-04T02:32:25.203Z",
+    "injuries_checked": true,
+    "items": [],
+    "posted_on": null
+  },
+  "injury_cache": {
+    "1": {
+      "15329": null,
+      "17104": null
+    },
+    "2": {
+      "13635": null,
+      "14833": null,
+      "14867": null,
+      "16614": null
+    },
+    "3": {
+      "15319": null
+    },
+    "4": {
+      "15797": null,
+      "16194": null,
+      "16627": null,
+      "17506": null,
+      "17543": null
+    },
+    "5": {
+      "17520": null
+    },
+    "6": {
+      "14861": null,
+      "17045": null
+    },
+    "7": {
+      "15799": null,
+      "15802": null,
+      "17520": null
+    },
+    "8": {
+      "13593": null,
+      "14833": null,
+      "15799": null,
+      "15802": null,
+      "16190": null,
+      "16287": null,
+      "16432": null,
+      "17502": null
+    },
+    "9": {
+      "16626": null
+    },
+    "10": {
+      "15797": null,
+      "16620": null,
+      "17502": null
+    },
+    "11": {
+      "13630": null,
+      "14861": null,
+      "16644": null
+    },
+    "12": {
+      "13189": null,
+      "16216": null,
+      "16620": null,
+      "17104": null
+    }
+  }
+}
