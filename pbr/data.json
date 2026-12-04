@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-04T03:55:41.117Z"
+      "updated": "2026-12-04T04:05:36.757Z"
     },
     "divisions": {
       "00": {
@@ -7756,20 +7756,20 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 10.65
+              "13": 11.83
             },
-            "total": 38.87,
+            "total": 40.05,
             "cumulative": {
-              "13": 38.87
+              "13": 40.05
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 10.65
+              "in_game": 0,
+              "done": 1,
+              "in_game_points": 0
             }
           },
           {
@@ -7791,9 +7791,9 @@
             "on_block": false,
             "live": {
               "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 5.35
+              "in_game": 0,
+              "done": 1,
+              "in_game_points": 0
             }
           },
           {
@@ -7815,9 +7815,9 @@
             "on_block": false,
             "live": {
               "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 15.04
+              "in_game": 0,
+              "done": 2,
+              "in_game_points": 0
             }
           },
           {
@@ -7873,9 +7873,9 @@
             "on_block": false,
             "live": {
               "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 8.5
+              "in_game": 0,
+              "done": 1,
+              "in_game_points": 0
             }
           },
           {
@@ -7887,20 +7887,20 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 34.05
+              "13": 34.85
             },
-            "total": 34.05,
+            "total": 34.85,
             "cumulative": {
-              "13": 34.05
+              "13": 34.85
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 34.05
+              "in_game": 0,
+              "done": 2,
+              "in_game_points": 0
             }
           },
           {
@@ -7922,9 +7922,9 @@
             "on_block": false,
             "live": {
               "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 6.3
+              "in_game": 0,
+              "done": 1,
+              "in_game_points": 0
             }
           },
           {
@@ -7946,9 +7946,9 @@
             "on_block": false,
             "live": {
               "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 2.65
+              "in_game": 0,
+              "done": 1,
+              "in_game_points": 0
             }
           }
         ]
@@ -7978,9 +7978,9 @@
             "on_block": false,
             "live": {
               "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 20.7
+              "in_game": 0,
+              "done": 2,
+              "in_game_points": 0
             }
           },
           {
@@ -8026,9 +8026,9 @@
             "on_block": false,
             "live": {
               "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 8.9
+              "in_game": 0,
+              "done": 1,
+              "in_game_points": 0
             }
           },
           {
