@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-02T18:15:01.320Z",
+  "last_updated": "2026-12-05T17:51:36.550Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -2044,7 +2044,7 @@
       "name": "Springfield Isotopes",
       "player_id": "16595",
       "player": "Audric Estime (RB, NOS)",
-      "dropped": "Cody White (WR, FA)",
+      "dropped": "Cody White (WR, MIN)",
       "bid": 143,
       "period": "Q3",
       "tokens": 1
@@ -2157,7 +2157,7 @@
       "franchise": "0001",
       "name": "Orcan Terror",
       "player_id": "15717",
-      "player": "Dameon Pierce (RB, FA)",
+      "player": "Dameon Pierce (RB, CHI)",
       "dropped": "Spencer Rattler (QB, NOS)",
       "bid": 28,
       "period": "Q2",
