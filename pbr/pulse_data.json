@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04T02:32:25.206Z",
+  "updated": "2026-12-05T10:15:23.986Z",
   "season": "2026",
   "through_week": 12,
   "rules": {
@@ -1978,9 +1978,28 @@
   ],
   "watch": {
     "week": 13,
-    "checked": "2026-12-04T02:32:25.203Z",
+    "checked": "2026-12-05T10:15:23.986Z",
     "injuries_checked": true,
-    "items": [],
+    "items": [
+      {
+        "id": "0006",
+        "name": "Ted Lasso",
+        "flags": [
+          {
+            "kind": "inactive",
+            "player": "Brenton Strange (TE, JAC)",
+            "label": "Out",
+            "kickoff": 1796580000
+          },
+          {
+            "kind": "inactive",
+            "player": "Cam Skattebo (RB, NYG)",
+            "label": "Out",
+            "kickoff": 1796580000
+          }
+        ]
+      }
+    ],
     "posted_on": null
   },
   "injury_cache": {
