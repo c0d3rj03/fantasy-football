@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 8,
       "games_in_progress": 4,
-      "updated": "2026-12-06T22:55:41.870Z"
+      "updated": "2026-12-06T23:05:42.429Z"
     },
     "divisions": {
       "00": {
@@ -7774,6 +7774,30 @@
             }
           },
           {
+            "id": "0010",
+            "season_total": 1748.92,
+            "avg": 145.74,
+            "diff": 5.64,
+            "bonus": 28.22,
+            "name": "The Meaty Ogres",
+            "scores": {
+              "13": 86.64
+            },
+            "total": 114.86,
+            "cumulative": {
+              "13": 114.86
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 1,
+              "in_game": 3,
+              "done": 6,
+              "in_game_points": 22.6
+            }
+          },
+          {
             "id": "0001",
             "season_total": 1678.5,
             "avg": 139.88,
@@ -7795,30 +7819,6 @@
               "in_game": 2,
               "done": 7,
               "in_game_points": 35.6
-            }
-          },
-          {
-            "id": "0010",
-            "season_total": 1748.92,
-            "avg": 145.74,
-            "diff": 5.64,
-            "bonus": 28.22,
-            "name": "The Meaty Ogres",
-            "scores": {
-              "13": 85.24
-            },
-            "total": 113.46,
-            "cumulative": {
-              "13": 113.46
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 1,
-              "in_game": 3,
-              "done": 6,
-              "in_game_points": 21.2
             }
           },
           {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 133.24
+              "13": 135.34
             },
-            "total": 133.24,
+            "total": 135.34,
             "cumulative": {
-              "13": 133.24
+              "13": 135.34
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 24.34
+              "in_game_points": 26.44
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 96.87
+              "13": 99.91
             },
-            "total": 109.18,
+            "total": 112.22,
             "cumulative": {
-              "13": 109.18
+              "13": 112.22
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 19.09
+              "in_game_points": 22.13
             }
           },
           {
@@ -7991,11 +7991,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 83.45
+              "13": 90.95
             },
-            "total": 165.03,
+            "total": 172.53,
             "cumulative": {
-              "13": 165.03
+              "13": 172.53
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 0,
               "in_game": 3,
               "done": 7,
-              "in_game_points": 27.8
+              "in_game_points": 35.3
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 24.4
+              "13": 25.2
             },
-            "total": 24.4,
+            "total": 25.2,
             "cumulative": {
-              "13": 24.4
+              "13": 25.2
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 5,
               "in_game": 2,
               "done": 3,
-              "in_game_points": -1
+              "in_game_points": -0.2
             }
           }
         ]
