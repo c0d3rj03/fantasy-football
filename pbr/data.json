@@ -7737,9 +7737,9 @@
     "live_week": 13,
     "live": {
       "games_total": 14,
-      "games_final": 1,
-      "games_in_progress": 11,
-      "updated": "2026-12-06T21:55:39.395Z"
+      "games_final": 8,
+      "games_in_progress": 4,
+      "updated": "2026-12-06T22:05:45.189Z"
     },
     "divisions": {
       "00": {
@@ -7805,11 +7805,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 94.42
+              "13": 98.12
             },
-            "total": 94.42,
+            "total": 98.12,
             "cumulative": {
-              "13": 94.42
+              "13": 98.12
             },
             "place": null,
             "out_after": null,
@@ -7818,7 +7818,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 15.8
+              "in_game_points": 19.5
             }
           },
           {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 48.55
+              "13": 48.83
             },
-            "total": 63.15,
+            "total": 63.43,
             "cumulative": {
-              "13": 63.15
+              "13": 63.43
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 3,
               "in_game": 2,
               "done": 5,
-              "in_game_points": 10.56
+              "in_game_points": 10.84
             }
           }
         ]
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 93.2
+              "13": 97.1
             },
-            "total": 173.63,
+            "total": 177.53,
             "cumulative": {
-              "13": 173.63
+              "13": 177.53
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 12.8
+              "in_game_points": 16.7
             }
           },
           {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 128.25
+              "13": 129.01
             },
-            "total": 128.25,
+            "total": 129.01,
             "cumulative": {
-              "13": 128.25
+              "13": 129.01
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 19.35
+              "in_game_points": 20.11
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 90.77
+              "13": 92.03
             },
-            "total": 103.08,
+            "total": 104.34,
             "cumulative": {
-              "13": 103.08
+              "13": 104.34
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 12.99
+              "in_game_points": 14.25
             }
           },
           {
@@ -7967,11 +7967,11 @@
             "bonus": 100.01,
             "name": "The Wild Cards",
             "scores": {
-              "13": 74.34
+              "13": 84.44
             },
-            "total": 174.35,
+            "total": 184.45,
             "cumulative": {
-              "13": 174.35
+              "13": 184.45
             },
             "place": null,
             "out_after": null,
@@ -7980,7 +7980,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 9.85
+              "in_game_points": 19.95
             }
           },
           {
@@ -7991,11 +7991,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 68.1
+              "13": 71.25
             },
-            "total": 149.68,
+            "total": 152.83,
             "cumulative": {
-              "13": 149.68
+              "13": 152.83
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 0,
               "in_game": 3,
               "done": 7,
-              "in_game_points": 12.45
+              "in_game_points": 15.6
             }
           },
           {
