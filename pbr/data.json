@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 8,
       "games_in_progress": 4,
-      "updated": "2026-12-06T23:35:42.063Z"
+      "updated": "2026-12-06T23:45:38.911Z"
     },
     "divisions": {
       "00": {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 54.53
+              "13": 54.89
             },
-            "total": 69.13,
+            "total": 69.49,
             "cumulative": {
-              "13": 69.13
+              "13": 69.49
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 3,
               "in_game": 2,
               "done": 5,
-              "in_game_points": 16.54
+              "in_game_points": 16.9
             }
           }
         ]
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 102.8
+              "13": 104.3
             },
-            "total": 183.23,
+            "total": 184.73,
             "cumulative": {
-              "13": 183.23
+              "13": 184.73
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 22.4
+              "in_game_points": 23.9
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 105.89
+              "13": 108.74
             },
-            "total": 118.2,
+            "total": 121.05,
             "cumulative": {
-              "13": 118.2
+              "13": 121.05
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 28.11
+              "in_game_points": 30.96
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 66.49
+              "13": 74.31
             },
-            "total": 90.24,
+            "total": 98.06,
             "cumulative": {
-              "13": 90.24
+              "13": 98.06
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 2,
               "in_game": 6,
               "done": 2,
-              "in_game_points": 49.09
+              "in_game_points": 56.91
             }
           }
         ]
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 27.2
+              "13": 35.5
             },
-            "total": 27.2,
+            "total": 35.5,
             "cumulative": {
-              "13": 27.2
+              "13": 35.5
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 5,
               "in_game": 2,
               "done": 3,
-              "in_game_points": 1.8
+              "in_game_points": 10.1
             }
           }
         ]
