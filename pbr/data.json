@@ -7737,9 +7737,9 @@
     "live_week": 13,
     "live": {
       "games_total": 14,
-      "games_final": 3,
-      "games_in_progress": 7,
-      "updated": "2026-12-06T21:15:45.118Z"
+      "games_final": 4,
+      "games_in_progress": 8,
+      "updated": "2026-12-06T21:25:41.133Z"
     },
     "divisions": {
       "00": {
@@ -7768,9 +7768,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 38.9
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -7816,9 +7816,9 @@
             "on_block": false,
             "live": {
               "ytp": 3,
-              "in_game": 1,
-              "done": 6,
-              "in_game_points": 13.1
+              "in_game": 0,
+              "done": 7,
+              "in_game_points": 0
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 84.98
+              "13": 86
             },
-            "total": 97.29,
+            "total": 98.31,
             "cumulative": {
-              "13": 97.29
+              "13": 98.31
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 7.2
+              "in_game_points": 8.22
             }
           },
           {
@@ -7946,9 +7946,9 @@
             "on_block": false,
             "live": {
               "ytp": 8,
-              "in_game": 1,
-              "done": 1,
-              "in_game_points": 11.1
+              "in_game": 0,
+              "done": 2,
+              "in_game_points": 0
             }
           }
         ]
@@ -7967,20 +7967,20 @@
             "bonus": 100.01,
             "name": "The Wild Cards",
             "scores": {
-              "13": 64.49
+              "13": 65.19
             },
-            "total": 164.5,
+            "total": 165.2,
             "cumulative": {
-              "13": 164.5
+              "13": 165.2
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 4,
-              "done": 5,
-              "in_game_points": 11.6
+              "in_game": 2,
+              "done": 7,
+              "in_game_points": 0.7
             }
           },
           {
@@ -7991,20 +7991,20 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 59.95
+              "13": 64
             },
-            "total": 141.53,
+            "total": 145.58,
             "cumulative": {
-              "13": 141.53
+              "13": 145.58
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 4,
-              "done": 6,
-              "in_game_points": 21.7
+              "in_game": 3,
+              "done": 7,
+              "in_game_points": 8.35
             }
           },
           {
@@ -8027,9 +8027,9 @@
             "on_block": false,
             "live": {
               "ytp": 4,
-              "in_game": 2,
-              "done": 4,
-              "in_game_points": 13.24
+              "in_game": 0,
+              "done": 6,
+              "in_game_points": 0
             }
           },
           {
