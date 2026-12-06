@@ -7738,8 +7738,8 @@
     "live": {
       "games_total": 14,
       "games_final": 1,
-      "games_in_progress": 0,
-      "updated": "2026-12-04T04:45:38.477Z"
+      "games_in_progress": 7,
+      "updated": "2026-12-06T18:05:38.208Z"
     },
     "divisions": {
       "00": {
@@ -7766,8 +7766,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 7,
+              "in_game": 2,
               "done": 1,
               "in_game_points": 0
             }
@@ -7790,8 +7790,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 5,
+              "in_game": 4,
               "done": 1,
               "in_game_points": 0
             }
@@ -7814,8 +7814,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 8,
-              "in_game": 0,
+              "ytp": 3,
+              "in_game": 5,
               "done": 2,
               "in_game_points": 0
             }
@@ -7839,8 +7839,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 10,
-              "in_game": 0,
+              "ytp": 4,
+              "in_game": 6,
               "done": 0,
               "in_game_points": 0
             }
@@ -7872,8 +7872,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 5,
+              "in_game": 4,
               "done": 1,
               "in_game_points": 0
             }
@@ -7897,8 +7897,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 8,
-              "in_game": 0,
+              "ytp": 5,
+              "in_game": 3,
               "done": 2,
               "in_game_points": 0
             }
@@ -7921,8 +7921,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 8,
+              "in_game": 1,
               "done": 1,
               "in_game_points": 0
             }
@@ -7945,8 +7945,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 5,
+              "in_game": 4,
               "done": 1,
               "in_game_points": 0
             }
@@ -7977,8 +7977,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 8,
-              "in_game": 0,
+              "ytp": 5,
+              "in_game": 3,
               "done": 2,
               "in_game_points": 0
             }
@@ -8001,8 +8001,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 10,
-              "in_game": 0,
+              "ytp": 4,
+              "in_game": 6,
               "done": 0,
               "in_game_points": 0
             }
@@ -8025,8 +8025,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 7,
+              "in_game": 2,
               "done": 1,
               "in_game_points": 0
             }
@@ -8050,8 +8050,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 10,
-              "in_game": 0,
+              "ytp": 6,
+              "in_game": 4,
               "done": 0,
               "in_game_points": 0
             }
