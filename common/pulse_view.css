@@ -1,0 +1,19 @@
+/* Owner Pulse page styles, shared by the leagues' pulse.html (PBR, BaD). Colors use theme.js variables. */
+/* The bruise: fresh red, then purple, deep indigo, near black. Yellow-green rim = healing. */
+.bruise { width: 30px; height: 30px; flex-shrink: 0; border-radius: 52% 46% 55% 47% / 49% 55% 45% 51%;
+  background: radial-gradient(circle at 42% 42%, var(--core) 0 28%, var(--edge) 58%, transparent 74%); }
+.bruise.healthy { --core: transparent; --edge: transparent; border: 2px dashed rgb(var(--c-slate-600)); border-radius: 50%; width: 26px; height: 26px; margin: 2px; }
+.bruise.tender { --core: #e11d48; --edge: #fb7185aa; }
+.bruise.bruised { --core: #9333ea; --edge: #c084fcaa; }
+.bruise.battered { --core: #3730a3; --edge: #7c3aedcc; }
+.bruise.black { --core: #0b1022; --edge: #312e81; box-shadow: 0 0 0 1px rgb(var(--c-slate-500) / 0.5); }
+.bruise.healing:not(.healthy) { box-shadow: 0 0 0 3px rgb(163 230 53 / 0.55); }
+.bruise.sm { width: 16px; height: 16px; }
+.bruise.healthy.sm { width: 14px; height: 14px; margin: 1px; }
+.spark { display: flex; align-items: flex-end; gap: 2px; height: 26px; }
+.spark span { width: 7px; border-radius: 2px 2px 0 0; background: rgb(var(--c-violet-500) / 0.75); min-height: 2px; }
+.spark span.zero { background: rgb(var(--c-slate-700)); }
+.spark span.major { background: rgb(var(--c-rose-500)); }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+table.num td.n, table.num th.n { text-align: right; font-variant-numeric: tabular-nums; }

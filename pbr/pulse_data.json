@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06T10:15:21.339Z",
+  "updated": "2026-12-06T18:27:01.586Z",
   "season": "2026",
   "through_week": 12,
   "rules": {
@@ -384,16 +384,21 @@
           "week": 8,
           "hits": [
             {
+              "kind": "inactive",
+              "label": "Started Lamar Jackson (QB, BAL) while Out",
+              "points": 4
+            },
+            {
               "kind": "pickups",
               "label": "No pickups in 7 weeks",
               "points": 2
             }
           ],
-          "major": 0,
+          "major": 4,
           "minor": 2,
           "combo": false,
-          "total": 2,
-          "score": 1.67
+          "total": 6,
+          "score": 3
         },
         {
           "week": 9,
@@ -408,7 +413,7 @@
           "minor": 2,
           "combo": false,
           "total": 2,
-          "score": 1.83
+          "score": 3.17
         },
         {
           "week": 10,
@@ -423,7 +428,7 @@
           "minor": 2,
           "combo": false,
           "total": 2,
-          "score": 2
+          "score": 3.33
         },
         {
           "week": 11,
@@ -1152,7 +1157,7 @@
       "out_after": null,
       "last_pickup": 1793912474,
       "last_trade": 1793112959,
-      "last_move": 1793912474,
+      "last_move": 1796579734,
       "weeks": [
         {
           "week": 1,
@@ -1833,7 +1838,7 @@
       "out_after": null,
       "last_pickup": 1796227200,
       "last_trade": 1795049267,
-      "last_move": 1796227200,
+      "last_move": 1796573287,
       "weeks": [
         {
           "week": 1,
@@ -1978,42 +1983,78 @@
   ],
   "watch": {
     "week": 13,
-    "checked": "2026-12-06T10:15:21.339Z",
+    "checked": "2026-12-06T18:27:01.585Z",
     "injuries_checked": true,
     "items": [],
     "posted_on": null
   },
   "injury_cache": {
     "1": {
+      "13635": null,
+      "14833": null,
+      "14867": null,
       "15329": null,
+      "16614": null,
       "17104": null
     },
     "2": {
       "13635": null,
       "14833": null,
       "14867": null,
-      "16614": null
+      "15319": null,
+      "15329": null,
+      "16614": null,
+      "17104": null
     },
     "3": {
-      "15319": null
-    },
-    "4": {
+      "13635": null,
+      "14833": null,
+      "14867": null,
+      "15319": null,
       "15797": null,
       "16194": null,
+      "16614": null,
       "16627": null,
       "17506": null,
       "17543": null
     },
+    "4": {
+      "15319": null,
+      "15797": null,
+      "16194": null,
+      "16627": null,
+      "17506": null,
+      "17520": null,
+      "17543": null
+    },
     "5": {
-      "17520": null
+      "14861": null,
+      "15797": null,
+      "16194": "Questionable",
+      "16627": null,
+      "17045": null,
+      "17506": null,
+      "17520": null,
+      "17543": null
     },
     "6": {
       "14861": null,
-      "17045": null
-    },
-    "7": {
       "15799": null,
       "15802": null,
+      "17045": null,
+      "17520": null
+    },
+    "7": {
+      "13593": "Out",
+      "14833": null,
+      "14861": null,
+      "15799": null,
+      "15802": null,
+      "16190": null,
+      "16287": null,
+      "16432": null,
+      "17045": null,
+      "17502": null,
       "17520": null
     },
     "8": {
@@ -2024,25 +2065,50 @@
       "16190": null,
       "16287": null,
       "16432": null,
-      "17502": null
+      "16626": null,
+      "17502": null,
+      "17520": null
     },
     "9": {
-      "16626": null
+      "13593": "IR",
+      "14833": null,
+      "15797": null,
+      "15799": null,
+      "15802": null,
+      "16190": null,
+      "16287": null,
+      "16432": null,
+      "16620": null,
+      "16626": null,
+      "17502": null
     },
     "10": {
+      "13630": null,
+      "14861": null,
       "15797": null,
       "16620": null,
+      "16626": null,
+      "16644": null,
       "17502": null
     },
     "11": {
+      "13189": null,
       "13630": null,
       "14861": null,
-      "16644": null
+      "15797": null,
+      "16216": null,
+      "16620": null,
+      "16644": null,
+      "17104": null,
+      "17502": "Out"
     },
     "12": {
       "13189": null,
+      "13630": null,
+      "14861": "Out",
       "16216": null,
       "16620": null,
+      "16644": null,
       "17104": null
     }
   }

@@ -1,4 +1,4 @@
-// PBR light/dark theme. Follows the viewer's device setting (prefers-color-scheme).
+// Light/dark theme shared by the league pages (PBR, BaD). Follows the viewer's device setting (prefers-color-scheme).
 //
 // The pages are written with dark Tailwind classes (bg-slate-950, text-amber-300, ...).
 // Instead of adding a light class to every element, this script points each Tailwind

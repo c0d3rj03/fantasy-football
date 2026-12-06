@@ -1,5 +1,6 @@
 /**
  * Owner Pulse rules: how much each sign of an inactive owner hurts, as pure functions.
+ * Shared by every league that runs the pulse (PBR, BaD), so their bruises mean the same thing.
  * owner_pulse.js gathers the facts from MFL; this file turns them into weekly "hit" points,
  * a rolling score and a bruise level. Tune the numbers here.
  */
@@ -76,7 +77,7 @@ function trendFor(prev, score) {
   return score < prev ? 'healing' : 'worsening';
 }
 
-module.exports = {
+export {
   MAJOR_POINTS, INACTIVE_STATUSES, COMBO_MULTIPLIER, ROLLING_WEEKS, LEVELS,
   isInactiveStatus, lineupStalePoints, pickupDroughtPoints, tradeDroughtPoints,
   scoreWeek, rollingScore, levelFor, trendFor

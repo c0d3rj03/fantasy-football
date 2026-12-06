@@ -1,0 +1,71 @@
+name: BaD Owner Pulse
+
+# Rebuilds the BaD Owner Pulse (bad/owner_pulse.js -> bad/pulse_data.json, shown on bad/pulse.html).
+# Started by the Google Apps Script trigger (bad/apps_script_triggers.gs, installBadDailyPulseTrigger):
+#   bad-pulse-trigger: every day at about 3 AM Pacific. Or by hand from the Actions tab.
+# On Saturday and Sunday mornings (Eastern) it posts the week's lineup watch to the league's #general
+# (webhook secret BAD_SLACK_WEBHOOK_URL), but only when repo variable BAD_PULSE_SLACK is 1 (or by hand
+# with pulse_post). It posts only if a starter is flagged, and at most once a day.
+# Read-only on MFL. Commits only when the pulse changed.
+on:
+  workflow_dispatch:
+    inputs:
+      pulse_post:
+        description: 'Post the lineup watch to #general now (if anything is flagged)'
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [bad-pulse-trigger]
+
+concurrency:
+  group: bad-pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: bad
+    env:
+      SEASON_YEAR: '2026'
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Owner Pulse (pulse_data.json, weekend lineup watch)
+        env:
+          BAD_SLACK_WEBHOOK_URL: ${{ secrets.BAD_SLACK_WEBHOOK_URL }}
+          PULSE_SLACK: ${{ vars.BAD_PULSE_SLACK }}
+          PULSE_POST_INPUT: ${{ github.event.inputs.pulse_post }}
+        run: |
+          DOW=$(TZ=America/New_York date +%u)
+          FLAG=""
+          if [ "$PULSE_POST_INPUT" = "true" ]; then
+            FLAG="--post"
+          elif [ "$PULSE_SLACK" = "1" ] && [ "${{ github.event_name }}" = "repository_dispatch" ] && { [ "$DOW" = "6" ] || [ "$DOW" = "7" ]; }; then
+            FLAG="--post"
+          fi
+          node owner_pulse.js $FLAG
+
+      # Runs even if the post failed, so a rebuilt board and posted_on are kept.
+      - name: Commit pulse_data.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f pulse_data.json ]; then git add pulse_data.json; fi
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(bad): owner pulse [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

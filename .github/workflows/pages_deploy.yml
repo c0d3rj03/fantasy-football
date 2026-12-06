@@ -24,6 +24,7 @@ on:
       - PBR End-of-Week Results & Gemmy Recap
       - PBR Daily Token Tracker
       - PBR Tuesday Commish Automation
+      - BaD Owner Pulse
     types: [completed]
 
 permissions:

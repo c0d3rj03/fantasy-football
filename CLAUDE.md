@@ -6,7 +6,7 @@ This repo houses automation and GitHub Pages dashboards for more than one fantas
 
 - `ultimate/`: Ultimate Guillotine League 2026, 24 teams, MFL league `25918` (see `ultimate/CLAUDE.md`)
 - `pbr/`: Premier Battle Royale, 12-team Superflex dynasty, MFL league `63213` (see `pbr/CLAUDE.md`)
-- `bad/`: Become a Dynasty, 10-team dynasty, MFL league `57713` (see `bad/CLAUDE.md`). Only the Weeks 10-12 themed-matchup tool so far.
+- `bad/`: Become a Dynasty, 10-team dynasty, MFL league `57713` (see `bad/CLAUDE.md`). Weeks 10-14 themed matchups and standings posts, and the Owner Pulse page.
 
 **Always confirm which league a task applies to before changing code.** League rules differ, and a fix for one league must not break the other.
 
@@ -25,10 +25,12 @@ fantasy-football/ (Repo Root)
 │   ├── pbr_sync.yml              # PBR: Tuesday sync + custom Gemmy announcement
 │   ├── gemmy_alerts.yml          # PBR: ad-hoc Gemmy Slack announcement
 │   ├── bad_matchups.yml          # BaD: Weeks 10-12 themed matchups (preview / dry-run / apply WEEKSCHED)
+│   ├── bad_pulse.yml             # BaD: daily Owner Pulse (bad/pulse_data.json), weekend lineup watch
 │   └── pages_deploy.yml          # Both: publishes the site to GitHub Pages (see GitHub Pages below)
-├── common/                       # Shared MFL client + csetup form helper (ES Modules, own package.json)
+├── common/                       # Shared MFL client, csetup form helper, Owner Pulse, page theme (ES Modules, own package.json)
 ├── ultimate/                     # Ultimate league (ES Modules, own package.json)
 ├── pbr/                          # PBR league (currently CommonJS)
+├── bad/                          # BaD league (ES Modules, own package.json)
 ├── index.html                    # GitHub Pages landing page
 ├── notify_slack.js               # Posts a markdown file to SLACK_WEBHOOK_URL (PBR only)
 └── package.json                  # Root deps: @google/generative-ai, @slack/web-api
@@ -73,7 +75,7 @@ node pbr/mfl_scores_fetcher.js
 | `SLACK_WEBHOOK_URL` | PBR | Incoming webhook, a fallback way to post to Slack without the bot token |
 | `PBR_SLACK_CHANNEL_OFFICIALCOMMS` | PBR | Channel ID for `#officialcomms`, where weekly recaps and official announcements go |
 | `PBR_ANTHROPIC_API_KEY` | PBR | Claude API, writes Claudine's replies in the weekly Gemmy vs Claudine recap (`pbr/claudine.js`); unset = Gemmy solo |
-| `BAD_SLACK_WEBHOOK_URL` | BaD | Incoming webhook to the BaD league's #general, for themed-week matchup posts |
+| `BAD_SLACK_WEBHOOK_URL` | BaD | Incoming webhook to the BaD league's #general: themed-week matchup and standings posts, and the Owner Pulse lineup watch (only with repo variable `BAD_PULSE_SLACK=1`) |
 | `PBR_SLACK_CHANNEL_GENERAL` | PBR | Channel ID for `#general`, read for banter context |
 | `PBR_SLACK_CHANNEL_RANDOM` | PBR | Channel ID for `#random`, read for banter context |
 | `PBR_SLACK_CHANNEL_TRADE_TALK` | PBR | Channel ID for `#trade-talk`, read for banter context |
@@ -87,7 +89,7 @@ node pbr/mfl_scores_fetcher.js
 * **Season year:** set in workflow `env` (`SEASON_YEAR` / `MFL_YEAR`, currently `'2026'`) with a code default.
 
 ### Google Apps Script properties (outside GitHub)
-One Apps Script project, "FFL Triggers" (script ID `1O-CjwR7ARmrIIGvR2A9d00uqY3W8JEr00XMD6T5k2C7e1pNfW399fUB-`), dispatches the workflows on a schedule for both leagues. It holds `Ultimate.gs` (= `ultimate/apps_script_triggers.gs`) and `PBR.gs` (= `pbr/apps_script_triggers.gs`) and reads `GITHUB_PAT`, `GITHUB_OWNER` (`'c0d3rj03'`), and `GITHUB_REPO` (`'fantasy-football'`) from `PropertiesService.getScriptProperties()`.
+One Apps Script project, "FFL Triggers" (script ID `1O-CjwR7ARmrIIGvR2A9d00uqY3W8JEr00XMD6T5k2C7e1pNfW399fUB-`), dispatches the workflows on a schedule for both leagues. It holds `Ultimate.gs` (= `ultimate/apps_script_triggers.gs`), `PBR.gs` (= `pbr/apps_script_triggers.gs`) and `BaD.gs` (= `bad/apps_script_triggers.gs`) and reads `GITHUB_PAT`, `GITHUB_OWNER` (`'c0d3rj03'`), and `GITHUB_REPO` (`'fantasy-football'`) from `PropertiesService.getScriptProperties()`.
 * `GITHUB_PAT` is a fine-grained token on `c0d3rj03/fantasy-football` with **Contents: Read and write** (needed for `repository_dispatch`; without it GitHub answers 403 "Resource not accessible by personal access token").
 * Update the scripts with clasp (`npx -y @google/clasp@2.4.2 clone <script ID>`, then `pull` before every `push`; push replaces every file). Triggers run the Head code, so a push takes effect at once. Installing triggers and reading the Executions log still happen in the Apps Script editor.
 
@@ -118,6 +120,8 @@ Built so far (moved from `ultimate/` 2026-10-27; verified live on Ultimate):
 * `common/mfl_commish_client.js`: `new MflCommishClient(year, leagueId, host, { userAgent })`. Login with the `BECOME=0000` commissioner switch, `apiRequest` (export/import), `fetchPage` / `fetchCommishPage`, `submitCsetupForm(c, changes, { dryRun, params, requireExisting })`, and `submitPageForm` for non-csetup pages (e.g. `options?O=168`).
 * `common/mfl_csetup_form.js`: parse a form into what a browser would send, change named fields, POST the full form back; `describeForms()` for masked `--inspect` dumps.
 * `ultimate/mfl_commish_client.js` and `ultimate/mfl_csetup_form.js` are thin wrappers (Ultimate's host and User-Agent). PBR (CommonJS) loads `common/` with a dynamic `import()`.
+* Owner Pulse (2026-12-06, PBR and BaD): `common/owner_pulse.js` `runOwnerPulse({ leagueId, year, host, userAgent, outPath, pageUrl, lastWeek, finalWeeks, season, post })` is the engine; each league passes which weeks are final, who is still playing (`season`), and its Slack route. `common/pulse_rules.js` has the points. The page is a league shell (header, nav) around `common/pulse_view.js` + `pulse_view.css` (`OwnerPulse.render({ focusKey, picker })`).
+* `common/theme.js`: the light/dark theme for every league page (moved from `pbr/` 2026-12-06). Pages load `../common/theme.js`; Pages serves `common/` like any folder.
 * Still duplicated: unauthenticated export fetches and `normalizeArray` in each league's scripts; no retry/rate-limit wrapper yet.
 
 The pattern and its pitfalls are in `pbr/CLAUDE.md`, "MFL commish automation".
