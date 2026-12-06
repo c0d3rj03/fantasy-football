@@ -6,7 +6,7 @@
   "phase": "live",
   "displayWeek": 13,
   "lastCompletedWeek": 12,
-  "lastUpdated": "2026-12-06T21:56:09.286Z",
+  "lastUpdated": "2026-12-06T22:06:08.109Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -380,7 +380,7 @@
   "liveDetails": {
     "0001": {
       "doneScore": 116.65,
-      "liveScore": 6.07,
+      "liveScore": 6.28,
       "ytp": 2,
       "inGame": 1,
       "finished": 9,
@@ -389,7 +389,7 @@
     },
     "0002": {
       "doneScore": 104.47,
-      "liveScore": 35.81,
+      "liveScore": 39.78,
       "ytp": 1,
       "inGame": 3,
       "finished": 8,
@@ -416,7 +416,7 @@
     },
     "0005": {
       "doneScore": 189.34,
-      "liveScore": 7.5,
+      "liveScore": 11.35,
       "ytp": 1,
       "inGame": 2,
       "finished": 9,
@@ -461,7 +461,7 @@
     },
     "0010": {
       "doneScore": 78.3,
-      "liveScore": 12.3,
+      "liveScore": 18.05,
       "ytp": 2,
       "inGame": 3,
       "finished": 7,
@@ -515,7 +515,7 @@
     },
     "0016": {
       "doneScore": 63.25,
-      "liveScore": 28.15,
+      "liveScore": 38.4,
       "ytp": 3,
       "inGame": 4,
       "finished": 5,
@@ -569,7 +569,7 @@
     },
     "0022": {
       "doneScore": 119.05,
-      "liveScore": 28.7,
+      "liveScore": 28.85,
       "ytp": 1,
       "inGame": 4,
       "finished": 7,
@@ -587,7 +587,7 @@
     },
     "0024": {
       "doneScore": 87.94,
-      "liveScore": 15.32,
+      "liveScore": 15.84,
       "ytp": 3,
       "inGame": 3,
       "finished": 6,
@@ -804,5 +804,5 @@
     }
   },
   "fetchMode": "live",
-  "gamesInProgress": 9
+  "gamesInProgress": 4
 }
