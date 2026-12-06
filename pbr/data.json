@@ -7737,9 +7737,9 @@
     "live_week": 13,
     "live": {
       "games_total": 14,
-      "games_final": 1,
-      "games_in_progress": 9,
-      "updated": "2026-12-06T21:05:37.687Z"
+      "games_final": 3,
+      "games_in_progress": 7,
+      "updated": "2026-12-06T21:15:45.118Z"
     },
     "divisions": {
       "00": {
@@ -7757,20 +7757,20 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 119.48
+              "13": 120.53
             },
-            "total": 119.48,
+            "total": 120.53,
             "cumulative": {
-              "13": 119.48
+              "13": 120.53
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 7,
-              "done": 2,
-              "in_game_points": 109.28
+              "in_game": 2,
+              "done": 7,
+              "in_game_points": 38.9
             }
           },
           {
@@ -7781,20 +7781,20 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 64.04
+              "13": 67.59
             },
-            "total": 92.26,
+            "total": 95.81,
             "cumulative": {
-              "13": 92.26
+              "13": 95.81
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 4,
-              "in_game": 3,
-              "done": 3,
-              "in_game_points": 30.56
+              "ytp": 2,
+              "in_game": 2,
+              "done": 6,
+              "in_game_points": 3.55
             }
           },
           {
@@ -7816,9 +7816,9 @@
             "on_block": false,
             "live": {
               "ytp": 3,
-              "in_game": 5,
-              "done": 2,
-              "in_game_points": 63.58
+              "in_game": 1,
+              "done": 6,
+              "in_game_points": 13.1
             }
           },
           {
@@ -7840,9 +7840,9 @@
             "on_block": false,
             "live": {
               "ytp": 5,
-              "in_game": 3,
-              "done": 2,
-              "in_game_points": 17.25
+              "in_game": 0,
+              "done": 5,
+              "in_game_points": 0
             }
           }
         ]
@@ -7872,10 +7872,10 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 4,
-              "in_game": 3,
-              "done": 3,
-              "in_game_points": 33.65
+              "ytp": 3,
+              "in_game": 1,
+              "done": 6,
+              "in_game_points": 0
             }
           },
           {
@@ -7887,20 +7887,20 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 109
+              "13": 108.9
             },
-            "total": 109,
+            "total": 108.9,
             "cumulative": {
-              "13": 109
+              "13": 108.9
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
-              "in_game": 5,
-              "done": 2,
-              "in_game_points": 74.15
+              "ytp": 2,
+              "in_game": 1,
+              "done": 7,
+              "in_game_points": 0
             }
           },
           {
@@ -7911,20 +7911,20 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 77.61
+              "13": 84.98
             },
-            "total": 89.92,
+            "total": 97.29,
             "cumulative": {
-              "13": 89.92
+              "13": 97.29
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 4,
-              "in_game": 5,
-              "done": 1,
-              "in_game_points": 74.96
+              "ytp": 2,
+              "in_game": 2,
+              "done": 6,
+              "in_game_points": 7.2
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 16.6
+              "13": 17.4
             },
-            "total": 40.35,
+            "total": 41.15,
             "cumulative": {
-              "13": 40.35
+              "13": 41.15
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 8,
               "in_game": 1,
               "done": 1,
-              "in_game_points": 10.3
+              "in_game_points": 11.1
             }
           }
         ]
@@ -7977,10 +7977,10 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
-              "in_game": 5,
-              "done": 2,
-              "in_game_points": 49
+              "ytp": 1,
+              "in_game": 4,
+              "done": 5,
+              "in_game_points": 11.6
             }
           },
           {
@@ -7991,20 +7991,20 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 55.65
+              "13": 59.95
             },
-            "total": 137.23,
+            "total": 141.53,
             "cumulative": {
-              "13": 137.23
+              "13": 141.53
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
+              "ytp": 0,
               "in_game": 4,
-              "done": 3,
-              "in_game_points": 23.9
+              "done": 6,
+              "in_game_points": 21.7
             }
           },
           {
@@ -8027,9 +8027,9 @@
             "on_block": false,
             "live": {
               "ytp": 4,
-              "in_game": 4,
-              "done": 2,
-              "in_game_points": 30.04
+              "in_game": 2,
+              "done": 4,
+              "in_game_points": 13.24
             }
           },
           {
@@ -8050,8 +8050,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 7,
-              "in_game": 0,
+              "ytp": 6,
+              "in_game": 1,
               "done": 3,
               "in_game_points": 0
             }
