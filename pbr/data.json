@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 1,
       "games_in_progress": 7,
-      "updated": "2026-12-06T19:45:41.595Z"
+      "updated": "2026-12-06T19:55:40.203Z"
     },
     "divisions": {
       "00": {
@@ -7757,11 +7757,11 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 74.77
+              "13": 78.49
             },
-            "total": 74.77,
+            "total": 78.49,
             "cumulative": {
-              "13": 74.77
+              "13": 78.49
             },
             "place": null,
             "out_after": null,
@@ -7770,7 +7770,7 @@
               "ytp": 1,
               "in_game": 9,
               "done": 0,
-              "in_game_points": 74.77
+              "in_game_points": 78.49
             }
           },
           {
@@ -7781,11 +7781,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 37.71
+              "13": 41.21
             },
-            "total": 65.93,
+            "total": 69.43,
             "cumulative": {
-              "13": 65.93
+              "13": 69.43
             },
             "place": null,
             "out_after": null,
@@ -7794,7 +7794,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 25.88
+              "in_game_points": 29.38
             }
           },
           {
@@ -7805,11 +7805,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 46.77
+              "13": 48.92
             },
-            "total": 46.77,
+            "total": 48.92,
             "cumulative": {
-              "13": 46.77
+              "13": 48.92
             },
             "place": null,
             "out_after": null,
@@ -7818,7 +7818,7 @@
               "ytp": 3,
               "in_game": 5,
               "done": 2,
-              "in_game_points": 31.73
+              "in_game_points": 33.88
             }
           },
           {
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 51.4
+              "13": 51.72
             },
-            "total": 131.83,
+            "total": 132.15,
             "cumulative": {
-              "13": 131.83
+              "13": 132.15
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 42.9
+              "in_game_points": 43.22
             }
           },
           {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 61.75
+              "13": 65.55
             },
-            "total": 61.75,
+            "total": 65.55,
             "cumulative": {
-              "13": 61.75
+              "13": 65.55
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 3,
               "in_game": 5,
               "done": 2,
-              "in_game_points": 26.9
+              "in_game_points": 30.7
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 34.63
+              "13": 35.98
             },
-            "total": 46.94,
+            "total": 48.29,
             "cumulative": {
-              "13": 46.94
+              "13": 48.29
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 31.98
+              "in_game_points": 33.33
             }
           },
           {
@@ -7960,30 +7960,6 @@
         "ties": [],
         "teams": [
           {
-            "id": "0011",
-            "season_total": 1351.66,
-            "avg": 112.64,
-            "diff": -20,
-            "bonus": 100.01,
-            "name": "The Wild Cards",
-            "scores": {
-              "13": 27.77
-            },
-            "total": 127.78,
-            "cumulative": {
-              "13": 127.78
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 3,
-              "in_game": 7,
-              "done": 0,
-              "in_game_points": 27.77
-            }
-          },
-          {
             "id": "0008",
             "season_total": 1395.89,
             "avg": 116.32,
@@ -7991,11 +7967,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 45.15
+              "13": 51.45
             },
-            "total": 126.73,
+            "total": 133.03,
             "cumulative": {
-              "13": 126.73
+              "13": 133.03
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +7980,31 @@
               "ytp": 3,
               "in_game": 5,
               "done": 2,
-              "in_game_points": 24.45
+              "in_game_points": 30.75
+            }
+          },
+          {
+            "id": "0011",
+            "season_total": 1351.66,
+            "avg": 112.64,
+            "diff": -20,
+            "bonus": 100.01,
+            "name": "The Wild Cards",
+            "scores": {
+              "13": 29.29
+            },
+            "total": 129.3,
+            "cumulative": {
+              "13": 129.3
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 3,
+              "in_game": 7,
+              "done": 0,
+              "in_game_points": 29.29
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 13.4
+              "13": 22.7
             },
-            "total": 13.4,
+            "total": 22.7,
             "cumulative": {
-              "13": 13.4
+              "13": 22.7
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 7,
               "in_game": 2,
               "done": 1,
-              "in_game_points": 4.5
+              "in_game_points": 13.8
             }
           }
         ]
