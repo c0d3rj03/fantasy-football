@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 1,
       "games_in_progress": 7,
-      "updated": "2026-12-06T18:45:43.062Z"
+      "updated": "2026-12-06T18:55:38.875Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 22.37
+              "13": 27.51
             },
-            "total": 50.59,
+            "total": 55.73,
             "cumulative": {
-              "13": 50.59
+              "13": 55.73
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 10.54
+              "in_game_points": 15.68
             }
           },
           {
@@ -7781,11 +7781,11 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 39.36
+              "13": 42.13
             },
-            "total": 39.36,
+            "total": 42.13,
             "cumulative": {
-              "13": 39.36
+              "13": 42.13
             },
             "place": null,
             "out_after": null,
@@ -7794,31 +7794,7 @@
               "ytp": 1,
               "in_game": 9,
               "done": 0,
-              "in_game_points": 39.36
-            }
-          },
-          {
-            "id": "0002",
-            "season_total": 1716.24,
-            "avg": 143.02,
-            "diff": 2.92,
-            "bonus": 14.6,
-            "name": "BattleBots",
-            "scores": {
-              "13": 14.11
-            },
-            "total": 28.71,
-            "cumulative": {
-              "13": 28.71
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 5,
-              "in_game": 4,
-              "done": 1,
-              "in_game_points": 8.76
+              "in_game_points": 42.13
             }
           },
           {
@@ -7829,11 +7805,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 27.68
+              "13": 30.04
             },
-            "total": 27.68,
+            "total": 30.04,
             "cumulative": {
-              "13": 27.68
+              "13": 30.04
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7818,31 @@
               "ytp": 3,
               "in_game": 5,
               "done": 2,
-              "in_game_points": 12.64
+              "in_game_points": 15
+            }
+          },
+          {
+            "id": "0002",
+            "season_total": 1716.24,
+            "avg": 143.02,
+            "diff": 2.92,
+            "bonus": 14.6,
+            "name": "BattleBots",
+            "scores": {
+              "13": 15.11
+            },
+            "total": 29.71,
+            "cumulative": {
+              "13": 29.71
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 5,
+              "in_game": 4,
+              "done": 1,
+              "in_game_points": 9.76
             }
           }
         ]
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 26
+              "13": 28.7
             },
-            "total": 106.43,
+            "total": 109.13,
             "cumulative": {
-              "13": 106.43
+              "13": 109.13
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 17.5
+              "in_game_points": 20.2
             }
           },
           {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 48.2
+              "13": 51.15
             },
-            "total": 48.2,
+            "total": 51.15,
             "cumulative": {
-              "13": 48.2
+              "13": 51.15
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 3,
               "in_game": 5,
               "done": 2,
-              "in_game_points": 13.35
+              "in_game_points": 16.3
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 7.68
+              "13": 9.38
             },
-            "total": 19.99,
+            "total": 21.69,
             "cumulative": {
-              "13": 19.99
+              "13": 21.69
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 5.03
+              "in_game_points": 6.73
             }
           }
         ]
@@ -7991,11 +7991,11 @@
             "bonus": 100.01,
             "name": "The Wild Cards",
             "scores": {
-              "13": 12.01
+              "13": 18.47
             },
-            "total": 112.02,
+            "total": 118.48,
             "cumulative": {
-              "13": 112.02
+              "13": 118.48
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 3,
               "in_game": 7,
               "done": 0,
-              "in_game_points": 12.01
+              "in_game_points": 18.47
             }
           },
           {
