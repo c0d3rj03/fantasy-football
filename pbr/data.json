@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 8,
       "games_in_progress": 4,
-      "updated": "2026-12-06T22:35:42.756Z"
+      "updated": "2026-12-06T22:45:35.934Z"
     },
     "divisions": {
       "00": {
@@ -7805,11 +7805,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 110.22
+              "13": 112.62
             },
-            "total": 110.22,
+            "total": 112.62,
             "cumulative": {
-              "13": 110.22
+              "13": 112.62
             },
             "place": null,
             "out_after": null,
@@ -7818,7 +7818,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 31.6
+              "in_game_points": 34
             }
           },
           {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 51.26
+              "13": 49.54
             },
-            "total": 65.86,
+            "total": 64.14,
             "cumulative": {
-              "13": 65.86
+              "13": 64.14
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 3,
               "in_game": 2,
               "done": 5,
-              "in_game_points": 13.27
+              "in_game_points": 11.55
             }
           }
         ]
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 130.49
+              "13": 131.81
             },
-            "total": 130.49,
+            "total": 131.81,
             "cumulative": {
-              "13": 130.49
+              "13": 131.81
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 21.59
+              "in_game_points": 22.91
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 96.27
+              "13": 96.23
             },
-            "total": 108.58,
+            "total": 108.54,
             "cumulative": {
-              "13": 108.58
+              "13": 108.54
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 18.49
+              "in_game_points": 18.45
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 47.12
+              "13": 53.32
             },
-            "total": 70.87,
+            "total": 77.07,
             "cumulative": {
-              "13": 70.87
+              "13": 77.07
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 2,
               "in_game": 6,
               "done": 2,
-              "in_game_points": 29.72
+              "in_game_points": 35.92
             }
           }
         ]
@@ -7967,11 +7967,11 @@
             "bonus": 100.01,
             "name": "The Wild Cards",
             "scores": {
-              "13": 84.44
+              "13": 85.74
             },
-            "total": 184.45,
+            "total": 185.75,
             "cumulative": {
-              "13": 184.45
+              "13": 185.75
             },
             "place": null,
             "out_after": null,
@@ -7980,7 +7980,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 19.95
+              "in_game_points": 21.25
             }
           },
           {
