@@ -7737,9 +7737,9 @@
     "live_week": 13,
     "live": {
       "games_total": 14,
-      "games_final": 3,
-      "games_in_progress": 9,
-      "updated": "2026-12-06T22:15:38.610Z"
+      "games_final": 8,
+      "games_in_progress": 4,
+      "updated": "2026-12-06T22:25:40.819Z"
     },
     "divisions": {
       "00": {
@@ -7774,6 +7774,30 @@
             }
           },
           {
+            "id": "0010",
+            "season_total": 1748.92,
+            "avg": 145.74,
+            "diff": 5.64,
+            "bonus": 28.22,
+            "name": "The Meaty Ogres",
+            "scores": {
+              "13": 82.29
+            },
+            "total": 110.51,
+            "cumulative": {
+              "13": 110.51
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 1,
+              "in_game": 3,
+              "done": 6,
+              "in_game_points": 18.25
+            }
+          },
+          {
             "id": "0001",
             "season_total": 1678.5,
             "avg": 139.88,
@@ -7798,30 +7822,6 @@
             }
           },
           {
-            "id": "0010",
-            "season_total": 1748.92,
-            "avg": 145.74,
-            "diff": 5.64,
-            "bonus": 28.22,
-            "name": "The Meaty Ogres",
-            "scores": {
-              "13": 79.99
-            },
-            "total": 108.21,
-            "cumulative": {
-              "13": 108.21
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 1,
-              "in_game": 3,
-              "done": 6,
-              "in_game_points": 15.95
-            }
-          },
-          {
             "id": "0002",
             "season_total": 1716.24,
             "avg": 143.02,
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 49.59
+              "13": 51.26
             },
-            "total": 64.19,
+            "total": 65.86,
             "cumulative": {
-              "13": 64.19
+              "13": 65.86
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 3,
               "in_game": 2,
               "done": 5,
-              "in_game_points": 11.6
+              "in_game_points": 13.27
             }
           }
         ]
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 97.1
+              "13": 102.8
             },
-            "total": 177.53,
+            "total": 183.23,
             "cumulative": {
-              "13": 177.53
+              "13": 183.23
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 16.7
+              "in_game_points": 22.4
             }
           },
           {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 131.37
+              "13": 132.49
             },
-            "total": 131.37,
+            "total": 132.49,
             "cumulative": {
-              "13": 131.37
+              "13": 132.49
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 22.47
+              "in_game_points": 23.59
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 93.33
+              "13": 96.23
             },
-            "total": 105.64,
+            "total": 108.54,
             "cumulative": {
-              "13": 105.64
+              "13": 108.54
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 15.55
+              "in_game_points": 18.45
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 43.22
+              "13": 45.92
             },
-            "total": 66.97,
+            "total": 69.67,
             "cumulative": {
-              "13": 66.97
+              "13": 69.67
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 2,
               "in_game": 6,
               "done": 2,
-              "in_game_points": 25.82
+              "in_game_points": 28.52
             }
           }
         ]
@@ -7991,11 +7991,11 @@
             "bonus": 81.58,
             "name": "The Two Tones",
             "scores": {
-              "13": 74.25
+              "13": 83.45
             },
-            "total": 155.83,
+            "total": 165.03,
             "cumulative": {
-              "13": 155.83
+              "13": 165.03
             },
             "place": null,
             "out_after": null,
@@ -8004,7 +8004,7 @@
               "ytp": 0,
               "in_game": 3,
               "done": 7,
-              "in_game_points": 18.6
+              "in_game_points": 27.8
             }
           },
           {
