@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 8,
       "games_in_progress": 4,
-      "updated": "2026-12-06T22:25:40.819Z"
+      "updated": "2026-12-06T22:35:42.756Z"
     },
     "divisions": {
       "00": {
@@ -7781,11 +7781,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 82.29
+              "13": 84.74
             },
-            "total": 110.51,
+            "total": 112.96,
             "cumulative": {
-              "13": 110.51
+              "13": 112.96
             },
             "place": null,
             "out_after": null,
@@ -7794,7 +7794,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 18.25
+              "in_game_points": 20.7
             }
           },
           {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 132.49
+              "13": 130.49
             },
-            "total": 132.49,
+            "total": 130.49,
             "cumulative": {
-              "13": 132.49
+              "13": 130.49
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 23.59
+              "in_game_points": 21.59
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 96.23
+              "13": 96.27
             },
-            "total": 108.54,
+            "total": 108.58,
             "cumulative": {
-              "13": 108.54
+              "13": 108.58
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 18.45
+              "in_game_points": 18.49
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 45.92
+              "13": 47.12
             },
-            "total": 69.67,
+            "total": 70.87,
             "cumulative": {
-              "13": 69.67
+              "13": 70.87
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 2,
               "in_game": 6,
               "done": 2,
-              "in_game_points": 28.52
+              "in_game_points": 29.72
             }
           }
         ]
