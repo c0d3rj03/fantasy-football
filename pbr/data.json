@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T01:35:39.915Z"
+      "updated": "2026-12-07T01:45:42.179Z"
     },
     "divisions": {
       "00": {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 66.14
+              "13": 66.04
             },
-            "total": 80.74,
+            "total": 80.64,
             "cumulative": {
-              "13": 80.74
+              "13": 80.64
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 0.5
+              "in_game_points": 0.4
             }
           }
         ]
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 88.42
+              "13": 91.62
             },
-            "total": 89.74,
+            "total": 92.94,
             "cumulative": {
-              "13": 89.74
+              "13": 92.94
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 2.78
+              "in_game_points": 5.98
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 35.94
+              "13": 37.42
             },
-            "total": 35.94,
+            "total": 37.42,
             "cumulative": {
-              "13": 35.94
+              "13": 37.42
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 0.44
+              "in_game_points": 1.92
             }
           }
         ]
