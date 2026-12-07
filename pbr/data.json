@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T02:25:41.395Z"
+      "updated": "2026-12-07T02:35:38.976Z"
     },
     "divisions": {
       "00": {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 148.25
+              "13": 149.55
             },
-            "total": 148.25,
+            "total": 149.55,
             "cumulative": {
-              "13": 148.25
+              "13": 149.55
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 3.2
+              "in_game_points": 4.5
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 54.71
+              "13": 55.2
             },
-            "total": 54.71,
+            "total": 55.2,
             "cumulative": {
-              "13": 54.71
+              "13": 55.2
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 19.21
+              "in_game_points": 19.7
             }
           }
         ]
