@@ -7737,9 +7737,9 @@
     "live_week": 13,
     "live": {
       "games_total": 14,
-      "games_final": 9,
-      "games_in_progress": 3,
-      "updated": "2026-12-07T00:25:35.270Z"
+      "games_final": 12,
+      "games_in_progress": 0,
+      "updated": "2026-12-07T00:35:43.367Z"
     },
     "divisions": {
       "00": {
@@ -7767,9 +7767,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 13.3
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -7791,9 +7791,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 51.8
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -7829,20 +7829,20 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 65.54
+              "13": 65.64
             },
-            "total": 80.14,
+            "total": 80.24,
             "cumulative": {
-              "13": 80.14
+              "13": 80.24
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 3,
-              "in_game": 2,
-              "done": 5,
-              "in_game_points": 27.55
+              "in_game": 0,
+              "done": 7,
+              "in_game_points": 0
             }
           }
         ]
@@ -7873,9 +7873,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 12.5
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -7887,20 +7887,20 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 144.95
+              "13": 145.05
             },
-            "total": 144.95,
+            "total": 145.05,
             "cumulative": {
-              "13": 144.95
+              "13": 145.05
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 22.05
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -7911,20 +7911,20 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 109.1
+              "13": 114.4
             },
-            "total": 132.85,
+            "total": 138.15,
             "cumulative": {
-              "13": 132.85
+              "13": 138.15
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 2,
-              "in_game": 6,
-              "done": 2,
-              "in_game_points": 91.7
+              "in_game": 0,
+              "done": 8,
+              "in_game_points": 0
             }
           },
           {
@@ -8027,9 +8027,9 @@
             "on_block": false,
             "live": {
               "ytp": 3,
-              "in_game": 1,
-              "done": 6,
-              "in_game_points": 13.1
+              "in_game": 0,
+              "done": 7,
+              "in_game_points": 0
             }
           },
           {
@@ -8051,9 +8051,9 @@
             "on_block": false,
             "live": {
               "ytp": 5,
-              "in_game": 1,
-              "done": 4,
-              "in_game_points": 2
+              "in_game": 0,
+              "done": 5,
+              "in_game_points": 0
             }
           }
         ]
