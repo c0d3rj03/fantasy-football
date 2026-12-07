@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06T18:26:22.256Z",
+  "updated": "2026-12-07T11:46:11.013Z",
   "season": "2026",
   "through_week": 12,
   "rules": {
@@ -1769,22 +1769,9 @@
   ],
   "watch": {
     "week": 13,
-    "checked": "2026-12-06T18:26:22.255Z",
+    "checked": "2026-12-07T11:46:11.013Z",
     "injuries_checked": true,
-    "items": [
-      {
-        "id": "0006",
-        "name": "RockyTop RuffRyders",
-        "flags": [
-          {
-            "kind": "inactive",
-            "player": "Carson Beck (QB, ARI)",
-            "label": "Out",
-            "kickoff": 1796591100
-          }
-        ]
-      }
-    ],
+    "items": [],
     "posted_on": null
   },
   "injury_cache": {
