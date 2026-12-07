@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 9,
       "games_in_progress": 3,
-      "updated": "2026-12-07T00:15:41.854Z"
+      "updated": "2026-12-07T00:25:35.270Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 101.14
+              "13": 103.99
             },
-            "total": 129.36,
+            "total": 132.21,
             "cumulative": {
-              "13": 129.36
+              "13": 132.21
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 10.45
+              "in_game_points": 13.3
             }
           },
           {
@@ -7780,11 +7780,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 126.42
+              "13": 130.42
             },
-            "total": 126.42,
+            "total": 130.42,
             "cumulative": {
-              "13": 126.42
+              "13": 130.42
             },
             "place": null,
             "out_after": null,
@@ -7793,7 +7793,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 47.8
+              "in_game_points": 51.8
             }
           },
           {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 64.96
+              "13": 65.54
             },
-            "total": 79.56,
+            "total": 80.14,
             "cumulative": {
-              "13": 79.56
+              "13": 80.14
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 3,
               "in_game": 2,
               "done": 5,
-              "in_game_points": 26.97
+              "in_game_points": 27.55
             }
           }
         ]
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 144.07
+              "13": 144.95
             },
-            "total": 144.07,
+            "total": 144.95,
             "cumulative": {
-              "13": 144.07
+              "13": 144.95
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 21.17
+              "in_game_points": 22.05
             }
           },
           {
@@ -7911,11 +7911,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 107.01
+              "13": 109.1
             },
-            "total": 130.76,
+            "total": 132.85,
             "cumulative": {
-              "13": 130.76
+              "13": 132.85
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 2,
               "in_game": 6,
               "done": 2,
-              "in_game_points": 89.61
+              "in_game_points": 91.7
             }
           },
           {
