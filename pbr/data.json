@@ -7737,9 +7737,9 @@
     "live_week": 13,
     "live": {
       "games_total": 14,
-      "games_final": 12,
-      "games_in_progress": 1,
-      "updated": "2026-12-07T04:05:40.108Z"
+      "games_final": 13,
+      "games_in_progress": 0,
+      "updated": "2026-12-07T04:15:39.258Z"
     },
     "divisions": {
       "00": {
@@ -7840,9 +7840,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 7.85
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           }
         ]
@@ -7897,9 +7897,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 12.75
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -7922,9 +7922,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 4.5
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -7946,9 +7946,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 12.8
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           }
         ]
@@ -7978,9 +7978,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 1.4
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -8016,20 +8016,20 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 106.01
+              "13": 106.51
             },
-            "total": 107.33,
+            "total": 107.83,
             "cumulative": {
-              "13": 107.33
+              "13": 107.83
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 20.37
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -8051,9 +8051,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 4,
-              "done": 5,
-              "in_game_points": 31.72
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           }
         ]
