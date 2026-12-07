@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T03:35:40.077Z"
+      "updated": "2026-12-07T03:45:42.222Z"
     },
     "divisions": {
       "00": {
@@ -7911,11 +7911,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 123.55
+              "13": 125.55
             },
-            "total": 147.3,
+            "total": 149.3,
             "cumulative": {
-              "13": 147.3
+              "13": 149.3
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 9.15
+              "in_game_points": 11.15
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 114.76
+              "13": 119.46
             },
-            "total": 127.07,
+            "total": 131.77,
             "cumulative": {
-              "13": 127.07
+              "13": 131.77
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 8.1
+              "in_game_points": 12.8
             }
           }
         ]
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 106.74
+              "13": 107.5
             },
-            "total": 108.06,
+            "total": 108.82,
             "cumulative": {
-              "13": 108.06
+              "13": 108.82
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 21.1
+              "in_game_points": 21.86
             }
           },
           {
