@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T03:05:39.520Z"
+      "updated": "2026-12-07T03:15:36.356Z"
     },
     "divisions": {
       "00": {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 70.24
+              "13": 72.59
             },
-            "total": 84.84,
+            "total": 87.19,
             "cumulative": {
-              "13": 84.84
+              "13": 87.19
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 4.6
+              "in_game_points": 6.95
             }
           }
         ]
@@ -7911,11 +7911,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 119
+              "13": 123.15
             },
-            "total": 142.75,
+            "total": 146.9,
             "cumulative": {
-              "13": 142.75
+              "13": 146.9
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 4.6
+              "in_game_points": 8.75
             }
           },
           {
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 105.26
+              "13": 105.5
             },
-            "total": 106.58,
+            "total": 106.82,
             "cumulative": {
-              "13": 106.58
+              "13": 106.82
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 19.62
+              "in_game_points": 19.86
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 58.63
+              "13": 61.23
             },
-            "total": 58.63,
+            "total": 61.23,
             "cumulative": {
-              "13": 58.63
+              "13": 61.23
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 23.13
+              "in_game_points": 25.73
             }
           }
         ]
