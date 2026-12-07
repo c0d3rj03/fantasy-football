@@ -7738,8 +7738,8 @@
     "live": {
       "games_total": 14,
       "games_final": 12,
-      "games_in_progress": 0,
-      "updated": "2026-12-07T00:35:43.367Z"
+      "games_in_progress": 1,
+      "updated": "2026-12-07T01:25:38.258Z"
     },
     "divisions": {
       "00": {
@@ -7839,8 +7839,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
-              "in_game": 0,
+              "ytp": 1,
+              "in_game": 2,
               "done": 7,
               "in_game_points": 0
             }
@@ -7897,8 +7897,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 1,
-              "in_game": 0,
+              "ytp": 0,
+              "in_game": 1,
               "done": 9,
               "in_game_points": 0
             }
@@ -7911,20 +7911,20 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 114.4
+              "13": 114.9
             },
-            "total": 138.15,
+            "total": 138.65,
             "cumulative": {
-              "13": 138.15
+              "13": 138.65
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 2,
-              "in_game": 0,
+              "ytp": 1,
+              "in_game": 1,
               "done": 8,
-              "in_game_points": 0
+              "in_game_points": 0.5
             }
           },
           {
@@ -7945,8 +7945,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 2,
-              "in_game": 0,
+              "ytp": 1,
+              "in_game": 1,
               "done": 8,
               "in_game_points": 0
             }
@@ -7977,8 +7977,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 1,
-              "in_game": 0,
+              "ytp": 0,
+              "in_game": 1,
               "done": 9,
               "in_game_points": 0
             }
@@ -8026,8 +8026,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
-              "in_game": 0,
+              "ytp": 1,
+              "in_game": 2,
               "done": 7,
               "in_game_points": 0
             }
@@ -8050,8 +8050,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 5,
-              "in_game": 0,
+              "ytp": 1,
+              "in_game": 4,
               "done": 5,
               "in_game_points": 0
             }
