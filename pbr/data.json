@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T02:05:48.863Z"
+      "updated": "2026-12-07T02:15:41.333Z"
     },
     "divisions": {
       "00": {
@@ -7911,11 +7911,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 118.5
+              "13": 119
             },
-            "total": 142.25,
+            "total": 142.75,
             "cumulative": {
-              "13": 142.25
+              "13": 142.75
             },
             "place": null,
             "out_after": null,
@@ -7924,7 +7924,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 4.1
+              "in_game_points": 4.6
             }
           },
           {
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 93.26
+              "13": 98.16
             },
-            "total": 94.58,
+            "total": 99.48,
             "cumulative": {
-              "13": 94.58
+              "13": 99.48
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 7.62
+              "in_game_points": 12.52
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 40.1
+              "13": 45.24
             },
-            "total": 40.1,
+            "total": 45.24,
             "cumulative": {
-              "13": 40.1
+              "13": 45.24
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 4.6
+              "in_game_points": 9.74
             }
           }
         ]
