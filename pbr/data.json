@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T01:55:40.311Z"
+      "updated": "2026-12-07T02:05:48.863Z"
     },
     "divisions": {
       "00": {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 66.09
+              "13": 69.84
             },
-            "total": 80.69,
+            "total": 84.44,
             "cumulative": {
-              "13": 80.69
+              "13": 84.44
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 0.45
+              "in_game_points": 4.2
             }
           }
         ]
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 145.05
+              "13": 147.05
             },
-            "total": 145.05,
+            "total": 147.05,
             "cumulative": {
-              "13": 145.05
+              "13": 147.05
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 0
+              "in_game_points": 2
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 37.42
+              "13": 40.1
             },
-            "total": 37.42,
+            "total": 40.1,
             "cumulative": {
-              "13": 37.42
+              "13": 40.1
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 1.92
+              "in_game_points": 4.6
             }
           }
         ]
