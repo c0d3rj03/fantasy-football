@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T02:15:41.333Z"
+      "updated": "2026-12-07T02:25:41.395Z"
     },
     "divisions": {
       "00": {
@@ -7887,11 +7887,11 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 147.05
+              "13": 148.25
             },
-            "total": 147.05,
+            "total": 148.25,
             "cumulative": {
-              "13": 147.05
+              "13": 148.25
             },
             "place": null,
             "out_after": null,
@@ -7900,7 +7900,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 2
+              "in_game_points": 3.2
             }
           },
           {
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 98.16
+              "13": 100.06
             },
-            "total": 99.48,
+            "total": 101.38,
             "cumulative": {
-              "13": 99.48
+              "13": 101.38
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 12.52
+              "in_game_points": 14.42
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 45.24
+              "13": 54.71
             },
-            "total": 45.24,
+            "total": 54.71,
             "cumulative": {
-              "13": 45.24
+              "13": 54.71
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 9.74
+              "in_game_points": 19.21
             }
           }
         ]
