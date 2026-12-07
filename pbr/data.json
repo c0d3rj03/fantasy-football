@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 12,
       "games_in_progress": 1,
-      "updated": "2026-12-07T01:25:38.258Z"
+      "updated": "2026-12-07T01:35:39.915Z"
     },
     "divisions": {
       "00": {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 65.64
+              "13": 66.14
             },
-            "total": 80.24,
+            "total": 80.74,
             "cumulative": {
-              "13": 80.24
+              "13": 80.74
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 0
+              "in_game_points": 0.5
             }
           }
         ]
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 85.64
+              "13": 88.42
             },
-            "total": 86.96,
+            "total": 89.74,
             "cumulative": {
-              "13": 86.96
+              "13": 89.74
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 0
+              "in_game_points": 2.78
             }
           },
           {
@@ -8040,11 +8040,11 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 35.5
+              "13": 35.94
             },
-            "total": 35.5,
+            "total": 35.94,
             "cumulative": {
-              "13": 35.5
+              "13": 35.94
             },
             "place": null,
             "out_after": null,
@@ -8053,7 +8053,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 0
+              "in_game_points": 0.44
             }
           }
         ]
