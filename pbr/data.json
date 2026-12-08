@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T03:35:39.478Z"
+      "updated": "2026-12-08T03:45:40.699Z"
     },
     "divisions": {
       "00": {
@@ -7886,11 +7886,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 137.79
+              "13": 138.23
             },
-            "total": 161.54,
+            "total": 161.98,
             "cumulative": {
-              "13": 161.54
+              "13": 161.98
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 10.64
+              "in_game_points": 11.08
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 124.21
+              "13": 127.71
             },
-            "total": 136.52,
+            "total": 140.02,
             "cumulative": {
-              "13": 136.52
+              "13": 140.02
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 4.75
+              "in_game_points": 8.25
             }
           }
         ]
