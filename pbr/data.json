@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T02:35:38.712Z"
+      "updated": "2026-12-08T02:45:42.087Z"
     },
     "divisions": {
       "00": {
@@ -7781,11 +7781,11 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 137.28
+              "13": 142.58
             },
-            "total": 137.28,
+            "total": 142.58,
             "cumulative": {
-              "13": 137.28
+              "13": 142.58
             },
             "place": null,
             "out_after": null,
@@ -7794,7 +7794,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 16.75
+              "in_game_points": 22.05
             }
           },
           {
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 112.31
+              "13": 112.71
             },
-            "total": 113.63,
+            "total": 114.03,
             "cumulative": {
-              "13": 113.63
+              "13": 114.03
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 5.8
+              "in_game_points": 6.2
             }
           },
           {
