@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T02:25:41.824Z"
+      "updated": "2026-12-08T02:35:38.712Z"
     },
     "divisions": {
       "00": {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 122.86
+              "13": 123.06
             },
-            "total": 135.17,
+            "total": 135.37,
             "cumulative": {
-              "13": 135.17
+              "13": 135.37
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 3.4
+              "in_game_points": 3.6
             }
           }
         ]
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 110.81
+              "13": 112.31
             },
-            "total": 112.13,
+            "total": 113.63,
             "cumulative": {
-              "13": 112.13
+              "13": 113.63
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 4.3
+              "in_game_points": 5.8
             }
           },
           {
