@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T03:05:40.036Z"
+      "updated": "2026-12-08T03:15:41.925Z"
     },
     "divisions": {
       "00": {
@@ -7781,11 +7781,11 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 143.33
+              "13": 143.23
             },
-            "total": 143.33,
+            "total": 143.23,
             "cumulative": {
-              "13": 143.33
+              "13": 143.23
             },
             "place": null,
             "out_after": null,
@@ -7794,7 +7794,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 22.8
+              "in_game_points": 22.7
             }
           },
           {
@@ -7829,11 +7829,11 @@
             "bonus": 14.6,
             "name": "BattleBots",
             "scores": {
-              "13": 75.29
+              "13": 78.69
             },
-            "total": 89.89,
+            "total": 93.29,
             "cumulative": {
-              "13": 89.89
+              "13": 93.29
             },
             "place": null,
             "out_after": null,
@@ -7842,7 +7842,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 1.8
+              "in_game_points": 5.2
             }
           }
         ]
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 109.76
+              "13": 111.91
             },
-            "total": 190.19,
+            "total": 192.34,
             "cumulative": {
-              "13": 190.19
+              "13": 192.34
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 3.96
+              "in_game_points": 6.11
             }
           },
           {
@@ -7886,11 +7886,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 135.74
+              "13": 136.11
             },
-            "total": 159.49,
+            "total": 159.86,
             "cumulative": {
-              "13": 159.49
+              "13": 159.86
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 8.59
+              "in_game_points": 8.96
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 123.06
+              "13": 123.26
             },
-            "total": 135.37,
+            "total": 135.57,
             "cumulative": {
-              "13": 135.37
+              "13": 135.57
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 3.6
+              "in_game_points": 3.8
             }
           }
         ]
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 112.71
+              "13": 115.56
             },
-            "total": 114.03,
+            "total": 116.88,
             "cumulative": {
-              "13": 114.03
+              "13": 116.88
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 6.2
+              "in_game_points": 9.05
             }
           },
           {
