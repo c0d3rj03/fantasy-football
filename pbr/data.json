@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T01:25:36.115Z"
+      "updated": "2026-12-08T01:35:38.442Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 117.69
+              "13": 119.39
             },
-            "total": 145.91,
+            "total": 147.61,
             "cumulative": {
-              "13": 145.91
+              "13": 147.61
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 13.7
+              "in_game_points": 15.4
             }
           },
           {
@@ -7805,11 +7805,11 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 121.03
+              "13": 125.53
             },
-            "total": 121.03,
+            "total": 125.53,
             "cumulative": {
-              "13": 121.03
+              "13": 125.53
             },
             "place": null,
             "out_after": null,
@@ -7818,7 +7818,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 0.5
+              "in_game_points": 5
             }
           },
           {
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 106.12
+              "13": 106.44
             },
-            "total": 186.55,
+            "total": 186.87,
             "cumulative": {
-              "13": 186.55
+              "13": 186.87
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 0.32
+              "in_game_points": 0.64
             }
           },
           {
@@ -7886,11 +7886,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 135.83
+              "13": 136.11
             },
-            "total": 159.58,
+            "total": 159.86,
             "cumulative": {
-              "13": 159.58
+              "13": 159.86
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 8.68
+              "in_game_points": 8.96
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 120.36
+              "13": 120.86
             },
-            "total": 132.67,
+            "total": 133.17,
             "cumulative": {
-              "13": 132.67
+              "13": 133.17
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 0.9
+              "in_game_points": 1.4
             }
           }
         ]
