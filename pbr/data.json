@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T03:15:41.925Z"
+      "updated": "2026-12-08T03:25:40.261Z"
     },
     "divisions": {
       "00": {
@@ -7756,11 +7756,11 @@
             "bonus": 28.22,
             "name": "The Meaty Ogres",
             "scores": {
-              "13": 123.39
+              "13": 124.89
             },
-            "total": 151.61,
+            "total": 153.11,
             "cumulative": {
-              "13": 151.61
+              "13": 153.11
             },
             "place": null,
             "out_after": null,
@@ -7769,7 +7769,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 19.4
+              "in_game_points": 20.9
             }
           },
           {
@@ -7805,11 +7805,11 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 132.02
+              "13": 135.72
             },
-            "total": 132.02,
+            "total": 135.72,
             "cumulative": {
-              "13": 132.02
+              "13": 135.72
             },
             "place": null,
             "out_after": null,
@@ -7818,7 +7818,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 1.6
+              "in_game_points": 5.3
             }
           },
           {
@@ -7886,11 +7886,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 136.11
+              "13": 139.79
             },
-            "total": 159.86,
+            "total": 163.54,
             "cumulative": {
-              "13": 159.86
+              "13": 163.54
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 8.96
+              "in_game_points": 12.64
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 123.26
+              "13": 124.11
             },
-            "total": 135.57,
+            "total": 136.42,
             "cumulative": {
-              "13": 135.57
+              "13": 136.42
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 3.8
+              "in_game_points": 4.65
             }
           }
         ]
