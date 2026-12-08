@@ -6,7 +6,7 @@
   "phase": "results",
   "displayWeek": 13,
   "lastCompletedWeek": 13,
-  "lastUpdated": "2026-12-08T05:36:06.656Z",
+  "lastUpdated": "2026-12-08T10:26:59.289Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -700,6 +700,12 @@
       "rollingScore": 310.53,
       "singleScore": 162.68,
       "franchiseName": "The Crushers"
+    },
+    "0001": {
+      "eliminatedWeek": 13,
+      "rollingScore": 308.24,
+      "singleScore": 148.36,
+      "franchiseName": "Tight Ends"
     }
   },
   "weeklyWinners": {
@@ -810,8 +816,17 @@
         "type": "cash",
         "amount": 30
       }
+    },
+    "13": {
+      "franchiseId": "0012",
+      "franchiseName": "PBR superstar ",
+      "score": 248.84,
+      "prize": {
+        "type": "cash",
+        "amount": 50
+      }
     }
   },
-  "fetchMode": "live",
+  "fetchMode": "full",
   "gamesInProgress": 0
 }
