@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T03:25:40.261Z"
+      "updated": "2026-12-08T03:35:39.478Z"
     },
     "divisions": {
       "00": {
@@ -7781,11 +7781,11 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 143.23
+              "13": 144.83
             },
-            "total": 143.23,
+            "total": 144.83,
             "cumulative": {
-              "13": 143.23
+              "13": 144.83
             },
             "place": null,
             "out_after": null,
@@ -7794,7 +7794,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 22.7
+              "in_game_points": 24.3
             }
           },
           {
@@ -7886,11 +7886,11 @@
             "bonus": 23.75,
             "name": "Springfield Isotopes",
             "scores": {
-              "13": 139.79
+              "13": 137.79
             },
-            "total": 163.54,
+            "total": 161.54,
             "cumulative": {
-              "13": 163.54
+              "13": 161.54
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 12.64
+              "in_game_points": 10.64
             }
           },
           {
@@ -7935,11 +7935,11 @@
             "bonus": 12.31,
             "name": "Ted Lasso",
             "scores": {
-              "13": 124.11
+              "13": 124.21
             },
-            "total": 136.42,
+            "total": 136.52,
             "cumulative": {
-              "13": 136.42
+              "13": 136.52
             },
             "place": null,
             "out_after": null,
@@ -7948,7 +7948,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 4.65
+              "in_game_points": 4.75
             }
           }
         ]
@@ -8016,11 +8016,11 @@
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
             "scores": {
-              "13": 115.56
+              "13": 117.96
             },
-            "total": 116.88,
+            "total": 119.28,
             "cumulative": {
-              "13": 116.88
+              "13": 119.28
             },
             "place": null,
             "out_after": null,
@@ -8029,7 +8029,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 9.05
+              "in_game_points": 11.45
             }
           },
           {
