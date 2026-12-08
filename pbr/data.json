@@ -7739,7 +7739,7 @@
       "games_total": 14,
       "games_final": 13,
       "games_in_progress": 1,
-      "updated": "2026-12-08T02:45:42.087Z"
+      "updated": "2026-12-08T02:55:42.184Z"
     },
     "divisions": {
       "00": {
@@ -7781,11 +7781,11 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 142.58
+              "13": 142.68
             },
-            "total": 142.58,
+            "total": 142.68,
             "cumulative": {
-              "13": 142.58
+              "13": 142.68
             },
             "place": null,
             "out_after": null,
@@ -7794,7 +7794,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 22.05
+              "in_game_points": 22.15
             }
           },
           {
@@ -7862,11 +7862,11 @@
             "name": "Norsemen",
             "came_from": "02",
             "scores": {
-              "13": 109.84
+              "13": 109.96
             },
-            "total": 190.27,
+            "total": 190.39,
             "cumulative": {
-              "13": 190.27
+              "13": 190.39
             },
             "place": null,
             "out_after": null,
@@ -7875,7 +7875,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 4.04
+              "in_game_points": 4.16
             }
           },
           {
