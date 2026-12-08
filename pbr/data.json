@@ -7733,14 +7733,10 @@
     "as_of_live": false,
     "weeks_counted": 12,
     "projected_moves": null,
-    "final_weeks": [],
-    "live_week": 13,
-    "live": {
-      "games_total": 14,
-      "games_final": 14,
-      "games_in_progress": 0,
-      "updated": "2026-12-08T04:45:43.253Z"
-    },
+    "final_weeks": [
+      13
+    ],
+    "live_week": null,
     "divisions": {
       "00": {
         "name": "Upper Division",
@@ -7755,6 +7751,7 @@
             "diff": 5.64,
             "bonus": 28.22,
             "name": "The Meaty Ogres",
+            "mfl_bonus": 28.22,
             "scores": {
               "13": 124.89
             },
@@ -7764,13 +7761,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0003",
@@ -7789,13 +7780,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0001",
@@ -7813,13 +7798,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0002",
@@ -7828,6 +7807,7 @@
             "diff": 2.92,
             "bonus": 14.6,
             "name": "BattleBots",
+            "mfl_bonus": 14.6,
             "scores": {
               "13": 78.69
             },
@@ -7837,13 +7817,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           }
         ]
       },
@@ -7861,6 +7835,7 @@
             "bonus": 80.43,
             "name": "Norsemen",
             "came_from": "02",
+            "mfl_bonus": 80.43,
             "scores": {
               "13": 111.91
             },
@@ -7870,13 +7845,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0009",
@@ -7885,6 +7854,7 @@
             "diff": -4.75,
             "bonus": 23.75,
             "name": "Springfield Isotopes",
+            "mfl_bonus": 23.75,
             "scores": {
               "13": 136.67
             },
@@ -7894,13 +7864,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0012",
@@ -7919,13 +7883,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0006",
@@ -7934,6 +7892,7 @@
             "diff": -2.46,
             "bonus": 12.31,
             "name": "Ted Lasso",
+            "mfl_bonus": 12.31,
             "scores": {
               "13": 127.71
             },
@@ -7943,13 +7902,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           }
         ]
       },
@@ -7966,6 +7919,7 @@
             "diff": -20,
             "bonus": 100.01,
             "name": "The Wild Cards",
+            "mfl_bonus": 100.01,
             "scores": {
               "13": 88.74
             },
@@ -7975,13 +7929,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0008",
@@ -7990,6 +7938,7 @@
             "diff": -16.32,
             "bonus": 81.58,
             "name": "The Two Tones",
+            "mfl_bonus": 81.58,
             "scores": {
               "13": 93.95
             },
@@ -7999,13 +7948,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0005",
@@ -8015,6 +7958,7 @@
             "bonus": 1.32,
             "name": "Peaky Fookin Blinders",
             "came_from": "01",
+            "mfl_bonus": 1.32,
             "scores": {
               "13": 118.86
             },
@@ -8024,13 +7968,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           },
           {
             "id": "0004",
@@ -8048,13 +7986,7 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 0,
-              "done": 10,
-              "in_game_points": 0
-            }
+            "on_block": false
           }
         ]
       }
