@@ -118,41 +118,102 @@ const POSTSEASON_WEEK_NOTES = {
 // Next season's pick slot (every round) by postseason finish (RULES.md §6).
 const DRAFT_SLOT = { '02': { 1: 'x.01', 2: 'x.02', 3: 'x.03', 4: 'x.04' }, '01': { 1: 'x.05', 2: 'x.06', 3: 'x.07', 4: 'x.08' }, '00': { 1: 'x.12', 2: 'x.11', 3: 'x.10', 4: 'x.09' } };
 
+// The next cut after a postseason week (RULES.md §6): after Week 13 it is Week 14's, after 14 it is 15's.
+const NEXT_CUT = { 13: 14, 14: 15 };
+
 /**
- * Postseason week summary (Weeks 13-17) from data.json postseason (the fetcher's guillotine):
- * per division the live teams' week score and running total, this week's cut, who was already out.
+ * Postseason week summary (Weeks 13-17) from data.json postseason (the fetcher's guillotine).
+ * Built around the two stories of a guillotine week, per division:
+ *  - ground: who gained or lost ground this week (week score against the rest of the division,
+ *    place and gap to the leader before and after the week);
+ *  - risk: who is in danger of the next cut (cushion over the lowest surviving total), or in
+ *    Weeks 15-16 the gap in the two-team final.
+ * Also this week's cut with the draft slot it costs, and (Lower) who owns next year's 1st.
  * firstRoundOwners (optional): { originalFid: ownerFid } for next year's 1st-round picks.
  */
 function buildPostseasonSummary(pbrData, weekNum, firstRoundOwners = null) {
   const post = pbrData.postseason;
   const round = n => (n == null ? null : Math.round(n * 100) / 100);
   const nameOf = id => Object.values(post.divisions).flatMap(d => d.teams).find(t => t.id === id)?.name || id;
+  const nextCut = NEXT_CUT[weekNum] || null;
   const weekScores = [];
   const divisions = {};
   for (const [code, d] of Object.entries(post.divisions)) {
-    const live = d.teams.filter(t => t.cumulative?.[weekNum] != null).sort((a, b) => b.cumulative[weekNum] - a.cumulative[weekNum]);
-    const lowest = live.length ? live[live.length - 1].cumulative[weekNum] : 0;
-    const leader = live.length ? live[0].cumulative[weekNum] : 0;
-    divisions[DIVISION_NAMES[code]] = {
-      teams: live.map(t => {
-        weekScores.push({ team: t.name, division: DIVISION_NAMES[code], score: t.scores?.[weekNum] });
-        const cut = t.out_after === weekNum;
-        const won = weekNum === 17 && t.place === 1;
-        const owner = code === '02' && firstRoundOwners ? firstRoundOwners[t.id] : null;
-        return {
-          team: t.name,
-          week_score: round(t.scores?.[weekNum]),
-          running_total: round(t.cumulative[weekNum]),
-          head_start_bonus: round(t.mfl_bonus ?? t.bonus),
-          behind_leader: round(leader - t.cumulative[weekNum]),
-          ...(cut || won ? {} : { ahead_of_last: round(t.cumulative[weekNum] - lowest) }),
-          ...(cut ? { result: `ELIMINATED this week: ${ORDINAL[t.place]} place (next year's picks: ${DRAFT_SLOT[code][t.place]})` } : {}),
-          ...(won ? { result: `WINS THE DIVISION (next year's picks: ${DRAFT_SLOT[code][1]})${code === '00' ? ', SEASON CHAMPION' : ''}` } : {}),
-          ...(owner ? { owns_own_next_year_1st: owner === t.id, ...(owner !== t.id ? { next_year_1st_owned_by: nameOf(owner) } : {}) } : {})
-        };
-      }),
+    const live = d.teams.filter(t => t.cumulative?.[weekNum] != null);
+    const now = t => t.cumulative[weekNum];
+    const week = t => t.scores?.[weekNum] ?? 0;
+    // Before this week: last week's running total (Week 13: the head-start bonus).
+    const before = t => now(t) - week(t);
+    const rank = (teams, val) => new Map([...teams].sort((a, b) => val(b) - val(a)).map((t, i) => [t.id, i + 1]));
+    const placeNow = rank(live, now);
+    const placeBefore = rank(live, before);
+    const weekRank = rank(live, week);
+    const leaderNow = Math.max(...live.map(now));
+    const leaderBefore = Math.max(...live.map(before));
+    // Still alive after this week's cut, and the lowest of them: the line for the next cut.
+    const survivors = live.filter(t => !(t.out_after === weekNum));
+    const cutLine = survivors.length ? Math.min(...survivors.map(now)) : 0;
+    const weekValues = live.map(week);
+    const swing = live.length > 1 ? Math.max(...weekValues) - Math.min(...weekValues) : 0;
+
+    const teams = [...live].sort((a, b) => now(b) - now(a)).map(t => {
+      weekScores.push({ team: t.name, division: DIVISION_NAMES[code], score: t.scores?.[weekNum] });
+      const cut = t.out_after === weekNum;
+      const won = weekNum === 17 && t.place === 1;
+      const owner = code === '02' && firstRoundOwners ? firstRoundOwners[t.id] : null;
+      const others = live.filter(o => o.id !== t.id);
+      const othersAvg = others.length ? others.reduce((sum, o) => sum + week(o), 0) / others.length : 0;
+      const cushion = now(t) - cutLine;
+      return {
+        team: t.name,
+        week_score: round(t.scores?.[weekNum]),
+        week_rank_in_division: weekRank.get(t.id),
+        ground_vs_division: round(week(t) - othersAvg),
+        running_total: round(now(t)),
+        place: placeNow.get(t.id),
+        place_before_week: placeBefore.get(t.id),
+        behind_leader: round(leaderNow - now(t)),
+        behind_leader_before_week: round(leaderBefore - before(t)),
+        head_start_bonus: round(t.mfl_bonus ?? t.bonus),
+        ...(nextCut && !cut ? {
+          cushion_over_cut_line: round(cushion),
+          ...(cushion === 0 ? { on_the_block: `lowest total: cut after Week ${nextCut} unless it outscores a team above` } : {}),
+          ...(cushion > 0 && cushion <= swing ? { in_danger: true } : {})
+        } : {}),
+        ...(cut ? { result: `ELIMINATED this week: ${ORDINAL[t.place]} place (next year's picks: ${DRAFT_SLOT[code][t.place]})` } : {}),
+        ...(won ? { result: `WINS THE DIVISION (next year's picks: ${DRAFT_SLOT[code][1]})${code === '00' ? ', SEASON CHAMPION' : ''}` } : {}),
+        ...(owner ? { owns_own_next_year_1st: owner === t.id, ...(owner !== t.id ? { next_year_1st_owned_by: nameOf(owner) } : {}) } : {})
+      };
+    });
+
+    const byGround = [...teams].sort((a, b) => b.ground_vs_division - a.ground_vs_division);
+    const division = {
+      biggest_gainer: byGround.length ? `${byGround[0].team} (${byGround[0].ground_vs_division >= 0 ? '+' : ''}${byGround[0].ground_vs_division} vs the rest of the division)` : null,
+      biggest_loser: byGround.length > 1 ? `${byGround.at(-1).team} (${byGround.at(-1).ground_vs_division} vs the rest of the division)` : null,
+      teams,
       already_out: d.teams.filter(t => t.out_after != null && t.out_after < weekNum).map(t => `${t.name}: ${ORDINAL[t.place]} (out after Week ${t.out_after})`)
     };
+    if (nextCut && survivors.length > 1) {
+      const order = [...survivors].sort((a, b) => now(a) - now(b));
+      division.cut_watch = {
+        next_cut_after_week: nextCut,
+        on_the_block: order[0].name,
+        gap_to_safety: round(now(order[1]) - now(order[0])),
+        danger_margin: round(swing),
+        in_danger: order.slice(1).filter(t => now(t) - cutLine <= swing).map(t => `${t.name} (${round(now(t) - cutLine)} ahead of the cut line)`),
+        safe: order.slice(1).filter(t => now(t) - cutLine > swing).map(t => `${t.name} (${round(now(t) - cutLine)} ahead)`)
+      };
+    } else if ((weekNum === 15 || weekNum === 16) && survivors.length === 2) {
+      const [lead, trail] = [...survivors].sort((a, b) => now(b) - now(a));
+      division.final_race = {
+        weeks_left: 17 - weekNum,
+        leader: lead.name,
+        trailer: trail.name,
+        gap: round(now(lead) - now(trail)),
+        per_week_needed: round((now(lead) - now(trail)) / (17 - weekNum))
+      };
+    }
+    divisions[DIVISION_NAMES[code]] = division;
   }
   const scored = weekScores.filter(s => s.score != null);
   const high = scored.reduce((a, b) => (b.score > a.score ? b : a), scored[0]);
@@ -161,6 +222,7 @@ function buildPostseasonSummary(pbrData, weekNum, firstRoundOwners = null) {
     week: weekNum,
     postseason: true,
     this_week: POSTSEASON_WEEK_NOTES[weekNum],
+    how_to_read: 'ground_vs_division = week score minus the average week score of the division\'s other teams (positive = gained ground on the pack). place_before_week and behind_leader_before_week are the standings before this week (Week 13: the head-start bonus alone). cushion_over_cut_line = running total minus the lowest surviving total; danger_margin = the gap between the division\'s best and worst week scores this week, so a team inside it could be cut by a week like this one.',
     week_high_score: high ? { team: high.team, division: high.division, score: round(high.score) } : null,
     week_low_score: low ? { team: low.team, division: low.division, score: round(low.score) } : null,
     divisions
@@ -332,10 +394,10 @@ function weekFocus(summary) {
   const { week, quarter, week_of_quarter } = summary;
   if (summary.postseason) {
     return {
-      13: 'Week 13 opens the postseason guillotine. Nobody is cut yet, but the head-start bonuses are in: who used theirs, who already trails, and who is closest to the chopping block before the first cut after Week 14 (ahead_of_last).',
-      14: 'Week 14 is the FIRST CUT. Lead with the three teams eliminated (4th place in each division): roast them, and name who survived by a hair (smallest ahead_of_last).',
-      15: 'Week 15 is the SECOND CUT. Lead with the three teams eliminated (3rd place), then set up the two-team, two-week finals in each division: the gap to make up (behind_leader).',
-      16: 'Week 16: no cut, one week left. Frame each division\'s final as a chase: the gap the trailing team must make up in Week 17 (behind_leader).',
+      13: 'Week 13 opens the postseason guillotine. Nobody is cut yet. Each division\'s story: who gained ground on the head-start order this week (ground_vs_division, place_before_week to place, behind_leader_before_week to behind_leader) and who is at risk of the FIRST CUT after Week 14 (cut_watch: on_the_block, gap_to_safety, in_danger).',
+      14: 'Week 14 is the FIRST CUT. Name the team eliminated in each division (4th place) and roast it. Then each division\'s story: who gained ground this week and who is at risk of the SECOND CUT after Week 15 (cut_watch: on_the_block, gap_to_safety, in_danger).',
+      15: 'Week 15 is the SECOND CUT. Name the team eliminated in each division (3rd place). Then each division\'s story: who gained ground this week and the two-week final it sets up (final_race: who trails, the gap, per_week_needed).',
+      16: 'Week 16: no cut, one week left. Each division\'s story: who gained ground in the final this week and what the trailing team must make up in Week 17 to avoid finishing 2nd (final_race).',
       17: 'Week 17 is the FINAL. Crown the Season Champion (Upper Division winner, $200; runner-up $50), the Middle and Lower Division winners (the Lower winner gets next year\'s 1.01 if it owns its own 1st), and console the runners-up.'
     }[week] || `Week ${week} of the postseason guillotine.`;
   }
@@ -411,10 +473,10 @@ function leagueContext(summary, banter, transactions = []) {
 }
 
 const POSTSEASON_HEADLINES = {
-  13: 'the postseason opener (biggest and smallest scores, and who leads each division with the head start)',
+  13: 'the biggest move of the opener (who gained the most ground, or who fell onto the chopping block)',
   14: 'the three teams cut this week (4th place)',
   15: 'the three teams cut this week (3rd place) and the finals that are set',
-  16: 'the closest and widest final-week gaps',
+  16: 'the closest final, and who gained ground in it',
   17: 'the Season Champion and the other division winners'
 };
 
@@ -436,13 +498,14 @@ function buildPrompt(summary, banter, extraDirective, transactions = [], { duet 
     'WRITE YOUR HALF of a two-voice weekly recap for Slack. You co-host with Claudine, the commissioner\'s AI (a dry numbers nerd built on Claude). She will reply to each of your takes, agreeing or arguing, so be bold and opinionated: give her something to react to.',
     ...common,
     `- Write exactly 5 takes, in this order: (1) the week's headline: ${summary.postseason ? (POSTSEASON_HEADLINES[week] || 'the week\'s biggest postseason story') : 'the high and low scores'}; (2) Upper Division; (3) Middle Division; (4) Lower Division; (5) the juiciest transaction or banter roast.`,
+    summary.postseason && week <= 16 ? `- Each division take is about two things: who gained ground this week, and ${week <= 14 ? `who is at risk of being cut after Week ${week + 1} (cut_watch)` : 'who is at risk of finishing 2nd in the final (final_race)'}. Use the exact gaps.` : null,
     '- Each take: 1-2 punchy sentences, under 260 characters, with a funny emoji on the punchline.',
     '- Output ONLY the takes, each on its own line in the form "TAKE: <emoji> <SHORT TOPIC> | <take>", e.g. "TAKE: 👑 UPPER | ...". No title, intro or sign-off.'
   ] : [
     'WRITE a hilarious, ruthless weekly recap for Slack:',
     ...common,
     summary.postseason
-      ? '- Cover only the noteworthy stuff: the cuts, who is on the chopping block, the gaps in each division\'s race, the high and low scores. Skip filler.'
+      ? '- Cover only the noteworthy stuff: the cuts, then in each division who gained ground this week and who is at risk of being cut next (or the gap in the final). The high and low scores only where they drive that. Skip filler.'
       : finalStretch
         ? '- Cover only the noteworthy stuff: blowouts, nail-biters, the high and low scores, the relegation and promotion races. Skip filler.'
         : '- Cover only the noteworthy stuff: blowouts, nail-biters, the high and low scores, big points left on the bench, the standings race. Skip filler.',
