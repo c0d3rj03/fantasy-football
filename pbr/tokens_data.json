@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-05T17:51:36.550Z",
+  "last_updated": "2026-12-09T17:51:45.833Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -49,10 +49,10 @@
       "name": "Orcan Terror",
       "start": 15,
       "trades": 28,
-      "waivers": 10,
+      "waivers": 11,
       "promotions": 0,
       "adjustments": 0,
-      "total": 53,
+      "total": 54,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -80,7 +80,7 @@
         },
         "Post": {
           "trades": 8,
-          "waivers": 2,
+          "waivers": 3,
           "promotions": 0,
           "adjustments": 0
         }
@@ -90,10 +90,10 @@
       "name": "BattleBots",
       "start": 84,
       "trades": 32,
-      "waivers": 6,
+      "waivers": 7,
       "promotions": 0,
       "adjustments": 0,
-      "total": 122,
+      "total": 123,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -121,7 +121,7 @@
         },
         "Post": {
           "trades": 0,
-          "waivers": 0,
+          "waivers": 1,
           "promotions": 0,
           "adjustments": 0
         }
@@ -418,10 +418,10 @@
       "name": "The Meaty Ogres",
       "start": 13,
       "trades": 26,
-      "waivers": 7,
+      "waivers": 8,
       "promotions": 1,
       "adjustments": 0,
-      "total": 47,
+      "total": 48,
       "by_period": {
         "Offseason": {
           "trades": 14,
@@ -449,7 +449,7 @@
         },
         "Post": {
           "trades": 0,
-          "waivers": 1,
+          "waivers": 2,
           "promotions": 0,
           "adjustments": 0
         }
@@ -1895,6 +1895,45 @@
     }
   ],
   "waivers": [
+    {
+      "id": "1796832000|0002|13131",
+      "timestamp": 1796832000,
+      "date": "2026-12-09",
+      "franchise": "0002",
+      "name": "BattleBots",
+      "player_id": "13131",
+      "player": "Joe Mixon (RB, FA)",
+      "dropped": "Corey Kiner (RB, NEP)",
+      "bid": 25,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
+      "id": "1796832000|0010|17538",
+      "timestamp": 1796832000,
+      "date": "2026-12-09",
+      "franchise": "0010",
+      "name": "The Meaty Ogres",
+      "player_id": "17538",
+      "player": "Harrison Wallace (WR, ARI)",
+      "dropped": "Luke Musgrave (TE, GBP)",
+      "bid": 26,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
+      "id": "1796832000|0001|10313",
+      "timestamp": 1796832000,
+      "date": "2026-12-09",
+      "franchise": "0001",
+      "name": "Orcan Terror",
+      "player_id": "10313",
+      "player": "Andy Dalton (QB, ATL)",
+      "dropped": "Simi Fehoko (WR, ARI)",
+      "bid": 26,
+      "period": "Post",
+      "tokens": 1
+    },
     {
       "id": "1796227200|0001|15303",
       "timestamp": 1796227200,
