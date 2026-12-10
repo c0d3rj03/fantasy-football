@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08T10:15:32.994Z",
+  "updated": "2026-12-10T10:15:20.977Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -1265,9 +1265,9 @@
       "level_label": "Healthy",
       "trend": "healing",
       "out_after": null,
-      "last_pickup": 1796227200,
+      "last_pickup": 1796832000,
       "last_trade": 1796187967,
-      "last_move": 1796227200,
+      "last_move": 1796832000,
       "weeks": [
         {
           "week": 1,
@@ -1583,9 +1583,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1796338423,
+      "last_pickup": 1796832000,
       "last_trade": 1794838043,
-      "last_move": 1796338423,
+      "last_move": 1796846028,
       "weeks": [
         {
           "week": 1,
@@ -1715,9 +1715,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1795622400,
+      "last_pickup": 1796832000,
       "last_trade": 1796187967,
-      "last_move": 1796187967,
+      "last_move": 1796832000,
       "weeks": [
         {
           "week": 1,
@@ -1991,9 +1991,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1796227200,
+      "last_pickup": 1796832000,
       "last_trade": 1795049267,
-      "last_move": 1796573287,
+      "last_move": 1796832000,
       "weeks": [
         {
           "week": 1,
@@ -2145,7 +2145,42 @@
       ]
     }
   ],
-  "watch": null,
+  "watch": {
+    "week": 14,
+    "checked": "2026-12-10T10:15:20.976Z",
+    "injuries_checked": true,
+    "items": [
+      {
+        "id": "0006",
+        "name": "Ted Lasso",
+        "flags": [
+          {
+            "kind": "bye",
+            "player": "Javonte Williams (RB, DAL)",
+            "label": "on bye"
+          },
+          {
+            "kind": "bye",
+            "player": "Tyler Allgeier (RB, ARI)",
+            "label": "on bye"
+          }
+        ]
+      },
+      {
+        "id": "0008",
+        "name": "The Two Tones",
+        "flags": [
+          {
+            "kind": "inactive",
+            "player": "Michael Penix Jr. (QB, ATL)",
+            "label": "IR",
+            "kickoff": 1797184800
+          }
+        ]
+      }
+    ],
+    "posted_on": null
+  },
   "injury_cache": {
     "1": {
       "13635": null,
