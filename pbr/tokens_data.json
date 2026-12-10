@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-09T17:51:45.833Z",
+  "last_updated": "2026-12-10T17:51:40.719Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -1902,7 +1902,7 @@
       "franchise": "0002",
       "name": "BattleBots",
       "player_id": "13131",
-      "player": "Joe Mixon (RB, FA)",
+      "player": "Joe Mixon (RB, SEA)",
       "dropped": "Corey Kiner (RB, NEP)",
       "bid": 25,
       "period": "Post",
@@ -2108,7 +2108,7 @@
       "name": "BattleBots",
       "player_id": "14067",
       "player": "Gardner Minshew (QB, ARI)",
-      "dropped": "Joe Mixon (RB, FA)",
+      "dropped": "Joe Mixon (RB, SEA)",
       "bid": 111,
       "period": "Q3",
       "tokens": 1
