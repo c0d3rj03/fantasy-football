@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08T11:46:19.342Z",
+  "updated": "2026-12-10T11:46:11.735Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -1079,9 +1079,9 @@
       "level_label": "Tender",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1795021200,
+      "last_pickup": 1796835600,
       "last_trade": 1788368815,
-      "last_move": 1795021200,
+      "last_move": 1796835600,
       "weeks": [
         {
           "week": 1,
@@ -1914,7 +1914,48 @@
       ]
     }
   ],
-  "watch": null,
+  "watch": {
+    "week": 14,
+    "checked": "2026-12-10T11:46:11.735Z",
+    "injuries_checked": true,
+    "items": [
+      {
+        "id": "0004",
+        "name": "Jimmie's Jam Squad",
+        "flags": [
+          {
+            "kind": "inactive",
+            "player": "David Montgomery (RB, HOU)",
+            "label": "IR",
+            "kickoff": 1797184800
+          }
+        ]
+      },
+      {
+        "id": "0006",
+        "name": "RockyTop RuffRyders",
+        "flags": [
+          {
+            "kind": "bye",
+            "player": "Carson Beck (QB, ARI)",
+            "label": "on bye"
+          }
+        ]
+      },
+      {
+        "id": "0010",
+        "name": "CrackBack Dynasty",
+        "flags": [
+          {
+            "kind": "bye",
+            "player": "George Pickens (WR, DAL)",
+            "label": "on bye"
+          }
+        ]
+      }
+    ],
+    "posted_on": null
+  },
   "injury_cache": {
     "1": {
       "15329": null,
