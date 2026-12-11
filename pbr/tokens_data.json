@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-10T17:51:40.719Z",
+  "last_updated": "2026-12-11T17:51:44.376Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -418,10 +418,10 @@
       "name": "The Meaty Ogres",
       "start": 13,
       "trades": 26,
-      "waivers": 8,
+      "waivers": 9,
       "promotions": 1,
       "adjustments": 0,
-      "total": 48,
+      "total": 49,
       "by_period": {
         "Offseason": {
           "trades": 14,
@@ -449,7 +449,7 @@
         },
         "Post": {
           "trades": 0,
-          "waivers": 2,
+          "waivers": 3,
           "promotions": 0,
           "adjustments": 0
         }
@@ -1895,6 +1895,19 @@
     }
   ],
   "waivers": [
+    {
+      "id": "1797004800|0010|16215",
+      "timestamp": 1797004800,
+      "date": "2026-12-11",
+      "franchise": "0010",
+      "name": "The Meaty Ogres",
+      "player_id": "16215",
+      "player": "Luke Musgrave (TE, GBP)",
+      "dropped": "Davis Allen (TE, LAR)",
+      "bid": 25,
+      "period": "Post",
+      "tokens": 1
+    },
     {
       "id": "1796832000|0002|13131",
       "timestamp": 1796832000,
