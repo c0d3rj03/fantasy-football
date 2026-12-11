@@ -7736,7 +7736,13 @@
     "final_weeks": [
       13
     ],
-    "live_week": null,
+    "live_week": 14,
+    "live": {
+      "games_total": 15,
+      "games_final": 0,
+      "games_in_progress": 1,
+      "updated": "2026-12-11T01:15:42.217Z"
+    },
     "divisions": {
       "00": {
         "name": "Upper Division",
@@ -7753,15 +7759,23 @@
             "name": "The Meaty Ogres",
             "mfl_bonus": 28.22,
             "scores": {
-              "13": 124.89
+              "13": 124.89,
+              "14": 0
             },
             "total": 153.11,
             "cumulative": {
-              "13": 153.11
+              "13": 153.11,
+              "14": 153.11
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0003",
@@ -7772,15 +7786,23 @@
             "name": "Shankly's Ghost",
             "came_from": "01",
             "scores": {
-              "13": 144.83
+              "13": 144.83,
+              "14": 0
             },
             "total": 144.83,
             "cumulative": {
-              "13": 144.83
+              "13": 144.83,
+              "14": 144.83
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0001",
@@ -7790,15 +7812,23 @@
             "bonus": 0,
             "name": "Orcan Terror",
             "scores": {
-              "13": 135.72
+              "13": 135.72,
+              "14": 0
             },
             "total": 135.72,
             "cumulative": {
-              "13": 135.72
+              "13": 135.72,
+              "14": 135.72
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0002",
@@ -7809,15 +7839,23 @@
             "name": "BattleBots",
             "mfl_bonus": 14.6,
             "scores": {
-              "13": 78.69
+              "13": 78.69,
+              "14": 0
             },
             "total": 93.29,
             "cumulative": {
-              "13": 93.29
+              "13": 93.29,
+              "14": 93.29
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": true,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           }
         ]
       },
@@ -7837,15 +7875,23 @@
             "came_from": "02",
             "mfl_bonus": 80.43,
             "scores": {
-              "13": 111.91
+              "13": 111.91,
+              "14": 0
             },
             "total": 192.34,
             "cumulative": {
-              "13": 192.34
+              "13": 192.34,
+              "14": 192.34
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0009",
@@ -7856,15 +7902,23 @@
             "name": "Springfield Isotopes",
             "mfl_bonus": 23.75,
             "scores": {
-              "13": 136.67
+              "13": 136.67,
+              "14": 0
             },
             "total": 160.42,
             "cumulative": {
-              "13": 160.42
+              "13": 160.42,
+              "14": 160.42
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0012",
@@ -7875,15 +7929,23 @@
             "name": "2 Roops, 1 Silva",
             "came_from": "00",
             "scores": {
-              "13": 149.55
+              "13": 149.55,
+              "14": 0
             },
             "total": 149.55,
             "cumulative": {
-              "13": 149.55
+              "13": 149.55,
+              "14": 149.55
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0006",
@@ -7894,15 +7956,23 @@
             "name": "Ted Lasso",
             "mfl_bonus": 12.31,
             "scores": {
-              "13": 127.71
+              "13": 127.71,
+              "14": 0
             },
             "total": 140.02,
             "cumulative": {
-              "13": 140.02
+              "13": 140.02,
+              "14": 140.02
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": true,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           }
         ]
       },
@@ -7921,15 +7991,23 @@
             "name": "The Wild Cards",
             "mfl_bonus": 100.01,
             "scores": {
-              "13": 88.74
+              "13": 88.74,
+              "14": 0
             },
             "total": 188.75,
             "cumulative": {
-              "13": 188.75
+              "13": 188.75,
+              "14": 188.75
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0008",
@@ -7940,15 +8018,23 @@
             "name": "The Two Tones",
             "mfl_bonus": 81.58,
             "scores": {
-              "13": 93.95
+              "13": 93.95,
+              "14": 0
             },
             "total": 175.53,
             "cumulative": {
-              "13": 175.53
+              "13": 175.53,
+              "14": 175.53
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0005",
@@ -7960,15 +8046,23 @@
             "came_from": "01",
             "mfl_bonus": 1.32,
             "scores": {
-              "13": 118.86
+              "13": 118.86,
+              "14": 0
             },
             "total": 120.18,
             "cumulative": {
-              "13": 120.18
+              "13": 120.18,
+              "14": 120.18
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": false,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           },
           {
             "id": "0004",
@@ -7978,15 +8072,23 @@
             "bonus": 0,
             "name": "Hamsterdam",
             "scores": {
-              "13": 80.62
+              "13": 80.62,
+              "14": 0
             },
             "total": 80.62,
             "cumulative": {
-              "13": 80.62
+              "13": 80.62,
+              "14": 80.62
             },
             "place": null,
             "out_after": null,
-            "on_block": false
+            "on_block": true,
+            "live": {
+              "ytp": 10,
+              "in_game": 0,
+              "done": 0,
+              "in_game_points": 0
+            }
           }
         ]
       }
