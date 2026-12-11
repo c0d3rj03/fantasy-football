@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-11T02:05:43.673Z"
+      "updated": "2026-12-11T02:15:40.419Z"
     },
     "divisions": {
       "00": {
@@ -7876,12 +7876,12 @@
             "mfl_bonus": 80.43,
             "scores": {
               "13": 111.91,
-              "14": 1.9
+              "14": 6.9
             },
-            "total": 194.24,
+            "total": 199.24,
             "cumulative": {
               "13": 192.34,
-              "14": 194.24
+              "14": 199.24
             },
             "place": null,
             "out_after": null,
@@ -7890,7 +7890,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 1.9
+              "in_game_points": 6.9
             }
           },
           {
@@ -8073,12 +8073,12 @@
             "name": "Hamsterdam",
             "scores": {
               "13": 80.62,
-              "14": 0
+              "14": 2.6
             },
-            "total": 80.62,
+            "total": 83.22,
             "cumulative": {
               "13": 80.62,
-              "14": 80.62
+              "14": 83.22
             },
             "place": null,
             "out_after": null,
@@ -8087,7 +8087,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0
+              "in_game_points": 2.6
             }
           }
         ]
