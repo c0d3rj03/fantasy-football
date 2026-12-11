@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10T11:46:11.735Z",
+  "updated": "2026-12-11T11:46:07.528Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -345,9 +345,9 @@
       "level_label": "Tender",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1792697631,
+      "last_pickup": 1796907182,
       "last_trade": 1795514426,
-      "last_move": 1795532492,
+      "last_move": 1796907182,
       "weeks": [
         {
           "week": 1,
@@ -1916,7 +1916,7 @@
   ],
   "watch": {
     "week": 14,
-    "checked": "2026-12-10T11:46:11.735Z",
+    "checked": "2026-12-11T11:46:07.528Z",
     "injuries_checked": true,
     "items": [
       {
@@ -1928,17 +1928,6 @@
             "player": "David Montgomery (RB, HOU)",
             "label": "IR",
             "kickoff": 1797184800
-          }
-        ]
-      },
-      {
-        "id": "0006",
-        "name": "RockyTop RuffRyders",
-        "flags": [
-          {
-            "kind": "bye",
-            "player": "Carson Beck (QB, ARI)",
-            "label": "on bye"
           }
         ]
       },
