@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-11T02:55:49.059Z"
+      "updated": "2026-12-11T03:05:46.117Z"
     },
     "divisions": {
       "00": {
@@ -7903,12 +7903,12 @@
             "mfl_bonus": 23.75,
             "scores": {
               "13": 136.67,
-              "14": 11.9
+              "14": 15.7
             },
-            "total": 172.32,
+            "total": 176.12,
             "cumulative": {
               "13": 160.42,
-              "14": 172.32
+              "14": 176.12
             },
             "place": null,
             "out_after": null,
@@ -7917,7 +7917,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 11.9
+              "in_game_points": 15.7
             }
           },
           {
@@ -7930,12 +7930,12 @@
             "came_from": "00",
             "scores": {
               "13": 149.55,
-              "14": 3.08
+              "14": 4.2
             },
-            "total": 152.63,
+            "total": 153.75,
             "cumulative": {
               "13": 149.55,
-              "14": 152.63
+              "14": 153.75
             },
             "place": null,
             "out_after": null,
@@ -7944,7 +7944,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 3.08
+              "in_game_points": 4.2
             }
           },
           {
