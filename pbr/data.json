@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 0,
       "games_in_progress": 1,
-      "updated": "2026-12-11T03:35:43.730Z"
+      "updated": "2026-12-11T03:45:37.726Z"
     },
     "divisions": {
       "00": {
@@ -7759,12 +7759,12 @@
             "name": "Orcan Terror",
             "scores": {
               "13": 135.72,
-              "14": 22.7
+              "14": 24.85
             },
-            "total": 158.42,
+            "total": 160.57,
             "cumulative": {
               "13": 135.72,
-              "14": 158.42
+              "14": 160.57
             },
             "place": null,
             "out_after": null,
@@ -7773,7 +7773,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 22.7
+              "in_game_points": 24.85
             }
           },
           {
@@ -7840,12 +7840,12 @@
             "mfl_bonus": 14.6,
             "scores": {
               "13": 78.69,
-              "14": 7.7
+              "14": 9.55
             },
-            "total": 100.99,
+            "total": 102.84,
             "cumulative": {
               "13": 93.29,
-              "14": 100.99
+              "14": 102.84
             },
             "place": null,
             "out_after": null,
@@ -7854,7 +7854,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 7.7
+              "in_game_points": 9.55
             }
           }
         ]
@@ -7930,12 +7930,12 @@
             "came_from": "00",
             "scores": {
               "13": 149.55,
-              "14": 3.5
+              "14": 4.5
             },
-            "total": 153.05,
+            "total": 154.05,
             "cumulative": {
               "13": 149.55,
-              "14": 153.05
+              "14": 154.05
             },
             "place": null,
             "out_after": null,
@@ -7944,7 +7944,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 3.5
+              "in_game_points": 4.5
             }
           },
           {
@@ -7992,12 +7992,12 @@
             "mfl_bonus": 100.01,
             "scores": {
               "13": 88.74,
-              "14": 7.7
+              "14": 10.1
             },
-            "total": 196.45,
+            "total": 198.85,
             "cumulative": {
               "13": 188.75,
-              "14": 196.45
+              "14": 198.85
             },
             "place": null,
             "out_after": null,
@@ -8006,7 +8006,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 7.7
+              "in_game_points": 10.1
             }
           },
           {
