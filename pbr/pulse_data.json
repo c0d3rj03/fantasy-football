@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11T10:15:20.488Z",
+  "updated": "2026-12-12T10:15:20.960Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -1991,9 +1991,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1796832000,
+      "last_pickup": 1797004800,
       "last_trade": 1795049267,
-      "last_move": 1796832000,
+      "last_move": 1797004800,
       "weeks": [
         {
           "week": 1,
@@ -2147,7 +2147,7 @@
   ],
   "watch": {
     "week": 14,
-    "checked": "2026-12-11T10:15:20.488Z",
+    "checked": "2026-12-12T10:15:20.960Z",
     "injuries_checked": true,
     "items": [
       {
@@ -2156,12 +2156,12 @@
         "flags": [
           {
             "kind": "bye",
-            "player": "Javonte Williams (RB, DAL)",
+            "player": "Tyler Allgeier (RB, ARI)",
             "label": "on bye"
           },
           {
             "kind": "bye",
-            "player": "Tyler Allgeier (RB, ARI)",
+            "player": "Javonte Williams (RB, DAL)",
             "label": "on bye"
           }
         ]
@@ -2175,6 +2175,18 @@
             "player": "Tyrone Tracy (RB, NYG)",
             "label": "IR-R",
             "kickoff": 1797197100
+          }
+        ]
+      },
+      {
+        "id": "0008",
+        "name": "The Two Tones",
+        "flags": [
+          {
+            "kind": "inactive",
+            "player": "Ollie Gordon II (RB, MIA)",
+            "label": "Doubtful",
+            "kickoff": 1797184800
           }
         ]
       }
