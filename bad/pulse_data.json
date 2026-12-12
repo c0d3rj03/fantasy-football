@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11T11:46:07.528Z",
+  "updated": "2026-12-12T11:46:16.376Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -1916,17 +1916,17 @@
   ],
   "watch": {
     "week": 14,
-    "checked": "2026-12-11T11:46:07.528Z",
+    "checked": "2026-12-12T11:46:16.376Z",
     "injuries_checked": true,
     "items": [
       {
-        "id": "0004",
-        "name": "Jimmie's Jam Squad",
+        "id": "0001",
+        "name": "Walla Walla Winos",
         "flags": [
           {
             "kind": "inactive",
-            "player": "David Montgomery (RB, HOU)",
-            "label": "IR",
+            "player": "Quinshon Judkins (RB, CLE)",
+            "label": "Out",
             "kickoff": 1797184800
           }
         ]
@@ -1939,6 +1939,12 @@
             "kind": "bye",
             "player": "George Pickens (WR, DAL)",
             "label": "on bye"
+          },
+          {
+            "kind": "inactive",
+            "player": "Ollie Gordon II (RB, MIA)",
+            "label": "Doubtful",
+            "kickoff": 1797184800
           }
         ]
       }
