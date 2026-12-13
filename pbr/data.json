@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 1,
       "games_in_progress": 9,
-      "updated": "2026-12-13T18:45:38.340Z"
+      "updated": "2026-12-13T18:55:55.000Z"
     },
     "divisions": {
       "00": {
@@ -7751,29 +7751,30 @@
         "ties": [],
         "teams": [
           {
-            "id": "0001",
-            "season_total": 1678.5,
-            "avg": 139.88,
-            "diff": -0.22,
+            "id": "0003",
+            "season_total": 1581.13,
+            "avg": 131.76,
+            "diff": -8.34,
             "bonus": 0,
-            "name": "Orcan Terror",
+            "name": "Shankly's Ghost",
+            "came_from": "01",
             "scores": {
-              "13": 135.72,
-              "14": 46.3
+              "13": 144.83,
+              "14": 50.25
             },
-            "total": 182.02,
+            "total": 195.08,
             "cumulative": {
-              "13": 135.72,
-              "14": 182.02
+              "13": 144.83,
+              "14": 195.08
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 2,
-              "in_game": 6,
-              "done": 2,
-              "in_game_points": 21.05
+              "in_game": 8,
+              "done": 0,
+              "in_game_points": 50.25
             }
           },
           {
@@ -7786,48 +7787,47 @@
             "mfl_bonus": 28.22,
             "scores": {
               "13": 124.89,
-              "14": 28.53
+              "14": 41.88
             },
-            "total": 181.64,
+            "total": 194.99,
             "cumulative": {
               "13": 153.11,
-              "14": 181.64
+              "14": 194.99
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
-              "in_game": 7,
+              "ytp": 2,
+              "in_game": 8,
               "done": 0,
-              "in_game_points": 26.28
+              "in_game_points": 41.88
             }
           },
           {
-            "id": "0003",
-            "season_total": 1581.13,
-            "avg": 131.76,
-            "diff": -8.34,
+            "id": "0001",
+            "season_total": 1678.5,
+            "avg": 139.88,
+            "diff": -0.22,
             "bonus": 0,
-            "name": "Shankly's Ghost",
-            "came_from": "01",
+            "name": "Orcan Terror",
             "scores": {
-              "13": 144.83,
-              "14": 31.38
+              "13": 135.72,
+              "14": 50.09
             },
-            "total": 176.21,
+            "total": 185.81,
             "cumulative": {
-              "13": 144.83,
-              "14": 176.21
+              "13": 135.72,
+              "14": 185.81
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 4,
+              "ytp": 2,
               "in_game": 6,
-              "done": 0,
-              "in_game_points": 17.75
+              "done": 2,
+              "in_game_points": 24.84
             }
           },
           {
@@ -7840,12 +7840,12 @@
             "mfl_bonus": 14.6,
             "scores": {
               "13": 78.69,
-              "14": 20.89
+              "14": 26.13
             },
-            "total": 114.18,
+            "total": 119.42,
             "cumulative": {
               "13": 93.29,
-              "14": 114.18
+              "14": 119.42
             },
             "place": null,
             "out_after": null,
@@ -7854,7 +7854,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 10.94
+              "in_game_points": 16.18
             }
           }
         ]
@@ -7876,21 +7876,21 @@
             "mfl_bonus": 80.43,
             "scores": {
               "13": 111.91,
-              "14": 26.01
+              "14": 26.41
             },
-            "total": 218.35,
+            "total": 218.75,
             "cumulative": {
               "13": 192.34,
-              "14": 218.35
+              "14": 218.75
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 6,
-              "in_game": 3,
+              "ytp": 5,
+              "in_game": 4,
               "done": 1,
-              "in_game_points": 15.1
+              "in_game_points": 17.01
             }
           },
           {
@@ -7903,12 +7903,12 @@
             "mfl_bonus": 23.75,
             "scores": {
               "13": 136.67,
-              "14": 41.73
+              "14": 46.08
             },
-            "total": 202.15,
+            "total": 206.5,
             "cumulative": {
               "13": 160.42,
-              "14": 202.15
+              "14": 206.5
             },
             "place": null,
             "out_after": null,
@@ -7917,7 +7917,7 @@
               "ytp": 4,
               "in_game": 4,
               "done": 2,
-              "in_game_points": 22.13
+              "in_game_points": 26.48
             }
           },
           {
@@ -7930,21 +7930,21 @@
             "came_from": "00",
             "scores": {
               "13": 149.55,
-              "14": 25.22
+              "14": 26.12
             },
-            "total": 174.77,
+            "total": 175.67,
             "cumulative": {
               "13": 149.55,
-              "14": 174.77
+              "14": 175.67
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 4,
-              "in_game": 5,
+              "ytp": 3,
+              "in_game": 6,
               "done": 1,
-              "in_game_points": 14.45
+              "in_game_points": 21.35
             }
           },
           {
@@ -7957,21 +7957,21 @@
             "mfl_bonus": 12.31,
             "scores": {
               "13": 127.71,
-              "14": 18.38
+              "14": 19.03
             },
-            "total": 158.4,
+            "total": 159.05,
             "cumulative": {
               "13": 140.02,
-              "14": 158.4
+              "14": 159.05
             },
             "place": null,
             "out_after": null,
             "on_block": true,
             "live": {
-              "ytp": 5,
-              "in_game": 5,
+              "ytp": 4,
+              "in_game": 6,
               "done": 0,
-              "in_game_points": 15.38
+              "in_game_points": 19.03
             }
           }
         ]
@@ -7983,33 +7983,6 @@
         "ties": [],
         "teams": [
           {
-            "id": "0011",
-            "season_total": 1351.66,
-            "avg": 112.64,
-            "diff": -20,
-            "bonus": 100.01,
-            "name": "The Wild Cards",
-            "mfl_bonus": 100.01,
-            "scores": {
-              "13": 88.74,
-              "14": 15.2
-            },
-            "total": 203.95,
-            "cumulative": {
-              "13": 188.75,
-              "14": 203.95
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 4,
-              "in_game": 5,
-              "done": 1,
-              "in_game_points": 5.1
-            }
-          },
-          {
             "id": "0008",
             "season_total": 1395.89,
             "avg": 116.32,
@@ -8019,12 +7992,12 @@
             "mfl_bonus": 81.58,
             "scores": {
               "13": 93.95,
-              "14": 26.25
+              "14": 34.55
             },
-            "total": 201.78,
+            "total": 210.08,
             "cumulative": {
               "13": 175.53,
-              "14": 201.78
+              "14": 210.08
             },
             "place": null,
             "out_after": null,
@@ -8033,7 +8006,34 @@
               "ytp": 3,
               "in_game": 6,
               "done": 1,
-              "in_game_points": 26.25
+              "in_game_points": 34.55
+            }
+          },
+          {
+            "id": "0011",
+            "season_total": 1351.66,
+            "avg": 112.64,
+            "diff": -20,
+            "bonus": 100.01,
+            "name": "The Wild Cards",
+            "mfl_bonus": 100.01,
+            "scores": {
+              "13": 88.74,
+              "14": 15.3
+            },
+            "total": 204.05,
+            "cumulative": {
+              "13": 188.75,
+              "14": 204.05
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 4,
+              "in_game": 5,
+              "done": 1,
+              "in_game_points": 5.2
             }
           },
           {
@@ -8047,21 +8047,21 @@
             "mfl_bonus": 1.32,
             "scores": {
               "13": 118.86,
-              "14": 14.37
+              "14": 21.84
             },
-            "total": 134.55,
+            "total": 142.02,
             "cumulative": {
               "13": 120.18,
-              "14": 134.55
+              "14": 142.02
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 6,
-              "in_game": 4,
+              "ytp": 3,
+              "in_game": 7,
               "done": 0,
-              "in_game_points": 11.07
+              "in_game_points": 21.84
             }
           },
           {
@@ -8073,21 +8073,21 @@
             "name": "Hamsterdam",
             "scores": {
               "13": 80.62,
-              "14": 29.72
+              "14": 30.36
             },
-            "total": 110.34,
+            "total": 110.98,
             "cumulative": {
               "13": 80.62,
-              "14": 110.34
+              "14": 110.98
             },
             "place": null,
             "out_after": null,
             "on_block": true,
             "live": {
-              "ytp": 2,
-              "in_game": 7,
+              "ytp": 1,
+              "in_game": 8,
               "done": 1,
-              "in_game_points": 20.92
+              "in_game_points": 21.56
             }
           }
         ]
