@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12T10:15:20.960Z",
+  "updated": "2026-12-13T10:15:17.857Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -2147,7 +2147,7 @@
   ],
   "watch": {
     "week": 14,
-    "checked": "2026-12-12T10:15:20.960Z",
+    "checked": "2026-12-13T10:15:17.856Z",
     "injuries_checked": true,
     "items": [
       {
@@ -2163,18 +2163,6 @@
             "kind": "bye",
             "player": "Javonte Williams (RB, DAL)",
             "label": "on bye"
-          }
-        ]
-      },
-      {
-        "id": "0007",
-        "name": "Norsemen",
-        "flags": [
-          {
-            "kind": "inactive",
-            "player": "Tyrone Tracy (RB, NYG)",
-            "label": "IR-R",
-            "kickoff": 1797197100
           }
         ]
       },
