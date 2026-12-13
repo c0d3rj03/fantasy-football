@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 10,
       "games_in_progress": 3,
-      "updated": "2026-12-13T21:45:47.187Z"
+      "updated": "2026-12-13T21:55:38.086Z"
     },
     "divisions": {
       "00": {
@@ -7778,32 +7778,6 @@
             }
           },
           {
-            "id": "0001",
-            "season_total": 1678.5,
-            "avg": 139.88,
-            "diff": -0.22,
-            "bonus": 0,
-            "name": "Orcan Terror",
-            "scores": {
-              "13": 135.72,
-              "14": 127.87
-            },
-            "total": 263.59,
-            "cumulative": {
-              "13": 135.72,
-              "14": 263.59
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 1,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 0
-            }
-          },
-          {
             "id": "0003",
             "season_total": 1581.13,
             "avg": 131.76,
@@ -7813,12 +7787,12 @@
             "came_from": "01",
             "scores": {
               "13": 144.83,
-              "14": 115.9
+              "14": 121.02
             },
-            "total": 260.73,
+            "total": 265.85,
             "cumulative": {
               "13": 144.83,
-              "14": 260.73
+              "14": 265.85
             },
             "place": null,
             "out_after": null,
@@ -7827,7 +7801,33 @@
               "ytp": 0,
               "in_game": 2,
               "done": 8,
-              "in_game_points": 0.44
+              "in_game_points": 5.56
+            }
+          },
+          {
+            "id": "0001",
+            "season_total": 1678.5,
+            "avg": 139.88,
+            "diff": -0.22,
+            "bonus": 0,
+            "name": "Orcan Terror",
+            "scores": {
+              "13": 135.72,
+              "14": 128.37
+            },
+            "total": 264.09,
+            "cumulative": {
+              "13": 135.72,
+              "14": 264.09
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 1,
+              "in_game": 1,
+              "done": 8,
+              "in_game_points": 0.5
             }
           },
           {
@@ -7894,6 +7894,33 @@
             }
           },
           {
+            "id": "0012",
+            "season_total": 1826.95,
+            "avg": 152.25,
+            "diff": 0,
+            "bonus": 0,
+            "name": "2 Roops, 1 Silva",
+            "came_from": "00",
+            "scores": {
+              "13": 149.55,
+              "14": 99.52
+            },
+            "total": 249.07,
+            "cumulative": {
+              "13": 149.55,
+              "14": 249.07
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 2,
+              "in_game": 1,
+              "done": 7,
+              "in_game_points": 11.9
+            }
+          },
+          {
             "id": "0009",
             "season_total": 1769.96,
             "avg": 147.5,
@@ -7921,33 +7948,6 @@
             }
           },
           {
-            "id": "0012",
-            "season_total": 1826.95,
-            "avg": 152.25,
-            "diff": 0,
-            "bonus": 0,
-            "name": "2 Roops, 1 Silva",
-            "came_from": "00",
-            "scores": {
-              "13": 149.55,
-              "14": 89.62
-            },
-            "total": 239.17,
-            "cumulative": {
-              "13": 149.55,
-              "14": 239.17
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 2,
-              "in_game": 1,
-              "done": 7,
-              "in_game_points": 2
-            }
-          },
-          {
             "id": "0006",
             "season_total": 1797.41,
             "avg": 149.78,
@@ -7957,12 +7957,12 @@
             "mfl_bonus": 12.31,
             "scores": {
               "13": 127.71,
-              "14": 41.72
+              "14": 44.32
             },
-            "total": 181.74,
+            "total": 184.34,
             "cumulative": {
               "13": 140.02,
-              "14": 181.74
+              "14": 184.34
             },
             "place": null,
             "out_after": null,
@@ -7971,7 +7971,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 2.2
+              "in_game_points": 4.8
             }
           }
         ]
@@ -7992,12 +7992,12 @@
             "mfl_bonus": 81.58,
             "scores": {
               "13": 93.95,
-              "14": 81.45
+              "14": 83.05
             },
-            "total": 256.98,
+            "total": 258.58,
             "cumulative": {
               "13": 175.53,
-              "14": 256.98
+              "14": 258.58
             },
             "place": null,
             "out_after": null,
@@ -8006,7 +8006,7 @@
               "ytp": 0,
               "in_game": 3,
               "done": 7,
-              "in_game_points": 8.4
+              "in_game_points": 10
             }
           },
           {
@@ -8019,12 +8019,12 @@
             "mfl_bonus": 100.01,
             "scores": {
               "13": 88.74,
-              "14": 56.19
+              "14": 65.49
             },
-            "total": 244.94,
+            "total": 254.24,
             "cumulative": {
               "13": 188.75,
-              "14": 244.94
+              "14": 254.24
             },
             "place": null,
             "out_after": null,
@@ -8033,7 +8033,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 13.79
+              "in_game_points": 23.09
             }
           },
           {
