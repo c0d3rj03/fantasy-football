@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 10,
       "games_in_progress": 3,
-      "updated": "2026-12-13T22:05:41.432Z"
+      "updated": "2026-12-13T22:15:40.371Z"
     },
     "divisions": {
       "00": {
@@ -7787,12 +7787,12 @@
             "came_from": "01",
             "scores": {
               "13": 144.83,
-              "14": 121.02
+              "14": 125.67
             },
-            "total": 265.85,
+            "total": 270.5,
             "cumulative": {
               "13": 144.83,
-              "14": 265.85
+              "14": 270.5
             },
             "place": null,
             "out_after": null,
@@ -7801,7 +7801,7 @@
               "ytp": 0,
               "in_game": 2,
               "done": 8,
-              "in_game_points": 5.56
+              "in_game_points": 10.21
             }
           },
           {
@@ -7813,12 +7813,12 @@
             "name": "Orcan Terror",
             "scores": {
               "13": 135.72,
-              "14": 128.47
+              "14": 132.42
             },
-            "total": 264.19,
+            "total": 268.14,
             "cumulative": {
               "13": 135.72,
-              "14": 264.19
+              "14": 268.14
             },
             "place": null,
             "out_after": null,
@@ -7827,7 +7827,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 0.6
+              "in_game_points": 4.55
             }
           },
           {
@@ -7840,12 +7840,12 @@
             "mfl_bonus": 14.6,
             "scores": {
               "13": 78.69,
-              "14": 66.86
+              "14": 66.76
             },
-            "total": 160.15,
+            "total": 160.05,
             "cumulative": {
               "13": 93.29,
-              "14": 160.15
+              "14": 160.05
             },
             "place": null,
             "out_after": null,
@@ -7854,7 +7854,7 @@
               "ytp": 2,
               "in_game": 2,
               "done": 6,
-              "in_game_points": 5.8
+              "in_game_points": 5.7
             }
           }
         ]
@@ -7876,12 +7876,12 @@
             "mfl_bonus": 80.43,
             "scores": {
               "13": 111.91,
-              "14": 76.98
+              "14": 81.43
             },
-            "total": 269.32,
+            "total": 273.77,
             "cumulative": {
               "13": 192.34,
-              "14": 269.32
+              "14": 273.77
             },
             "place": null,
             "out_after": null,
@@ -7890,7 +7890,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 15.44
+              "in_game_points": 19.89
             }
           },
           {
@@ -7957,12 +7957,12 @@
             "mfl_bonus": 12.31,
             "scores": {
               "13": 127.71,
-              "14": 44.72
+              "14": 46.02
             },
-            "total": 184.74,
+            "total": 186.04,
             "cumulative": {
               "13": 140.02,
-              "14": 184.74
+              "14": 186.04
             },
             "place": null,
             "out_after": null,
@@ -7971,7 +7971,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 5.2
+              "in_game_points": 6.5
             }
           }
         ]
@@ -8019,12 +8019,12 @@
             "mfl_bonus": 100.01,
             "scores": {
               "13": 88.74,
-              "14": 68.01
+              "14": 74.37
             },
-            "total": 256.76,
+            "total": 263.12,
             "cumulative": {
               "13": 188.75,
-              "14": 256.76
+              "14": 263.12
             },
             "place": null,
             "out_after": null,
@@ -8033,7 +8033,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 25.61
+              "in_game_points": 31.97
             }
           },
           {
