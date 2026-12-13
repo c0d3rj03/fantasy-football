@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 1,
       "games_in_progress": 9,
-      "updated": "2026-12-13T20:15:39.907Z"
+      "updated": "2026-12-13T20:25:44.124Z"
     },
     "divisions": {
       "00": {
@@ -7760,12 +7760,12 @@
             "mfl_bonus": 28.22,
             "scores": {
               "13": 124.89,
-              "14": 91.69
+              "14": 105.99
             },
-            "total": 244.8,
+            "total": 259.1,
             "cumulative": {
               "13": 153.11,
-              "14": 244.8
+              "14": 259.1
             },
             "place": null,
             "out_after": null,
@@ -7774,7 +7774,7 @@
               "ytp": 2,
               "in_game": 8,
               "done": 0,
-              "in_game_points": 91.69
+              "in_game_points": 105.99
             }
           },
           {
@@ -7786,12 +7786,12 @@
             "name": "Orcan Terror",
             "scores": {
               "13": 135.72,
-              "14": 100.32
+              "14": 101.29
             },
-            "total": 236.04,
+            "total": 237.01,
             "cumulative": {
               "13": 135.72,
-              "14": 236.04
+              "14": 237.01
             },
             "place": null,
             "out_after": null,
@@ -7800,7 +7800,7 @@
               "ytp": 2,
               "in_game": 6,
               "done": 2,
-              "in_game_points": 75.07
+              "in_game_points": 76.04
             }
           },
           {
@@ -7813,12 +7813,12 @@
             "came_from": "01",
             "scores": {
               "13": 144.83,
-              "14": 88.07
+              "14": 90.12
             },
-            "total": 232.9,
+            "total": 234.95,
             "cumulative": {
               "13": 144.83,
-              "14": 232.9
+              "14": 234.95
             },
             "place": null,
             "out_after": null,
@@ -7827,7 +7827,7 @@
               "ytp": 2,
               "in_game": 8,
               "done": 0,
-              "in_game_points": 88.07
+              "in_game_points": 90.12
             }
           },
           {
@@ -7840,12 +7840,12 @@
             "mfl_bonus": 14.6,
             "scores": {
               "13": 78.69,
-              "14": 49.81
+              "14": 51.11
             },
-            "total": 143.1,
+            "total": 144.4,
             "cumulative": {
               "13": 93.29,
-              "14": 143.1
+              "14": 144.4
             },
             "place": null,
             "out_after": null,
@@ -7854,7 +7854,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 39.86
+              "in_game_points": 41.16
             }
           }
         ]
@@ -7876,12 +7876,12 @@
             "mfl_bonus": 80.43,
             "scores": {
               "13": 111.91,
-              "14": 51.66
+              "14": 52.42
             },
-            "total": 244,
+            "total": 244.76,
             "cumulative": {
               "13": 192.34,
-              "14": 244
+              "14": 244.76
             },
             "place": null,
             "out_after": null,
@@ -7890,7 +7890,7 @@
               "ytp": 5,
               "in_game": 4,
               "done": 1,
-              "in_game_points": 42.26
+              "in_game_points": 43.02
             }
           },
           {
@@ -7930,12 +7930,12 @@
             "came_from": "00",
             "scores": {
               "13": 149.55,
-              "14": 69.72
+              "14": 74.52
             },
-            "total": 219.27,
+            "total": 224.07,
             "cumulative": {
               "13": 149.55,
-              "14": 219.27
+              "14": 224.07
             },
             "place": null,
             "out_after": null,
@@ -7944,7 +7944,7 @@
               "ytp": 3,
               "in_game": 6,
               "done": 1,
-              "in_game_points": 64.95
+              "in_game_points": 69.75
             }
           },
           {
@@ -7957,12 +7957,12 @@
             "mfl_bonus": 12.31,
             "scores": {
               "13": 127.71,
-              "14": 30.35
+              "14": 35.55
             },
-            "total": 170.37,
+            "total": 175.57,
             "cumulative": {
               "13": 140.02,
-              "14": 170.37
+              "14": 175.57
             },
             "place": null,
             "out_after": null,
@@ -7971,7 +7971,7 @@
               "ytp": 4,
               "in_game": 6,
               "done": 0,
-              "in_game_points": 30.35
+              "in_game_points": 35.55
             }
           }
         ]
@@ -8019,12 +8019,12 @@
             "mfl_bonus": 100.01,
             "scores": {
               "13": 88.74,
-              "14": 35.7
+              "14": 34.3
             },
-            "total": 224.45,
+            "total": 223.05,
             "cumulative": {
               "13": 188.75,
-              "14": 224.45
+              "14": 223.05
             },
             "place": null,
             "out_after": null,
@@ -8033,7 +8033,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 25.6
+              "in_game_points": 24.2
             }
           },
           {
@@ -8047,12 +8047,12 @@
             "mfl_bonus": 1.32,
             "scores": {
               "13": 118.86,
-              "14": 45.77
+              "14": 48.25
             },
-            "total": 165.95,
+            "total": 168.43,
             "cumulative": {
               "13": 120.18,
-              "14": 165.95
+              "14": 168.43
             },
             "place": null,
             "out_after": null,
@@ -8061,7 +8061,7 @@
               "ytp": 3,
               "in_game": 7,
               "done": 0,
-              "in_game_points": 45.77
+              "in_game_points": 48.25
             }
           },
           {
@@ -8073,12 +8073,12 @@
             "name": "Hamsterdam",
             "scores": {
               "13": 80.62,
-              "14": 59.67
+              "14": 59.81
             },
-            "total": 140.29,
+            "total": 140.43,
             "cumulative": {
               "13": 80.62,
-              "14": 140.29
+              "14": 140.43
             },
             "place": null,
             "out_after": null,
@@ -8087,7 +8087,7 @@
               "ytp": 1,
               "in_game": 8,
               "done": 1,
-              "in_game_points": 50.87
+              "in_game_points": 51.01
             }
           }
         ]
