@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12T11:46:16.376Z",
+  "updated": "2026-12-13T11:46:06.560Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -1916,21 +1916,9 @@
   ],
   "watch": {
     "week": 14,
-    "checked": "2026-12-12T11:46:16.376Z",
+    "checked": "2026-12-13T11:46:06.560Z",
     "injuries_checked": true,
     "items": [
-      {
-        "id": "0001",
-        "name": "Walla Walla Winos",
-        "flags": [
-          {
-            "kind": "inactive",
-            "player": "Quinshon Judkins (RB, CLE)",
-            "label": "Out",
-            "kickoff": 1797184800
-          }
-        ]
-      },
       {
         "id": "0010",
         "name": "CrackBack Dynasty",
