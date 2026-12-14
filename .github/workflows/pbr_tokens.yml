@@ -49,12 +49,17 @@ jobs:
         if: ${{ !cancelled() }}
         run: node token_tracker.js
 
-      - name: 3. Commit tokens_data.json and KTC values
+      - name: 3. Pick trades vs dues (pick_dues.json)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node pick_dues.js
+
+      - name: 4. Commit tokens_data.json, KTC values and pick_dues.json
         if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tokens_data.json ktc-values
+          git add tokens_data.json ktc-values pick_dues.json
           # token_tracker.js keeps last_updated when nothing else changed, so quiet days commit nothing.
           if git diff --staged --quiet; then
             echo "No token changes to commit."

@@ -1,0 +1,271 @@
+{
+ "updated": "2026-12-14T00:35:40.704Z",
+ "grace_days": 3,
+ "flags": [
+  {
+   "fid": "0005",
+   "season": 2027,
+   "first_trade": "2025-11-16",
+   "rounds": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "trades": [
+    {
+     "date": "2025-11-16",
+     "round": 2
+    },
+    {
+     "date": "2026-05-09",
+     "round": 1
+    },
+    {
+     "date": "2026-05-09",
+     "round": 3
+    },
+    {
+     "date": "2026-11-16",
+     "round": 5
+    },
+    {
+     "date": "2026-11-16",
+     "round": 6
+    }
+   ],
+   "dues_paid": "2026-02-21",
+   "days_after_trade": 97,
+   "status": "paid_late"
+  },
+  {
+   "fid": "0012",
+   "season": 2028,
+   "first_trade": "2026-10-27",
+   "rounds": [
+    1,
+    2,
+    3
+   ],
+   "trades": [
+    {
+     "date": "2026-10-27",
+     "round": 1
+    },
+    {
+     "date": "2026-10-27",
+     "round": 2
+    },
+    {
+     "date": "2026-11-18",
+     "round": 3
+    }
+   ],
+   "dues_paid": "2026-11-08",
+   "days_after_trade": 12,
+   "status": "paid_late"
+  },
+  {
+   "fid": "0001",
+   "season": 2027,
+   "first_trade": "2026-12-02",
+   "rounds": [
+    1,
+    2,
+    3
+   ],
+   "trades": [
+    {
+     "date": "2026-12-02",
+     "round": 1
+    },
+    {
+     "date": "2026-12-02",
+     "round": 2
+    },
+    {
+     "date": "2026-12-02",
+     "round": 3
+    }
+   ],
+   "dues_paid": "2026-02-05",
+   "days_after_trade": -300,
+   "status": "paid_before"
+  },
+  {
+   "fid": "0002",
+   "season": 2027,
+   "first_trade": "2026-05-13",
+   "rounds": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "trades": [
+    {
+     "date": "2026-05-13",
+     "round": 5
+    },
+    {
+     "date": "2026-05-20",
+     "round": 4
+    },
+    {
+     "date": "2026-09-01",
+     "round": 6
+    },
+    {
+     "date": "2026-09-24",
+     "round": 2
+    },
+    {
+     "date": "2026-11-16",
+     "round": 3
+    }
+   ],
+   "dues_paid": "2026-02-10",
+   "days_after_trade": -92,
+   "status": "paid_before"
+  },
+  {
+   "fid": "0006",
+   "season": 2027,
+   "first_trade": "2026-10-18",
+   "rounds": [
+    3
+   ],
+   "trades": [
+    {
+     "date": "2026-10-18",
+     "round": 3
+    }
+   ],
+   "dues_paid": "2026-02-24",
+   "days_after_trade": -236,
+   "status": "paid_before"
+  },
+  {
+   "fid": "0007",
+   "season": 2027,
+   "first_trade": "2026-05-12",
+   "rounds": [
+    1,
+    2,
+    4
+   ],
+   "trades": [
+    {
+     "date": "2026-05-12",
+     "round": 1
+    },
+    {
+     "date": "2026-05-12",
+     "round": 2
+    },
+    {
+     "date": "2026-05-13",
+     "round": 4
+    }
+   ],
+   "dues_paid": "2026-02-14",
+   "days_after_trade": -87,
+   "status": "paid_before"
+  },
+  {
+   "fid": "0008",
+   "season": 2027,
+   "first_trade": "2026-05-09",
+   "rounds": [
+    2,
+    3
+   ],
+   "trades": [
+    {
+     "date": "2026-05-09",
+     "round": 3
+    },
+    {
+     "date": "2026-05-10",
+     "round": 2
+    }
+   ],
+   "dues_paid": "2026-03-04",
+   "days_after_trade": -66,
+   "status": "paid_before"
+  },
+  {
+   "fid": "0009",
+   "season": 2027,
+   "first_trade": "2026-05-10",
+   "rounds": [
+    1
+   ],
+   "trades": [
+    {
+     "date": "2026-05-10",
+     "round": 1
+    }
+   ],
+   "dues_paid": "2026-02-05",
+   "days_after_trade": -94,
+   "status": "paid_before"
+  },
+  {
+   "fid": "0010",
+   "season": 2027,
+   "first_trade": "2026-03-13",
+   "rounds": [
+    1,
+    4
+   ],
+   "trades": [
+    {
+     "date": "2026-03-13",
+     "round": 4
+    },
+    {
+     "date": "2026-11-02",
+     "round": 1
+    }
+   ],
+   "dues_paid": "2026-02-05",
+   "days_after_trade": -36,
+   "status": "paid_before"
+  },
+  {
+   "fid": "0012",
+   "season": 2027,
+   "first_trade": "2026-03-13",
+   "rounds": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "trades": [
+    {
+     "date": "2026-03-13",
+     "round": 2
+    },
+    {
+     "date": "2026-03-13",
+     "round": 3
+    },
+    {
+     "date": "2026-10-27",
+     "round": 1
+    },
+    {
+     "date": "2026-10-27",
+     "round": 5
+    }
+   ],
+   "dues_paid": "2026-02-28",
+   "days_after_trade": -13,
+   "status": "paid_before"
+  }
+ ]
+}
