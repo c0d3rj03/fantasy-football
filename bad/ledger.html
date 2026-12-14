@@ -313,7 +313,6 @@
       const f = S.txFilter;
       const list = S.ledger.entries.filter(e => cashOf(e) && yearOf(e) === y && (!f.team || e.fid === f.team));
       const what = e => ({ payment: `${e.season} dues`, payout: `${e.season} prize payout`, mfl_fee: `MFL fee (${e.season})`, gift: 'Commish gift to the pool', opening: 'Reset credit (already held)' }[e.type] || TYPE_LABEL[e.type]);
-      const tin = sum(list.filter(e => cashOf(e) > 0), cashOf), tout = sum(list.filter(e => cashOf(e) < 0), cashOf);
       return `<div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
           <select id="f-team" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-sm text-slate-200">${[['', 'All teams'], ...fids().map(x => [x, teamName(x, y)])].map(([k, l]) => `<option value="${k}" ${k === f.team ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
           <span class="text-xs text-slate-500">Money that went into or out of savings during ${y}.</span></div>
@@ -327,8 +326,7 @@
           <td class="py-1.5 pr-3 text-right num font-bold ${cashOf(e) >= 0 ? 'text-emerald-400' : 'text-red-400'}">${cashOf(e) > 0 ? '+' : ''}${money(cashOf(e), true)}</td>
           <td class="py-1.5 text-xs text-slate-400">${esc(e.via || '')}</td></tr>`).join('')}
         </tbody>
-        <tfoot><tr class="border-t border-slate-700 font-bold"><td colspan="3" class="py-2 text-slate-400">In ${money(tin, true)} · Out ${money(tout, true)}</td>
-          <td class="py-2 pr-3 text-right num">${money(r2(tin + tout), true)}</td><td></td></tr></tfoot></table></div>` : `<p class="text-sm text-slate-400">No money in or out during ${y}.</p>`}`;
+</table></div>` : `<p class="text-sm text-slate-400">No money in or out during ${y}.</p>`}`;
     }
 
     function renderTab() {
