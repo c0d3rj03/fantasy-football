@@ -109,7 +109,7 @@ function dueMessages(flags, notified, names, today) {
     const picks = f.rounds.map(r => `${f.season} R${r}`).join(', ');
     const team = names[f.fid] || f.fid;
     if (!notified[key]) {
-      out.push({ key, text: `:rotating_light: *PBR dues check:* *${team}* traded its ${picks} on ${f.first_trade} but hasn't paid ${f.season} dues. Bylaws: pay within ${GRACE_DAYS} days (by ${deadline}) or the trade is voided.\n<${PAGE}|Ledger · Commish check>` });
+      out.push({ key, text: `:rotating_light: *PBR dues check:* *${team}* traded its ${picks} on ${f.first_trade} but hasn't paid ${f.season} dues. Bylaws: pay within ${GRACE_DAYS} days (by ${deadline}) or the trade is voided. (Already paid on LeagueSafe? The ledger just needs a sync.)\n<${PAGE}|Ledger · Commish check>` });
     } else if (today > deadline && !notified[`${key}_deadline`]) {
       out.push({ key: `${key}_deadline`, text: `:alarm_clock: *PBR dues check:* *${team}* still hasn't paid ${f.season} dues; the ${GRACE_DAYS}-day window for its ${picks} trade ended ${deadline}.\n<${PAGE}|Ledger · Commish check>` });
     }
