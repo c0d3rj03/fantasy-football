@@ -8,6 +8,8 @@
 import fs from 'fs';
 import { load, save, addEntry, chargeDues, check, seasonAt, currentSeason } from './ledger.js';
 
+const acct = e => e.fid && !['mfl_fee', 'gift', 'applied'].includes(e.type) ? e.amount : 0;
+
 const r2 = n => Math.round(n * 100) / 100;
 const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toFixed(2);
 
@@ -47,7 +49,7 @@ const teamLabel = (l, f) => Object.entries(l.teams[f]?.names || {}).sort().pop()
 function owedSeason(l, fid) {
   const es = l.entries.filter(e => e.fid === fid);
   const isCharge = e => ['dues', 'mfl_share'].includes(e.type);
-  let credits = es.filter(e => !isCharge(e)).reduce((a, e) => a + e.amount, 0);
+  let credits = es.filter(e => !isCharge(e)).reduce((a, e) => a + acct(e), 0);
   const bySeason = {};
   for (const e of es.filter(isCharge)) bySeason[e.season] = (bySeason[e.season] || 0) - e.amount;
   for (const s of Object.keys(bySeason).map(Number).sort((a, b) => a - b)) {
@@ -68,43 +70,44 @@ export function apply(l, form, today) {
   const name = fid ? teamLabel(l, fid) : '';
   const lines = [];
 
-  if (what.startsWith('dues payment')) {
+  // Dues are never entered by hand: everyone owes next season's dues once February comes (after last
+  // season's prizes are paid). Each calendar year Y collects the dues for season Y + 1, charged Feb 1.
+  const year = +date.slice(0, 4);
+  if (date >= `${year}-02-01` || /payment received|applied/.test(what)) {
+    const add = chargeDues(l, year + 1, `${year}-02-01`);
+    if (add.length) lines.push(`(${year + 1} dues of ${money(-add[0].amount)} were charged to all ${add.length} teams, dated ${year}-02-01.)`);
+  }
+
+  if (what.startsWith('payment received')) {
     if (!fid) throw new Error('pick the team that paid');
     const season = seasonIn || owedSeason(l, fid) || Math.max(seasonAt(date), ...l.entries.filter(e => e.fid === fid && ['dues', 'payment'].includes(e.type)).map(e => e.season)) + 1;
     const e = addEntry(l, { date, type: 'payment', fid, amount: Number.isNaN(amount) ? l.dues[season] || 110 : amount, season, via, note: note || `${season} dues` });
-    lines.push(`Recorded: **${name}** paid ${money(e.amount)}${via ? ` by ${via}` : ''} on ${date}, for the ${season} dues.`);
-  } else if (what.startsWith('prize won')) {
-    if (!fid) throw new Error('pick the team that won');
-    if (Number.isNaN(amount)) throw new Error('enter the prize amount');
-    const award = form['prize'] || 'Prize';
-    const season = seasonIn || seasonAt(date);
-    const e = addEntry(l, { date, type: 'award', fid, amount, season, award, note });
-    lines.push(`Recorded: **${name}** won ${money(e.amount)} (${award}) for ${season}. It sits on their account until you pay it out; anything not paid out covers their next dues.`);
-  } else if (what.startsWith('prize paid out')) {
+    lines.unshift(`Recorded: **${name}** paid ${money(e.amount)}${via ? ` by ${via}` : ''} on ${date}, for the ${season} dues.`);
+  } else if (what.startsWith('payment sent')) {
     if (!fid) throw new Error('pick the team you paid');
-    if (Number.isNaN(amount)) throw new Error('enter the amount you paid');
+    if (Number.isNaN(amount)) throw new Error('enter the amount you sent');
     const lastPrize = l.entries.filter(e => e.type === 'award' && e.fid === fid).map(e => e.season).sort().pop();
     const season = seasonIn || lastPrize || seasonAt(date);
     const e = addEntry(l, { date, type: 'payout', fid, amount, season, via, note });
-    lines.push(`Recorded: paid **${name}** ${money(-e.amount)}${via ? ` by ${via}` : ''} on ${date} (${season} prizes).`);
+    lines.unshift(`Recorded: sent **${name}** ${money(-e.amount)}${via ? ` by ${via}` : ''} on ${date} (${season} prizes).`);
+  } else if (what.startsWith('prize applied')) {
+    if (!fid) throw new Error('pick the team');
+    const lastPrize = l.entries.filter(e => e.type === 'award' && e.fid === fid).map(e => e.season).sort().pop();
+    if (!lastPrize) throw new Error('that team has no prize on the ledger');
+    const season = seasonIn || lastPrize;
+    const won = l.entries.filter(e => e.type === 'award' && e.fid === fid && e.season === season).reduce((a, e) => a + e.amount, 0);
+    const out = -l.entries.filter(e => e.type === 'payout' && e.fid === fid && e.season === season).reduce((a, e) => a + e.amount, 0);
+    const done = l.entries.filter(e => e.type === 'applied' && e.fid === fid && e.season === season).reduce((a, e) => a + e.amount, 0);
+    const left = r2(won - out - done);
+    const amt = Number.isNaN(amount) ? left : amount;
+    if (amt <= 0) throw new Error(`nothing left of ${season} prizes to apply (won ${money(won)}, sent ${money(out)}, applied ${money(done)})`);
+    addEntry(l, { date, type: 'applied', fid, amount: amt, season, note: note || 'Prize kept toward future dues' });
+    lines.unshift(`Recorded: ${money(amt)} of **${name}**'s ${season} prizes kept toward future dues. It already counts as paid on their account.`);
   } else if (what.startsWith('mfl fee')) {
     if (Number.isNaN(amount)) throw new Error('enter the MFL fee');
     const season = seasonIn || seasonAt(date);
     addEntry(l, { date, type: 'mfl_fee', amount, season, via, note: note || 'MFL hosting, paid from the pool' });
-    lines.push(`Recorded: MFL fee ${money(amount)} for ${season}, paid ${date}.`);
-  } else if (what.startsWith('charge dues')) {
-    const season = seasonIn || +date.slice(0, 4) + 1;
-    const add = chargeDues(l, season, date, Number.isNaN(amount) ? undefined : amount);
-    lines.push(add.length ? `Charged ${add.length} teams ${money(-add[0].amount)} each for the ${season} season (dated ${date}).` : `Every team was already charged for ${season}. Nothing changed.`);
-  } else if (what.startsWith('savings balance')) {
-    if (Number.isNaN(amount)) throw new Error('enter the savings balance');
-    l.savings = { ...(l.savings || {}), balance: r2(amount), checked: date };
-    lines.push(`Recorded: savings shows ${money(amount)} on ${date}.`);
-  } else if (what.startsWith('commish gift')) {
-    if (Number.isNaN(amount)) throw new Error('enter the amount');
-    const season = seasonIn || seasonAt(date);
-    addEntry(l, { date, type: 'gift', amount, season, via, note: note || 'Commish gift to the pool' });
-    lines.push(`Recorded: commish gift of ${money(amount)} to the ${season} pool.`);
+    lines.unshift(`Recorded: MFL fee ${money(amount)} for ${season}, paid ${date}.`);
   } else {
     throw new Error(`unknown choice "${form['what happened']}"`);
   }

@@ -8,6 +8,8 @@
 //   node bad/ledger.js add --date 2027-02-05 --season 2028 --type payment --fid 0002 --amount 110 [--via Venmo] [--note "..."] [--award "..."]
 //       Appends one entry. Team rows are signed from the team's account:
 //         dues / mfl_share  -  (charged)        payment  +   award  +   payout  -   opening  +   adjustment  +/-
+//       applied: a note that a prize (or part) was kept toward future dues. No money moves and no
+//       balance changes (the prize credit already covers the next dues); it only marks the prize settled.
 //       mfl_fee is cash paid to MFL (-), with no --fid. gift is the commissioner's own money put into the pool (+, no --fid).
 //   node bad/ledger.js charge-dues --season 2028 --date 2027-02-01 [--amount 110] [--apply]
 //       Charges every team that season's dues (dry run unless --apply).
@@ -18,15 +20,15 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ledger.json');
-const TYPES = ['opening', 'dues', 'mfl_share', 'payment', 'award', 'payout', 'mfl_fee', 'gift', 'adjustment'];
-const SIGN = { dues: -1, mfl_share: -1, payment: 1, award: 1, payout: -1, mfl_fee: -1, gift: 1, opening: 1 };
+const TYPES = ['opening', 'dues', 'mfl_share', 'payment', 'award', 'payout', 'mfl_fee', 'gift', 'applied', 'adjustment'];
+const SIGN = { dues: -1, mfl_share: -1, payment: 1, award: 1, payout: -1, mfl_fee: -1, gift: 1, applied: 1, opening: 1 };
 const load = () => JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const save = l => fs.writeFileSync(FILE, JSON.stringify(l, null, 1) + '\n');
 const r2 = n => Math.round(n * 100) / 100;
 const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toFixed(2);
 
 const cashOf = e => ['opening', 'payment', 'payout', 'mfl_fee', 'gift'].includes(e.type) ? e.amount : 0;
-const acctOf = e => e.fid && !['mfl_fee', 'gift'].includes(e.type) ? e.amount : 0;
+const acctOf = e => e.fid && !['mfl_fee', 'gift', 'applied'].includes(e.type) ? e.amount : 0;
 const poolOf = e => ['dues', 'mfl_share', 'award', 'adjustment'].includes(e.type) ? -e.amount : ['mfl_fee', 'gift'].includes(e.type) ? e.amount : 0;
 
 function args(argv) {
