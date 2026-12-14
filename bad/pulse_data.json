@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T11:46:06.560Z",
+  "updated": "2026-12-14T11:46:08.030Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -541,9 +541,9 @@
       "level_label": "Tender",
       "trend": "worsening",
       "out_after": null,
-      "last_pickup": 1794416400,
+      "last_pickup": 1797171385,
       "last_trade": 1788219220,
-      "last_move": 1794416400,
+      "last_move": 1797171385,
       "weeks": [
         {
           "week": 1,
@@ -1916,27 +1916,9 @@
   ],
   "watch": {
     "week": 14,
-    "checked": "2026-12-13T11:46:06.560Z",
+    "checked": "2026-12-14T11:46:08.030Z",
     "injuries_checked": true,
-    "items": [
-      {
-        "id": "0010",
-        "name": "CrackBack Dynasty",
-        "flags": [
-          {
-            "kind": "bye",
-            "player": "George Pickens (WR, DAL)",
-            "label": "on bye"
-          },
-          {
-            "kind": "inactive",
-            "player": "Ollie Gordon II (RB, MIA)",
-            "label": "Doubtful",
-            "kickoff": 1797184800
-          }
-        ]
-      }
-    ],
+    "items": [],
     "posted_on": null
   },
   "injury_cache": {
