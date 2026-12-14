@@ -52,7 +52,11 @@ jobs:
       - name: 3. Pick trades vs dues (pick_dues.json)
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: node pick_dues.js
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_PBR_BOT_TOKEN }}
+          PBR_COMMISH_SLACK_ID: ${{ vars.PBR_COMMISH_SLACK_ID }}
+          PBR_SLACK_OWNERS: ${{ vars.PBR_SLACK_OWNERS }}
+        run: node pick_dues.js --notify
 
       - name: 4. Commit tokens_data.json, KTC values and pick_dues.json
         if: ${{ !cancelled() }}
