@@ -77,6 +77,9 @@
       <p id="flow-note" class="text-xs text-slate-400 mt-2"></p>
     </section>
 
+    <!-- Commish check: future picks traded vs dues paid -->
+    <section id="picks" class="hidden bg-slate-900 border rounded-2xl p-4 sm:p-5 shadow-xl"></section>
+
     <!-- Tabs -->
     <section class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
       <div class="p-3 sm:px-5 flex flex-wrap gap-2 border-b border-slate-800" id="tabs">
@@ -104,7 +107,7 @@
   </main>
 
   <script>
-    const S = { ledger: null, data: null, year: null, tab: 'season', sort: { key: 'net', dir: -1 }, txFilter: { team: '', type: '' } };
+    const S = { ledger: null, data: null, picks: null, year: null, tab: 'season', sort: { key: 'net', dir: -1 }, txFilter: { team: '', type: '' } };
     const DYNASTY = /Consecutive|Empire/;
     const money = (n, cents) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
     const r2 = n => Math.round(n * 100) / 100;
@@ -397,6 +400,34 @@
       if (fy) fy.onchange = () => { S.txFilter.type = fy.value; renderTab(); };
     }
 
+    // Bylaws: trading your own pick for a season you haven't paid means paying it within 3 days.
+    function renderPicks() {
+      const el = document.getElementById('picks');
+      const P = S.picks;
+      if (!P || !P.flags) return;
+      const rows = P.flags;
+      const unpaid = rows.filter(f => f.status === 'unpaid'), late = rows.filter(f => f.status === 'paid_late');
+      const ok = rows.filter(f => f.status === 'paid_before' || f.status === 'paid_in_time');
+      el.classList.remove('hidden');
+      el.className = 'bg-slate-900 border rounded-2xl p-4 sm:p-5 shadow-xl ' + (unpaid.length ? 'border-red-500/60' : 'border-slate-800');
+      const line = f => {
+        const badge = f.status === 'unpaid' ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-500/20 text-red-300">🚩 NOT PAID</span>'
+          : f.status === 'paid_late' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300">⚠️ paid ${f.days_after_trade} days after</span>`
+          : f.status === 'paid_in_time' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300">✓ paid in ${f.days_after_trade} day${f.days_after_trade === 1 ? '' : 's'}</span>`
+          : '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300">✓ paid before trading</span>';
+        return `<li class="flex flex-wrap items-center justify-between gap-2 py-1.5">
+          <span><b class="text-slate-100">${esc(teamName(f.fid, cur()))}</b> <span class="text-slate-400">traded its ${f.season} ${f.rounds.map(r => 'R' + r).join(', ')} (first on ${f.first_trade})</span></span>
+          <span class="flex items-center gap-2 text-xs text-slate-400">${f.dues_paid ? `${f.season} dues paid ${f.dues_paid}` : `${f.season} dues not paid`} ${badge}</span></li>`;
+      };
+      el.innerHTML = `<div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>🔎</span> Commish check: future picks traded vs dues paid</h2>
+          <span class="text-[11px] text-slate-500">from MFL trades · updated ${esc((P.updated || '').slice(0, 10))}</span></div>
+        <p class="text-xs text-slate-400 mt-1">Trading your own pick for a season you haven't paid means paying that season's dues within ${P.grace_days} days, or the trade is voided.</p>
+        <p class="mt-2 text-sm font-bold ${unpaid.length ? 'text-red-300' : 'text-emerald-300'}">${unpaid.length ? `${unpaid.length} team-season${unpaid.length > 1 ? 's' : ''} owe dues` : 'Nobody owes dues for a traded pick.'}${late.length ? ` <span class="text-amber-300 font-semibold">· ${late.length} paid after the ${P.grace_days}-day window</span>` : ''}</p>
+        ${unpaid.length + late.length ? `<ul class="mt-2 divide-y divide-slate-800/70 text-sm">${[...unpaid, ...late].map(line).join('')}</ul>` : ''}
+        ${ok.length ? `<details class="mt-2"><summary class="cursor-pointer text-xs text-slate-400">${ok.length} more, all paid on time</summary><ul class="mt-1 divide-y divide-slate-800/70 text-sm">${ok.map(line).join('')}</ul></details>` : ''}`;
+    }
+
     function render() {
       const P = pools();
       renderYears();
@@ -407,15 +438,17 @@
 
     async function init() {
       try {
-        const [l, d] = await Promise.all([
+        const [l, d, pk] = await Promise.all([
           fetch(`ledger.json?t=${Date.now()}`).then(r => { if (!r.ok) throw new Error('ledger.json ' + r.status); return r.json(); }),
-          fetch(`data.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null)
+          fetch(`data.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`pick_dues.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null)
         ]);
-        S.ledger = l; S.data = d;
+        S.ledger = l; S.data = d; S.picks = pk;
         const q = +new URLSearchParams(location.search).get('year');
         S.year = q && q >= 2021 && q <= l.current_season ? q : l.current_season;
         document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderTab(); });
         renderStatus();
+        renderPicks();
         render();
       } catch (err) {
         document.getElementById('status').textContent = 'Could not load the ledger: ' + err.message;
