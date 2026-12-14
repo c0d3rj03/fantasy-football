@@ -10,6 +10,7 @@
   <title>PBR 2026 - League Prizes & Cash Ledger</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../common/theme.js"></script>
+  <script src="ledger_awards.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     body {
@@ -64,8 +65,9 @@
     <!-- Total Prize Pool Summary Banner -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-center shadow-md">
-        <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">Total League Pool</div>
-        <div class="text-3xl font-black text-emerald-400 mt-1">$1,320</div>
+        <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">2026 Prize Pool</div>
+        <div id="pool-total" class="text-3xl font-black text-emerald-400 mt-1">$1,227</div>
+        <a href="ledger.html" class="text-[11px] text-slate-500 hover:text-amber-400">after the MFL fee · see the Ledger →</a>
       </div>
       <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-center shadow-md">
         <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">Weekly Prizes</div>
@@ -124,18 +126,20 @@
           <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 shadow-inner">
             <div class="flex justify-between items-center mb-1">
               <span class="font-bold text-slate-200">Empire Pot Accumulator</span>
-              <span class="text-xl font-black text-amber-400">$530+</span>
+              <span id="empire-pot" class="text-xl font-black text-amber-400">—</span>
             </div>
             <p class="text-xs text-slate-400">Awarded to any owner who wins two Season Championships within a 3-year
-              rolling window.</p>
+              rolling window: whatever is left in the pool after every other prize.</p>
+            <p id="empire-note" class="text-xs text-slate-500 mt-1"></p>
           </div>
           <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 shadow-inner">
             <div class="flex justify-between items-center mb-1">
               <span class="font-bold text-slate-200">Consecutive UD Postseason Bonus</span>
               <span class="text-xs text-amber-400 font-bold">$20 x Consecutive Yrs</span>
             </div>
-            <p class="text-xs text-slate-400">Teams making consecutive Upper Division postseasons earn escalating cash
-              bonuses each year.</p>
+            <p class="text-xs text-slate-400">$20 for each straight year in the Upper Division postseason, this one
+              included; the first $20 is the single-season prize.</p>
+            <ul id="consecutive-list" class="mt-2 space-y-1 text-xs"></ul>
           </div>
         </div>
       </section>
@@ -146,6 +150,8 @@
 
   <script>
     let leagueData = null;
+    let ledger = null;   // ledger.json (pool, prize history)
+    let earned = null;   // LedgerAwards.earnedAwards: { awards, pending }
 
     async function initPrizes() {
       // Static fallback in case data.json isn't loaded yet
@@ -186,9 +192,20 @@
         console.warn("Could not fetch dynamic data.json for prizes, using fallback:", err);
       }
 
+      try {
+        const lr = await fetch(`ledger.json?t=${Date.now()}`);
+        if (lr.ok && leagueData) {
+          ledger = await lr.json();
+          earned = LedgerAwards.earnedAwards(leagueData, ledger, ledger.current_season);
+        }
+      } catch (err) {
+        console.warn('Could not load ledger.json:', err);
+      }
+
       renderWeeklyGrid(weeklyWinners);
       renderQuarterlyGrid();
       renderPostseasonPayouts();
+      renderDynasty();
     }
 
     function renderWeeklyGrid(weeklyWinners) {
@@ -298,12 +315,17 @@
       payoutsList.innerHTML = '';
 
       const payouts = [
-        { title: "League Season Champion", sub: "Upper Division Postseason Winner", amount: "$200" },
-        { title: "League Season Runner-Up", sub: "Upper Division Postseason 2nd Place", amount: "$50" },
-        { title: "Regular Season High Scorer", sub: "Highest Total Points Across Weeks 1–12", amount: "$50" },
-        { title: "Upper Div Postseason Qualifiers", sub: "4 Teams ($20 each)", amount: "$80" },
-        { title: "Token Draw Free Fees Award", sub: "1 Postseason Draw Winner", amount: "$50" }
+        { title: "League Season Champion", sub: "Upper Division Postseason Winner", amount: "$200", award: "League Season Champion" },
+        { title: "League Season Runner-Up", sub: "Upper Division Postseason 2nd Place", amount: "$50", award: "League Season Runner-Up" },
+        { title: "Regular Season High Scorer", sub: "Highest Total Points Across Weeks 1–12", amount: "$50", award: "Regular Season League High Scorer" },
+        { title: "Upper Div Postseason Qualifiers", sub: "4 Teams ($20 each)", amount: "$80", award: "Upper Division Postseason Participant" },
+        { title: "Token Draw Free Fees Award", sub: "1 Postseason Draw Winner", amount: "$50", award: "Token Pool Free Fees Award" }
       ];
+      // Winners decided so far (same rules as the Ledger page, ledger_awards.js).
+      const won = award => (earned ? earned.awards : []).filter(a => a.award.startsWith(award));
+      payouts.forEach(p => {
+        p.winners = won(p.award).map(a => teamName(a.fid)).join(', ');
+      });
 
       payouts.forEach(p => {
         payoutsList.innerHTML += `
@@ -311,10 +333,50 @@
             <div>
               <div class="font-bold text-slate-200">${p.title}</div>
               <div class="text-xs text-slate-500">${p.sub}</div>
+              <div class="text-xs mt-1 ${p.winners ? 'font-bold text-amber-400' : 'italic text-slate-500'}">${p.winners || 'TBD'}</div>
             </div>
             <div class="text-lg font-black text-emerald-400">${p.amount}</div>
           </div>`;
       });
+    }
+
+    function teamName(fid) {
+      const t = ledger && ledger.teams[fid];
+      if (!t) return fid || '?';
+      let n = fid;
+      for (const y of Object.keys(t.names).sort()) if (+y <= ledger.current_season) n = t.names[y];
+      return n;
+    }
+
+    // Pool and dynasty prizes from ledger.json. Pool left after the prizes earned so far,
+    // minus the fixed prizes still open, is what an Empire Pot winner would take.
+    function renderDynasty() {
+      if (!ledger || !earned) return;
+      const y = ledger.current_season;
+      const r2 = n => Math.round(n * 100) / 100;
+      const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+      let carry = 0, pool = 0;
+      for (let s = 2021; s <= y; s++) {
+        const es = ledger.entries.filter(e => e.season === s);
+        const cash = es.filter(e => ['dues', 'mfl_share', 'mfl_fee', 'refund', 'adjustment'].includes(e.type)).reduce((a, e) => a + e.amount, 0);
+        const paid = es.filter(e => e.type === 'award').reduce((a, e) => a + e.amount, 0);
+        pool = r2(carry + cash);
+        carry = r2(pool + paid);
+      }
+      const used = earned.awards.reduce((a, e) => a + e.amount, 0);
+      const open = earned.pending.filter(p => p.amount).reduce((a, p) => a + p.amount, 0);
+      document.getElementById('pool-total').textContent = money(pool);
+      document.getElementById('empire-pot').textContent = money(r2(pool - used - open));
+      const champs = {};
+      for (const e of ledger.entries) if (e.type === 'award' && e.award === 'League Season Champion') champs[e.season] = e.fid;
+      const live = [...new Set([champs[y - 1], champs[y - 2]].filter(Boolean))];
+      document.getElementById('empire-note').textContent =
+        `Projected: ${money(pool)} pool − ${money(used)} earned so far − ${money(open)} still open. ` +
+        `In play only if ${live.map(teamName).join(' or ')} wins the ${y} title (${y - 1} champion: ${teamName(champs[y - 1])}; ${y - 2}: ${teamName(champs[y - 2])}).`;
+      const cons = earned.awards.filter(a => a.award === LedgerAwards.CONSECUTIVE);
+      document.getElementById('consecutive-list').innerHTML = cons.length
+        ? cons.map(a => `<li class="flex justify-between"><span class="text-slate-300">${teamName(a.fid)} <span class="text-slate-500">${a.when.replace(/^Week 12 /, '')}</span></span><span class="font-bold text-amber-400">$${a.amount}</span></li>`).join('')
+        : '<li class="italic text-slate-500">Set after Week 12</li>';
     }
 
     window.addEventListener('DOMContentLoaded', initPrizes);
