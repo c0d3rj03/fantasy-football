@@ -29,8 +29,23 @@ Bylaws (Google Doc, published): https://docs.google.com/document/d/e/2PACX-1vQYv
 * Workflow `.github/workflows/bad_pulse.yml` "BaD Owner Pulse" (`workflow_dispatch` with `pulse_post`, or `repository_dispatch` `bad-pulse-trigger`): runs `owner_pulse.js`, commits `bad/pulse_data.json` if it changed (listed in `pages_deploy.yml`). On Saturday/Sunday dispatches it posts the watch only when repo variable `BAD_PULSE_SLACK` is `1`.
 * `apps_script_triggers.gs` (= `BaD.gs` in the "FFL Triggers" Apps Script project): `installBadDailyPulseTrigger()` → `badPulseRun` daily about 3 AM Pacific, sending `bad-pulse-trigger`.
 
+## Money ledger (`ledger.html`, `ledger.json`, `ledger.js`, 2026-12-13)
+Replaces the "BaD League Ledger" Google Sheet (`10o2vo94BWxZC7u_V9Scoc0WKwpYGpMeKHgQFXHToVSY`, left as it was; its "2021+ Ledger" tab was imported row for row). No LeagueSafe: owners pay the commissioner directly and the money sits in his savings account, which holds only BaD money. Starts at the 2021 reset; the 2019-2020 tab is left out.
+* **`ledger.json`** (hand-maintained): `entries[] = { date, season, type, fid?, amount, via?, award?, note? }`. Team rows are signed from the team's account (sheet style): `dues` / `mfl_share` charged −, `payment` +, `award` (prize credited) +, `payout` −, `opening` + (the $40-a-team reset credit, money already held), `adjustment` ±. `mfl_fee` is cash paid to MFL (−, no fid). `season` = season the dues/prize belong to; for a payment, the season it pays for. `savings = { balance, checked }` is what the account shows. `teams[fid]` = names and owners (first names) by year.
+* **Identity** the page and `check` enforce: cash (opening + payments + payouts + MFL fees) = current pool + dues charged for later seasons + sum of team balances. Savings passes when it is **at or above** the cash figure (it earns interest, so it drifts up by pennies).
+* Prizes are often kept toward next year's dues, so a payout can be less than the prize; the team account shows it.
+* Imported 2026-12-13: team balances match the sheet's totals row exactly (all $0, Damn Patriots +$110 = 2028 dues paid ahead). Ledger cash $2,207. Differences from the sheet's Yearly Fees tab: it booked 2024 dues as $1,100, but $1,000 + $80 MFL shares were charged, so the 2025 prizes ($2,277) were $20 over the pool (2025 ends −$20, 2026 pool $997 vs the sheet's $1,017). No MFL fee is recorded for the 2023 season; the June 2023 $8 shares are booked against the 2024 $80 fee, as Yearly Fees does. MFL fee dates for 2024-2026 are not in the sheet (placeholders 05-01).
+* Page: savings check banner, "What savings should hold" card, season picker, tiles, pool waterfall (handles a negative pool), tabs Season / Awards / Teams (all-time) / Transactions (two amount columns: team account and savings).
+```bash
+node bad/ledger.js check                       # exits 1 if it doesn't add up or savings is short
+node bad/ledger.js add --date 2027-02-10 --season 2028 --type payment --fid 0005 --amount 110 --via Zelle
+node bad/ledger.js charge-dues --season 2028 --date 2027-02-01 --apply   # charge every team
+node bad/ledger.js balance --amount 2215.43 --checked 2027-01-05
+```
+`add` applies the type's sign, so amounts can be given as positive numbers.
+
 ## Pages
-`c0d3rj03.github.io/fantasy-football/bad/`: `index.html` redirects to `pulse.html` (the only page so far; replace the redirect when a dashboard comes). Pages load `../common/theme.js` (light/dark) and keep the viewer's team in `localStorage` `bad_focused_team` (the pulse page has its own picker).
+`c0d3rj03.github.io/fantasy-football/bad/`: `index.html` redirects to `pulse.html`; `ledger.html` is the money ledger (linked from the Pulse nav). Pages load `../common/theme.js` (light/dark) and keep the viewer's team in `localStorage` `bad_focused_team` (the pulse page has its own picker).
 
 ## MFL: WEEKSCHED form
 `csetup?L=57713&C=WEEKSCHED&W=<week>` (inspect 2026-11-17): selects `AWAY_<n>` / `HOME_<n>` for rows 0-5 (franchise IDs or `BYE`), checkbox `DEL_<n>`, select `ADD_GAMES`, submit `SUBMIT` ("Save Matchups"). Confirm by `export?TYPE=schedule&W=<week>`.

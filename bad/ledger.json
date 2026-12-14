@@ -1,0 +1,1932 @@
+{
+ "version": 1,
+ "description": "BaD league money ledger. Owners pay the commissioner directly; the money sits in his savings account (BaD money only). Team rows are signed from the owner's account: dues and MFL shares charged -, payments +, prizes credited +, payouts -, opening credit +. mfl_fee rows are cash the league paid MFL (-). Cash = opening + payments + payouts + mfl_fee.",
+ "current_season": 2026,
+ "dues": {
+  "2021": 100,
+  "2022": 100,
+  "2023": 100,
+  "2024": 100,
+  "2025": 110,
+  "2026": 110,
+  "2027": 110,
+  "2028": 110
+ },
+ "savings": {
+  "balance": null,
+  "checked": null,
+  "note": "What the savings account shows. It earns interest, so it should be at or above what the ledger says is held."
+ },
+ "teams": {
+  "0001": {
+   "names": {
+    "2021": "Walla Walla Winos"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Joe"
+    }
+   ]
+  },
+  "0002": {
+   "names": {
+    "2021": "Key West Bartenders"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Rick"
+    }
+   ]
+  },
+  "0003": {
+   "names": {
+    "2021": "Swole Daddy",
+    "2022": "The FFootball Team"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Steven"
+    }
+   ]
+  },
+  "0004": {
+   "names": {
+    "2021": "Jimmie's Jam Squad"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Jim"
+    }
+   ]
+  },
+  "0005": {
+   "names": {
+    "2021": "Door Matts"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Matt P."
+    }
+   ]
+  },
+  "0006": {
+   "names": {
+    "2021": "Talented Mr. Ridley",
+    "2023": "RockyTop RuffRyders"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Eric"
+    },
+    {
+     "from": 2023,
+     "name": "TJ"
+    }
+   ]
+  },
+  "0007": {
+   "names": {
+    "2021": "Global Camdemic"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Matthew H."
+    }
+   ]
+  },
+  "0008": {
+   "names": {
+    "2021": "Guardians of the Galley",
+    "2025": "Joey B & the Mahomies"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Kushan"
+    },
+    {
+     "from": 2025,
+     "name": "Stu"
+    }
+   ]
+  },
+  "0009": {
+   "names": {
+    "2021": "Damn Patriots"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Kevin"
+    }
+   ]
+  },
+  "0010": {
+   "names": {
+    "2021": "CrackBack Dynasty"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Sushil"
+    }
+   ]
+  }
+ },
+ "entries": [
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0006",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0004",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0001",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0007",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0008",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0009",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0005",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0002",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0003",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "opening",
+   "fid": "0010",
+   "amount": 40,
+   "note": "Credit carried over from the 2021 reset (money already held)"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0006",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0004",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0001",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0007",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0008",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0009",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0005",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0002",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0003",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2021,
+   "type": "dues",
+   "fid": "0010",
+   "amount": -100,
+   "note": "2021 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0006",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0004",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0001",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0007",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0008",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0009",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0005",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0002",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0003",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-04-01",
+   "season": 2022,
+   "type": "dues",
+   "fid": "0010",
+   "amount": -100,
+   "note": "2022 League Fees"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0006",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0004",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0001",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0007",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0008",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0009",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0005",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0002",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0003",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0010",
+   "amount": -6,
+   "note": "2021 MFL Fee ($60)"
+  },
+  {
+   "date": "2021-05-17",
+   "season": 2021,
+   "type": "mfl_fee",
+   "amount": -60,
+   "note": "MFL hosting $60 (owners paid $6 shares)"
+  },
+  {
+   "date": "2021-05-21",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0004",
+   "amount": 166,
+   "via": "PayPal Pool",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-05-21",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0008",
+   "amount": 166,
+   "via": "PayPal Pool",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-05-21",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0003",
+   "amount": 166,
+   "via": "PayPal Pool",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-05-25",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0010",
+   "amount": 166,
+   "via": "Venmo",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-05-25",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0001",
+   "amount": 166,
+   "via": "PayPal Pool (via Maria)",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-05-26",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0009",
+   "amount": 166,
+   "via": "PayPal Pool",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-05-28",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0005",
+   "amount": 166,
+   "via": "PayPal Pool",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-06-03",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0002",
+   "amount": 166,
+   "via": "Venmo",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-06-04",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0006",
+   "amount": 166,
+   "via": "PayPal Pool",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2021-07-13",
+   "season": 2021,
+   "type": "payment",
+   "fid": "0007",
+   "amount": 166,
+   "via": "Zelle",
+   "note": "Fees Paid (2021/2022)"
+  },
+  {
+   "date": "2022-01-03",
+   "season": 2021,
+   "type": "award",
+   "fid": "0004",
+   "amount": 100,
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2022-01-03",
+   "season": 2021,
+   "type": "award",
+   "fid": "0006",
+   "amount": 300,
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2022-01-11",
+   "season": 2021,
+   "type": "payout",
+   "fid": "0006",
+   "amount": -300,
+   "via": "PayPal"
+  },
+  {
+   "date": "2022-01-11",
+   "season": 2021,
+   "type": "payout",
+   "fid": "0004",
+   "amount": -100,
+   "via": "PayPal"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0006",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0004",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0001",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0007",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0008",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0009",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0005",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0002",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0003",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-02-15",
+   "season": 2023,
+   "type": "dues",
+   "fid": "0010",
+   "amount": -100,
+   "note": "2023 League Fees"
+  },
+  {
+   "date": "2022-03-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0009",
+   "amount": -100,
+   "note": "2024 League Fees (due to trade)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0006",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0004",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0001",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0007",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0008",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0009",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0005",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0002",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0003",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0010",
+   "amount": -4,
+   "note": "2022 MFL Fees ($40)"
+  },
+  {
+   "date": "2022-04-21",
+   "season": 2022,
+   "type": "mfl_fee",
+   "amount": -40,
+   "note": "MFL hosting $40 (owners paid $4 shares)"
+  },
+  {
+   "date": "2022-06-11",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0004",
+   "amount": 104,
+   "via": "Zelle",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-11",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0001",
+   "amount": 104,
+   "via": "Bank Transfer",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-12",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0005",
+   "amount": 104,
+   "via": "Zelle",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-15",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0008",
+   "amount": 104,
+   "via": "Venmo",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-21",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0010",
+   "amount": 104,
+   "via": "Venmo",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-26",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0006",
+   "amount": 104,
+   "via": "PayPal",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-26",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0003",
+   "amount": 104,
+   "via": "Venmo",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-28",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0002",
+   "amount": 104,
+   "via": "Venmo",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-28",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0009",
+   "amount": 104,
+   "via": "Venmo",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-06-28",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0009",
+   "amount": 100,
+   "via": "Venmo",
+   "note": "Fees Paid 2024"
+  },
+  {
+   "date": "2022-07-08",
+   "season": 2023,
+   "type": "payment",
+   "fid": "0007",
+   "amount": 104,
+   "via": "Zelle",
+   "note": "Fees Paid 2023"
+  },
+  {
+   "date": "2022-09-24",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0006",
+   "amount": -100,
+   "note": "2024 League Fees (due to trade)"
+  },
+  {
+   "date": "2022-10-18",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0003",
+   "amount": 100,
+   "via": "PayPal",
+   "note": "Fees Paid 2024"
+  },
+  {
+   "date": "2022-10-19",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0003",
+   "amount": -100,
+   "note": "2024 League Fees (due to trade)"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "award",
+   "fid": "0001",
+   "amount": 100,
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "award",
+   "fid": "0005",
+   "amount": 300,
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "award",
+   "fid": "0005",
+   "amount": 50,
+   "award": "Consecutive Playoff Award (2 yrs)"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "award",
+   "fid": "0001",
+   "amount": 50,
+   "award": "Consecutive Playoff Award (2 yrs)"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "award",
+   "fid": "0007",
+   "amount": 50,
+   "award": "Consecutive Playoff Award (2 yrs)"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "award",
+   "fid": "0004",
+   "amount": 50,
+   "award": "Consecutive Playoff Award (2 yrs)"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "payout",
+   "fid": "0001",
+   "amount": -150,
+   "via": "Bank"
+  },
+  {
+   "date": "2023-01-03",
+   "season": 2022,
+   "type": "payout",
+   "fid": "0005",
+   "amount": -350,
+   "via": "Zelle"
+  },
+  {
+   "date": "2023-01-04",
+   "season": 2022,
+   "type": "payout",
+   "fid": "0004",
+   "amount": -50,
+   "via": "Zelle"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0006",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0004",
+   "amount": -100,
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0004",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0001",
+   "amount": -100,
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0001",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0007",
+   "amount": -100,
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0007",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0008",
+   "amount": -100,
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0008",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0009",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0005",
+   "amount": -100,
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0005",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0002",
+   "amount": -100,
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0002",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0003",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "dues",
+   "fid": "0010",
+   "amount": -100,
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-01",
+   "season": 2024,
+   "type": "mfl_share",
+   "fid": "0010",
+   "amount": -8,
+   "note": "2024 League Fees: $8 MFL share"
+  },
+  {
+   "date": "2023-06-06",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0008",
+   "amount": 108,
+   "via": "Venmo",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-06",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0004",
+   "amount": 108,
+   "via": "PayPal",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-08",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0010",
+   "amount": 108,
+   "via": "Venmo",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-10",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0003",
+   "amount": 8,
+   "via": "Zelle",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-10",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0001",
+   "amount": 108,
+   "via": "Bank",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-11",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0005",
+   "amount": 108,
+   "via": "Zelle",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-14",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0002",
+   "amount": 108,
+   "via": "Venmo",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-06-30",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0007",
+   "amount": 58,
+   "via": "Zelle",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-08-05",
+   "season": 2024,
+   "type": "payment",
+   "fid": "0006",
+   "amount": 108,
+   "via": "Zelle",
+   "note": "2024 League Fees"
+  },
+  {
+   "date": "2023-09-07",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0009",
+   "amount": 118,
+   "via": "Venmo",
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "award",
+   "fid": "0007",
+   "amount": 300,
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "award",
+   "fid": "0007",
+   "amount": 100,
+   "award": "Consecutive Playoff Award (3 yrs)"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": 100,
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "award",
+   "fid": "0001",
+   "amount": 100,
+   "award": "Consecutive Playoff Award (3 yrs)"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "award",
+   "fid": "0004",
+   "amount": 100,
+   "award": "Consecutive Playoff Award (3 yrs)"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "award",
+   "fid": "0008",
+   "amount": 50,
+   "award": "Consecutive Playoff Award (2 yrs)"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "payout",
+   "fid": "0004",
+   "amount": -100,
+   "via": "PayPal"
+  },
+  {
+   "date": "2024-01-02",
+   "season": 2023,
+   "type": "payout",
+   "fid": "0009",
+   "amount": -100,
+   "via": "Venmo"
+  },
+  {
+   "date": "2024-01-06",
+   "season": 2023,
+   "type": "payout",
+   "fid": "0007",
+   "amount": -190,
+   "via": "Zelle"
+  },
+  {
+   "date": "2024-01-06",
+   "season": 2023,
+   "type": "payout",
+   "fid": "0007",
+   "amount": -100,
+   "via": "Zelle"
+  },
+  {
+   "date": "2024-01-06",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0001",
+   "amount": 10,
+   "via": "Bank",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-02-14",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0005",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-02-27",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0008",
+   "amount": 60,
+   "via": "Venmo",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-02-27",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0004",
+   "amount": 110,
+   "via": "PayPal",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-02-27",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0003",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-02-27",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0002",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0006",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0004",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0001",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0007",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0008",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0009",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0005",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0002",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0003",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-01",
+   "season": 2025,
+   "type": "dues",
+   "fid": "0010",
+   "amount": -110,
+   "note": "2025 League Fees"
+  },
+  {
+   "date": "2024-03-02",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0010",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-03-02",
+   "season": 2025,
+   "type": "payment",
+   "fid": "0006",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2024 Fees Paid"
+  },
+  {
+   "date": "2024-05-01",
+   "season": 2024,
+   "type": "mfl_fee",
+   "amount": -80,
+   "note": "MFL hosting $80 (owners paid $8 shares in June 2023). Date not in the old sheet"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "award",
+   "fid": "0001",
+   "amount": 300,
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "award",
+   "fid": "0001",
+   "amount": 150,
+   "award": "Consecutive Playoff Award (4 yrs)"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "payout",
+   "fid": "0001",
+   "amount": -340,
+   "via": "Bank"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "award",
+   "fid": "0007",
+   "amount": 150,
+   "award": "Consecutive Playoff Award (4 yrs)"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "payout",
+   "fid": "0007",
+   "amount": -40,
+   "via": "Zelle"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "award",
+   "fid": "0004",
+   "amount": 150,
+   "award": "Consecutive Playoff Award (4 yrs)"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "payout",
+   "fid": "0004",
+   "amount": -150,
+   "via": "Zelle"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": 100,
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": 50,
+   "award": "Consecutive Playoff Award (2 yrs)"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "award",
+   "fid": "0008",
+   "amount": 100,
+   "award": "Consecutive Playoff Award (3 yrs)"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "payout",
+   "fid": "0008",
+   "amount": -100,
+   "via": "Venmo"
+  },
+  {
+   "date": "2024-12-31",
+   "season": 2024,
+   "type": "payout",
+   "fid": "0003",
+   "amount": -150,
+   "via": "Zelle"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0001",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0007",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0006",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0004",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0008",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0009",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0005",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0002",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0003",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-01",
+   "season": 2026,
+   "type": "dues",
+   "fid": "0010",
+   "amount": -110,
+   "note": "2026 League Fees Due"
+  },
+  {
+   "date": "2025-02-16",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0004",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-02-16",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0003",
+   "amount": 110,
+   "via": "PayPal",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-02-16",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0005",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-02-20",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0008",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-02-23",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0010",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-02-23",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0006",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-02-25",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0009",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-02-28",
+   "season": 2026,
+   "type": "payment",
+   "fid": "0002",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2025-05-01",
+   "season": 2025,
+   "type": "mfl_fee",
+   "amount": -93,
+   "note": "MFL hosting, paid from the pool. Date not in the old sheet"
+  },
+  {
+   "date": "2025-08-25",
+   "season": 2027,
+   "type": "payment",
+   "fid": "0009",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "2026 League Fees Payment"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "award",
+   "fid": "0007",
+   "amount": 300,
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "award",
+   "fid": "0007",
+   "amount": 150,
+   "award": "Consecutive Playoff Award (5 yrs)"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "award",
+   "fid": "0007",
+   "amount": 1427,
+   "award": "Dynasty Pot Award (champ 2 of last 3)"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "award",
+   "fid": "0001",
+   "amount": 150,
+   "award": "Consecutive Playoff Award (5 yrs)"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "award",
+   "fid": "0003",
+   "amount": 100,
+   "award": "Consecutive Playoff Award (3 yrs)"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "award",
+   "fid": "0010",
+   "amount": 100,
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "award",
+   "fid": "0010",
+   "amount": 50,
+   "award": "Consecutive Playoff Award (2 yrs)"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "payout",
+   "fid": "0007",
+   "amount": -1745,
+   "via": "Zelle"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "payout",
+   "fid": "0007",
+   "amount": -22,
+   "via": "Zelle"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "payout",
+   "fid": "0001",
+   "amount": -40,
+   "via": "Bank Txfr"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "payout",
+   "fid": "0010",
+   "amount": -40,
+   "via": "Zelle"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2027,
+   "type": "payment",
+   "fid": "0003",
+   "amount": 10,
+   "via": "via Joe",
+   "note": "2027 League Fees Payment"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0001",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0007",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0006",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0004",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0008",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0009",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0005",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0002",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0003",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-01",
+   "season": 2027,
+   "type": "dues",
+   "fid": "0010",
+   "amount": -110,
+   "note": "2027 League Fees Due"
+  },
+  {
+   "date": "2026-02-10",
+   "season": 2027,
+   "type": "payment",
+   "fid": "0005",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "Dues Paid"
+  },
+  {
+   "date": "2026-02-16",
+   "season": 2027,
+   "type": "payment",
+   "fid": "0008",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "Dues Paid"
+  },
+  {
+   "date": "2026-02-24",
+   "season": 2027,
+   "type": "payment",
+   "fid": "0004",
+   "amount": 110,
+   "via": "Zelle",
+   "note": "Dues Paid"
+  },
+  {
+   "date": "2026-02-28",
+   "season": 2027,
+   "type": "payment",
+   "fid": "0002",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "Dues Paid"
+  },
+  {
+   "date": "2026-03-04",
+   "season": 2027,
+   "type": "payment",
+   "fid": "0006",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "2027 Dues Paid"
+  },
+  {
+   "date": "2026-05-01",
+   "season": 2026,
+   "type": "mfl_fee",
+   "amount": -83,
+   "note": "MFL hosting, paid from the pool. Date not in the old sheet"
+  },
+  {
+   "date": "2026-08-31",
+   "season": 2028,
+   "type": "payment",
+   "fid": "0009",
+   "amount": 110,
+   "via": "Venmo",
+   "note": "2028 Dues Paid"
+  }
+ ]
+}

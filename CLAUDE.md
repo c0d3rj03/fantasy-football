@@ -6,7 +6,7 @@ This repo houses automation and GitHub Pages dashboards for more than one fantas
 
 - `ultimate/`: Ultimate Guillotine League 2026, 24 teams, MFL league `25918` (see `ultimate/CLAUDE.md`)
 - `pbr/`: Premier Battle Royale, 12-team Superflex dynasty, MFL league `63213` (see `pbr/CLAUDE.md`)
-- `bad/`: Become a Dynasty, 10-team dynasty, MFL league `57713` (see `bad/CLAUDE.md`). Weeks 10-14 themed matchups and standings posts, and the Owner Pulse page.
+- `bad/`: Become a Dynasty, 10-team dynasty, MFL league `57713` (see `bad/CLAUDE.md`). Weeks 10-14 themed matchups and standings posts, the Owner Pulse page, and the money ledger page.
 
 **Always confirm which league a task applies to before changing code.** League rules differ, and a fix for one league must not break the other.
 
