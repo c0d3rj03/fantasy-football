@@ -2,7 +2,7 @@
 // BaD money ledger CLI (ledger.json). See bad/CLAUDE.md "Money ledger".
 //
 //   node bad/ledger.js check
-//       Prints what savings should hold (cash = opening + payments + payouts + MFL fees), checks it equals
+//       Prints the league balance held in savings (cash = opening + payments + payouts + MFL fees), checks it equals
 //       pool + later dues + team balances, compares it with the savings balance entered, and lists who owes.
 //       Exits 1 if the ledger doesn't add up or savings is short.
 //   node bad/ledger.js add --date 2027-02-05 --season 2028 --type payment --fid 0002 --amount 110 [--via Venmo] [--note "..."] [--award "..."]
@@ -60,7 +60,7 @@ export function summarize(l) {
 function check(l) {
   const s = summarize(l);
   console.log('Season pools (end):', Object.entries(s.pools).map(([y, v]) => `${y} ${money(v)}`).join(' | '));
-  console.log(`Ledger cash (what savings should hold): ${money(s.cash)}`);
+  console.log(`League balance (in savings): ${money(s.cash)}`);
   console.log(`  = pool ${money(s.pools[l.current_season])} + later dues ${money(s.future)} + team balances ${money(s.balSum)} = ${money(s.parts)} ${s.ok ? 'OK' : 'MISMATCH'}`);
   for (const [f, v] of Object.entries(s.bal)) if (Math.abs(v) >= 0.005) console.log(`  ${f} ${v < 0 ? 'owes' : 'ahead'} ${money(Math.abs(v))}`);
   const sv = l.savings || {};

@@ -97,7 +97,7 @@
         <p><b>Owners pay the commissioner directly</b> (Venmo, Zelle, PayPal or bank). The money sits in a savings account that holds only BaD money. There is no LeagueSafe.</p>
         <p><b>Every team has an account.</b> Dues and MFL shares are charged to it, payments are credited, prizes are credited, and payouts are taken off. A prize can be kept to cover next year's dues, so a payout can be smaller than the prize. A balance of $0 means the team is square. Below zero means the team owes; above zero means the league owes the team (or the team paid ahead).</p>
         <p><b>Dues are paid a year ahead.</b> Dues for season Y are charged around February of Y−1. <b>Season pool</b> = carryover + that season's dues + MFL shares − the MFL fee − awards. What is left carries over.</p>
-        <p><b>What should be in savings</b> = the opening $400 from before the reset + every payment + commish gifts − every payout − MFL fees. That is the same as the pool now + dues charged for later seasons + team balances. The account earns interest, so a balance at or above that number is a pass.</p>
+        <p><b>League balance</b> (what savings has) = the opening $400 from before the reset + every payment + commish gifts − every payout − MFL fees. That is the same as this season's prize pool + dues collected for later seasons + team balances. The account earns interest, so it can run a few cents above that.</p>
         <p class="text-xs text-slate-500">Dues: $200 + $6 MFL share in 2021 (2021 and 2022 seasons, less a $40 reset credit), $100 + $4 in 2022, $100 + $8 in 2023 (for 2024). From the 2025 season (charged in 2024) dues are a flat $110: the extra $10 a team covers the MFL fee and whatever is left stays in the prize pool. Ledger before 2021 (the 2019-2020 owners and $47 fees) is left out.</p>
       </div>
     </details>
@@ -158,7 +158,7 @@
       return out;
     }
 
-    // What the savings account should hold, two ways (they must agree).
+    // The league balance held in savings, two ways (they must agree).
     function holdings() {
       const es = S.ledger.entries;
       const cash = sum(es, cashOf);
@@ -182,11 +182,11 @@
         el.innerHTML = html;
       };
       if (!h.ok) return set('bad', `⚠️ The ledger doesn't add up: cash ${money(h.cash, true)} vs pool + dues + balances ${money(h.parts, true)}. Check the Transactions tab.`);
-      if (sv.balance == null) return set('wait', `🏦 The ledger says savings should hold <b class="num">${money(h.cash, true)}</b>.`);
+      if (sv.balance == null) return set('wait', `🏦 League balance: <b class="num">${money(h.cash, true)}</b> in savings. That's the ${cur()} prize pool (${money(h.pool, true)}) plus money collected for later seasons (${money(r2(h.cash - h.pool), true)}).`);
       const diff = r2(sv.balance - h.cash);
-      if (diff >= 0) return set('ok', `✅ Covered. Savings shows <b class="num">${money(sv.balance, true)}</b> (${esc(sv.checked || 'no date')}), the ledger needs <b class="num">${money(h.cash, true)}</b>. ` +
+      if (diff >= 0) return set('ok', `✅ Covered. Savings shows <b class="num">${money(sv.balance, true)}</b> (${esc(sv.checked || 'no date')}), the league balance is <b class="num">${money(h.cash, true)}</b>. ` +
         (diff ? `Extra <b class="num">${money(diff, true)}</b> (interest).` : 'Exact match.'));
-      set('bad', `⚠️ Short by <b class="num">${money(-diff, true)}</b>. Savings shows ${money(sv.balance, true)} (${esc(sv.checked || 'no date')}), the ledger needs ${money(h.cash, true)}.`);
+      set('bad', `⚠️ Short by <b class="num">${money(-diff, true)}</b>. Savings shows ${money(sv.balance, true)} (${esc(sv.checked || 'no date')}), the league balance is ${money(h.cash, true)}.`);
     }
 
     function renderHeld(h) {
@@ -195,20 +195,20 @@
       const who = list => list.map(([f, v]) => `${esc(teamName(f, cur()))} ${money(v, true)}`).join(' · ');
       document.getElementById('held').innerHTML = `
         <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-          <h2 class="text-base font-black text-emerald-400 flex items-center gap-2"><span>🏦</span> What savings should hold</h2>
+          <h2 class="text-base font-black text-emerald-400 flex items-center gap-2"><span>🏦</span> League balance in savings</h2>
           <span class="text-[11px] text-slate-500">${S.ledger.entries.length} ledger rows · last ${esc(S.ledger.entries.map(e => e.date).sort().pop())}</span></div>
         <div class="grid md:grid-cols-2 gap-x-8 text-sm">
           <div class="divide-y divide-slate-800/70">
             ${row(`${cur()} prize pool left`, h.pool, 'text-emerald-400')}
-            ${row('Dues charged for later seasons', h.future, 'text-violet-400', Object.entries(h.futureByS).map(([s, a]) => `${s}: ${money(a)}`).join(' · '))}
-            ${row('Teams paid ahead / owed by the league', sum(h.credits, ([, v]) => v), 'text-sky-400', who(h.credits))}
+            ${row('Dues for later seasons', h.future, 'text-violet-400', Object.entries(h.futureByS).map(([s, a]) => `${s}: ${money(a)}`).join(' · '))}
+            ${row('Teams paid further ahead', sum(h.credits, ([, v]) => v), 'text-sky-400', who(h.credits))}
             ${row('Teams that owe dues', sum(h.owes, ([, v]) => v), h.owes.length ? 'text-red-400' : 'text-slate-500', who(h.owes) || 'nobody')}
-            <div class="flex justify-between gap-3 pt-2 border-t border-slate-700"><span class="font-black">Ledger needs</span><span class="num font-black text-lg">${money(h.cash, true)}</span></div>
+            <div class="flex justify-between gap-3 pt-2 border-t border-slate-700"><span class="font-black">League balance</span><span class="num font-black text-lg">${money(h.cash, true)}</span></div>
           </div>
           <div class="divide-y divide-slate-800/70 mt-3 md:mt-0">
             ${sv.balance == null ? '' : row('Savings balance', sv.balance, 'text-slate-100', `as of ${esc(sv.checked || '?')}`)}
             ${sv.balance == null ? '' : row(sv.balance >= h.cash ? 'Extra (interest)' : 'Short', r2(sv.balance - h.cash), sv.balance >= h.cash ? 'text-emerald-400' : 'text-red-400')}
-            <p class="text-xs text-slate-500 pt-2">Teams that owe are subtracted: that money isn't in savings yet. The account earns interest, so savings at or above what the ledger needs is a pass.</p>
+            <p class="text-xs text-slate-500 pt-2">Teams that owe are subtracted: that money isn't in savings yet. The account earns interest, so it can run a few cents above the league balance.</p>
           </div>
         </div>`;
     }
