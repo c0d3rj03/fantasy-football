@@ -18,8 +18,7 @@
   "note": "What the savings account shows. It earns interest, so it should be at or above what the ledger says is held."
  },
  "notes": {
-  "2025": "Why the pool ended at \u2212$20: the old sheet's Yearly Fees tab counted 2024 dues as $1,100 (10 \u00d7 $110), but owners were charged $100 + an $8 MFL share for 2024. So the 2024 pool really got $1,000 after MFL, not $1,020, and ended at $1,250, not $1,270. The 2025 prizes were set from the sheet's $2,277 pool, so they paid out $20 more than the pool held. The $20 came out of the 2026 dues, which is why 2026 starts at \u2212$20.",
-  "2026": "The pool starts at \u2212$20 because the 2025 prizes paid $20 more than the 2025 pool held (see 2025)."
+  "2025": "The 2025 Dynasty Pot was sized from the old sheet's pool, which counted 2024 dues as $1,100 when $1,080 ($100 + $8 MFL share each) was charged. That made the prizes $20 more than the pool held. Joe covered the $20 as a commish gift, so the pool ends at $0 and 2026 starts fresh."
  },
  "teams": {
   "0001": {
@@ -1790,6 +1789,14 @@
    "amount": 10,
    "via": "via Joe",
    "note": "2027 League Fees Payment"
+  },
+  {
+   "date": "2026-01-07",
+   "season": 2025,
+   "type": "gift",
+   "amount": 20,
+   "via": "Joe",
+   "note": "Commish gift: the 2025 Dynasty Pot paid $20 more than the pool held (2024 dues were booked at $1,100 in the old sheet, $1,080 was charged). Joe covered it so 2026 starts fresh at $0."
   },
   {
    "date": "2026-02-01",

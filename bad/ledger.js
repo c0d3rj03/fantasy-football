@@ -8,7 +8,7 @@
 //   node bad/ledger.js add --date 2027-02-05 --season 2028 --type payment --fid 0002 --amount 110 [--via Venmo] [--note "..."] [--award "..."]
 //       Appends one entry. Team rows are signed from the team's account:
 //         dues / mfl_share  -  (charged)        payment  +   award  +   payout  -   opening  +   adjustment  +/-
-//       mfl_fee is cash paid to MFL (-), with no --fid.
+//       mfl_fee is cash paid to MFL (-), with no --fid. gift is the commissioner's own money put into the pool (+, no --fid).
 //   node bad/ledger.js charge-dues --season 2028 --date 2027-02-01 [--amount 110] [--apply]
 //       Charges every team that season's dues (dry run unless --apply).
 //   node bad/ledger.js balance --amount 2215.43 [--checked 2026-12-13]
@@ -18,16 +18,16 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ledger.json');
-const TYPES = ['opening', 'dues', 'mfl_share', 'payment', 'award', 'payout', 'mfl_fee', 'adjustment'];
-const SIGN = { dues: -1, mfl_share: -1, payment: 1, award: 1, payout: -1, mfl_fee: -1, opening: 1 };
+const TYPES = ['opening', 'dues', 'mfl_share', 'payment', 'award', 'payout', 'mfl_fee', 'gift', 'adjustment'];
+const SIGN = { dues: -1, mfl_share: -1, payment: 1, award: 1, payout: -1, mfl_fee: -1, gift: 1, opening: 1 };
 const load = () => JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const save = l => fs.writeFileSync(FILE, JSON.stringify(l, null, 1) + '\n');
 const r2 = n => Math.round(n * 100) / 100;
 const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toFixed(2);
 
-const cashOf = e => ['opening', 'payment', 'payout', 'mfl_fee'].includes(e.type) ? e.amount : 0;
-const acctOf = e => e.fid && e.type !== 'mfl_fee' ? e.amount : 0;
-const poolOf = e => ['dues', 'mfl_share', 'award', 'adjustment'].includes(e.type) ? -e.amount : e.type === 'mfl_fee' ? e.amount : 0;
+const cashOf = e => ['opening', 'payment', 'payout', 'mfl_fee', 'gift'].includes(e.type) ? e.amount : 0;
+const acctOf = e => e.fid && !['mfl_fee', 'gift'].includes(e.type) ? e.amount : 0;
+const poolOf = e => ['dues', 'mfl_share', 'award', 'adjustment'].includes(e.type) ? -e.amount : ['mfl_fee', 'gift'].includes(e.type) ? e.amount : 0;
 
 function args(argv) {
   const o = { _: [] };
@@ -90,7 +90,7 @@ function main() {
     if (!TYPES.includes(a.type)) throw new Error('type must be one of ' + TYPES.join(', '));
     if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date)) throw new Error('--date must be YYYY-MM-DD');
     const fid = a.fid ? String(a.fid).padStart(4, '0') : undefined;
-    if (a.type !== 'mfl_fee' && !fid) throw new Error('--fid required for team rows');
+    if (!['mfl_fee', 'gift'].includes(a.type) && !fid) throw new Error('--fid required for team rows');
     if (fid && !l.teams[fid]) throw new Error('unknown fid ' + fid);
     let amount = r2(+a.amount);
     // Accept a plain amount and apply the type's sign (adjustment keeps the sign given).
