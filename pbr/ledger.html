@@ -405,27 +405,23 @@
       const el = document.getElementById('picks');
       const P = S.picks;
       if (!P || !P.flags) return;
-      const rows = P.flags;
-      const unpaid = rows.filter(f => f.status === 'unpaid'), late = rows.filter(f => f.status === 'paid_late');
-      const ok = rows.filter(f => f.status === 'paid_before' || f.status === 'paid_in_time');
+      // Only unpaid seasons are flagged; once dues are paid, when they were paid no longer matters (commish, 2026-12-13).
+      const unpaid = P.flags.filter(f => f.status === 'unpaid');
+      const paid = P.flags.filter(f => f.status !== 'unpaid');
       el.classList.remove('hidden');
       el.className = 'bg-slate-900 border rounded-2xl p-4 sm:p-5 shadow-xl ' + (unpaid.length ? 'border-red-500/60' : 'border-slate-800');
-      const line = f => {
-        const badge = f.status === 'unpaid' ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-500/20 text-red-300">🚩 NOT PAID</span>'
-          : f.status === 'paid_late' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300">⚠️ paid ${f.days_after_trade} days after</span>`
-          : f.status === 'paid_in_time' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300">✓ paid in ${f.days_after_trade} day${f.days_after_trade === 1 ? '' : 's'}</span>`
-          : '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300">✓ paid before trading</span>';
-        return `<li class="flex flex-wrap items-center justify-between gap-2 py-1.5">
+      const line = f => `<li class="flex flex-wrap items-center justify-between gap-2 py-1.5">
           <span><b class="text-slate-100">${esc(teamName(f.fid, cur()))}</b> <span class="text-slate-400">traded its ${f.season} ${f.rounds.map(r => 'R' + r).join(', ')} (first on ${f.first_trade})</span></span>
-          <span class="flex items-center gap-2 text-xs text-slate-400">${f.dues_paid ? `${f.season} dues paid ${f.dues_paid}` : `${f.season} dues not paid`} ${badge}</span></li>`;
-      };
+          ${f.dues_paid
+            ? `<span class="text-xs text-emerald-300">✓ ${f.season} dues paid</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-500/20 text-red-300">🚩 ${f.season} dues NOT PAID</span>`}</li>`;
       el.innerHTML = `<div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>🔎</span> Commish check: future picks traded vs dues paid</h2>
           <span class="text-[11px] text-slate-500">from MFL trades · updated ${esc((P.updated || '').slice(0, 10))}</span></div>
         <p class="text-xs text-slate-400 mt-1">Trading your own pick for a season you haven't paid means paying that season's dues within ${P.grace_days} days, or the trade is voided.</p>
-        <p class="mt-2 text-sm font-bold ${unpaid.length ? 'text-red-300' : 'text-emerald-300'}">${unpaid.length ? `${unpaid.length} team-season${unpaid.length > 1 ? 's' : ''} owe dues` : 'Nobody owes dues for a traded pick.'}${late.length ? ` <span class="text-amber-300 font-semibold">· ${late.length} paid after the ${P.grace_days}-day window</span>` : ''}</p>
-        ${unpaid.length + late.length ? `<ul class="mt-2 divide-y divide-slate-800/70 text-sm">${[...unpaid, ...late].map(line).join('')}</ul>` : ''}
-        ${ok.length ? `<details class="mt-2"><summary class="cursor-pointer text-xs text-slate-400">${ok.length} more, all paid on time</summary><ul class="mt-1 divide-y divide-slate-800/70 text-sm">${ok.map(line).join('')}</ul></details>` : ''}`;
+        <p class="mt-2 text-sm font-bold ${unpaid.length ? 'text-red-300' : 'text-emerald-300'}">${unpaid.length ? `${unpaid.length} team-season${unpaid.length > 1 ? 's' : ''} owe dues` : 'Nobody owes dues for a traded pick.'}</p>
+        ${unpaid.length ? `<ul class="mt-2 divide-y divide-slate-800/70 text-sm">${unpaid.map(line).join('')}</ul>` : ''}
+        ${paid.length ? `<details class="mt-2"><summary class="cursor-pointer text-xs text-slate-400">${paid.length} team-season${paid.length > 1 ? 's' : ''} traded future picks, all paid</summary><ul class="mt-1 divide-y divide-slate-800/70 text-sm">${paid.map(line).join('')}</ul></details>` : ''}`;
     }
 
     function render() {
