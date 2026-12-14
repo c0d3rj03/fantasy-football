@@ -35,6 +35,8 @@ Replaces the "BaD League Ledger" Google Sheet (`10o2vo94BWxZC7u_V9Scoc0WKwpYGpMe
 * **Identity** the page and `check` enforce: cash (opening + payments + payouts + MFL fees) = current pool + dues charged for later seasons + sum of team balances. Savings passes when it is **at or above** the cash figure (it earns interest, so it drifts up by pennies).
 * Prizes are often kept toward next year's dues, so a payout can be less than the prize; the team account shows it.
 * Imported 2026-12-13: team balances match the sheet's totals row exactly (all $0, Damn Patriots +$110 = 2028 dues paid ahead). Ledger cash $2,207. Differences from the sheet's Yearly Fees tab: it booked 2024 dues as $1,100, but $1,000 + $80 MFL shares were charged, so the 2025 prizes ($2,277) were $20 over the pool (2025 ends −$20, 2026 pool $997 vs the sheet's $1,017). No MFL fee is recorded for the 2023 season; the June 2023 $8 shares are booked against the 2024 $80 fee, as Yearly Fees does. MFL fee dates for 2024-2026 are not in the sheet (placeholders 05-01).
+* `notes[season]` (optional): a sentence shown under that season's pool chart (2025 and 2026 explain the −$20).
+* The page has **no league switcher** (2026-12-14, the commissioner: he may share it with BaD owners, so it must not link to PBR). With no savings balance entered, it shows only what savings should hold.
 * Page: savings check banner, "What savings should hold" card, season picker, tiles, pool waterfall (handles a negative pool), tabs Season / Awards / Teams (all-time) / Transactions (two amount columns: team account and savings).
 ```bash
 node bad/ledger.js check                       # exits 1 if it doesn't add up or savings is short

@@ -35,14 +35,6 @@
           <p class="text-xs text-slate-400 font-semibold">League Ledger · dues, prize pool and payouts since the 2021 reset</p>
         </div>
       </div>
-      <label class="flex items-center gap-2 text-xs text-slate-400">
-        <span class="sr-only">League</span>
-        <select id="league-switch" onchange="location.href = this.value + (location.search || '')"
-          class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-100">
-          <option value="../pbr/ledger.html">🏆 PBR · Premier Battle Royale</option>
-          <option value="../bad/ledger.html" selected>🍷 BaD · Become a Dynasty</option>
-        </select>
-      </label>
       <nav class="flex flex-wrap justify-center gap-2">
         <a href="pulse.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🩹</span> Pulse</a>
         <a href="ledger.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-emerald-500 text-slate-950 transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20"><span>📒</span> Ledger</a>
@@ -189,7 +181,7 @@
         el.innerHTML = html;
       };
       if (!h.ok) return set('bad', `⚠️ The ledger doesn't add up: cash ${money(h.cash, true)} vs pool + dues + balances ${money(h.parts, true)}. Check the Transactions tab.`);
-      if (sv.balance == null) return set('wait', `🏦 The ledger says savings should hold <b class="num">${money(h.cash, true)}</b>. No savings balance entered yet, so it hasn't been checked.`);
+      if (sv.balance == null) return set('wait', `🏦 The ledger says savings should hold <b class="num">${money(h.cash, true)}</b>.`);
       const diff = r2(sv.balance - h.cash);
       if (diff >= 0) return set('ok', `✅ Covered. Savings shows <b class="num">${money(sv.balance, true)}</b> (${esc(sv.checked || 'no date')}), the ledger needs <b class="num">${money(h.cash, true)}</b>. ` +
         (diff ? `Extra <b class="num">${money(diff, true)}</b> (interest).` : 'Exact match.'));
@@ -213,7 +205,7 @@
             <div class="flex justify-between gap-3 pt-2 border-t border-slate-700"><span class="font-black">Ledger needs</span><span class="num font-black text-lg">${money(h.cash, true)}</span></div>
           </div>
           <div class="divide-y divide-slate-800/70 mt-3 md:mt-0">
-            ${row('Savings balance', sv.balance ?? 0, 'text-slate-100', sv.balance == null ? 'not entered yet' : `as of ${esc(sv.checked || '?')}`)}
+            ${sv.balance == null ? '' : row('Savings balance', sv.balance, 'text-slate-100', `as of ${esc(sv.checked || '?')}`)}
             ${sv.balance == null ? '' : row(sv.balance >= h.cash ? 'Extra (interest)' : 'Short', r2(sv.balance - h.cash), sv.balance >= h.cash ? 'text-emerald-400' : 'text-red-400')}
             <p class="text-xs text-slate-500 pt-2">Teams that owe are subtracted: that money isn't in savings yet. The account earns interest, so savings at or above what the ledger needs is a pass.</p>
           </div>
@@ -297,9 +289,10 @@
         };
         el.onmouseleave = () => tip.classList.add('hidden');
       });
-      document.getElementById('flow-note').textContent = p.booked
+      const yn = (S.ledger.notes || {})[p.year];
+      document.getElementById('flow-note').textContent = (yn ? yn + ' ' : '') + (p.booked
         ? `Dues already charged for later seasons (${money(p.future)}) sit in the same savings account but are not part of this pool.`
-        : `Prizes for ${p.year} are booked once the playoffs end. Dues for later seasons (${money(p.future)}) are not part of this pool.`;
+        : `Prizes for ${p.year} are booked once the playoffs end. Dues for later seasons (${money(p.future)}) are not part of this pool.`);
     }
 
     // ---- Tabs

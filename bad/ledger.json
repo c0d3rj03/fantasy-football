@@ -17,6 +17,10 @@
   "checked": null,
   "note": "What the savings account shows. It earns interest, so it should be at or above what the ledger says is held."
  },
+ "notes": {
+  "2025": "Why the pool ended at \u2212$20: the old sheet's Yearly Fees tab counted 2024 dues as $1,100 (10 \u00d7 $110), but owners were charged $100 + an $8 MFL share for 2024. So the 2024 pool really got $1,000 after MFL, not $1,020, and ended at $1,250, not $1,270. The 2025 prizes were set from the sheet's $2,277 pool, so they paid out $20 more than the pool held. The $20 came out of the 2026 dues, which is why 2026 starts at \u2212$20.",
+  "2026": "The pool starts at \u2212$20 because the 2025 prizes paid $20 more than the 2025 pool held (see 2025)."
+ },
  "teams": {
   "0001": {
    "names": {
