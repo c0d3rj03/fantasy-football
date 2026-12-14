@@ -12,6 +12,12 @@
   "2027": 110,
   "2028": 110
  },
+ "collecting": {
+  "ls_year": 2027,
+  "season": 2028,
+  "amount": 110,
+  "due": "2027-02-28"
+ },
  "leaguesafe_checked": "2026-12-14",
  "leaguesafe": {
   "2021": {
@@ -92,7 +98,7 @@
   },
   "2027": {
    "id": 4487428,
-   "balance": 110,
+   "balance": 440,
    "payouts": {}
   }
  },
@@ -3325,6 +3331,36 @@
    "amount": 110,
    "via": "LeagueSafe",
    "note": "Prepaid 2028 dues"
+  },
+  {
+   "date": "2026-12-14",
+   "ls_year": 2027,
+   "season": 2028,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2028 dues"
+  },
+  {
+   "date": "2026-12-14",
+   "ls_year": 2027,
+   "season": 2028,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2028 dues"
+  },
+  {
+   "date": "2026-12-14",
+   "ls_year": 2027,
+   "season": 2028,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2028 dues"
   }
  ]
 }

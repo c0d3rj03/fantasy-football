@@ -35,6 +35,14 @@
           <p class="text-xs text-slate-400 font-semibold">League Ledger · dues, prize pool and payouts since the 2021 reset</p>
         </div>
       </div>
+      <label class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="sr-only">League</span>
+        <select id="league-switch" onchange="location.href = this.value + (location.search || '')"
+          class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-100">
+          <option value="../pbr/ledger.html">🏆 PBR · Premier Battle Royale</option>
+          <option value="../bad/ledger.html" selected>🍷 BaD · Become a Dynasty</option>
+        </select>
+      </label>
       <nav class="flex flex-wrap justify-center gap-2">
         <a href="pulse.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🩹</span> Pulse</a>
         <a href="ledger.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-emerald-500 text-slate-950 transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20"><span>📒</span> Ledger</a>

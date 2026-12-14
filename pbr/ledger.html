@@ -36,6 +36,14 @@
           <p class="text-xs text-slate-400 font-semibold">League Ledger · dues, prize pool and payouts since 2021</p>
         </div>
       </div>
+      <label class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="sr-only">League</span>
+        <select id="league-switch" onchange="location.href = this.value + (location.search || '')"
+          class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-100">
+          <option value="../pbr/ledger.html" selected>🏆 PBR · Premier Battle Royale</option>
+          <option value="../bad/ledger.html">🍷 BaD · Become a Dynasty</option>
+        </select>
+      </label>
       <nav class="flex flex-wrap justify-center gap-2">
         <a href="index.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🏈</span> Results</a>
         <a href="postseason.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🪓</span> Postseason</a>
@@ -50,6 +58,9 @@
   <main class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
 
     <div id="status" class="rounded-xl px-4 py-3 text-sm border border-slate-800 bg-slate-900 text-slate-300">Loading…</div>
+
+    <!-- Dues collection in progress (next LeagueSafe league) -->
+    <section id="collecting" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl"></section>
 
     <!-- Year picker -->
     <section class="flex flex-wrap items-center gap-2">
@@ -189,6 +200,28 @@
           (rec[cur() + 1] ? `, and the ${cur() + 1} league already holds <b class="num">${money(rec[cur() + 1].leaguesafe, true)}</b> in prepaid dues.` : '.');
     }
 
+    // The LeagueSafe league now taking payments (ledger.json collecting): who has paid, who hasn't.
+    function renderCollecting() {
+      const c = S.ledger.collecting;
+      if (!c) return;
+      const el = document.getElementById('collecting');
+      const paid = {};
+      for (const e of S.ledger.entries) if (e.type === 'dues' && e.season === c.season && e.fid) paid[e.fid] = e;
+      const n = Object.keys(paid).length, total = fids().length;
+      const ls = S.ledger.leaguesafe[c.ls_year];
+      const due = new Date(c.due + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      el.classList.remove('hidden');
+      el.innerHTML = `<div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>📥</span> Now collecting: ${c.season} dues</h2>
+          <span class="text-xs text-slate-400">LeagueSafe ${c.ls_year} league${ls ? ` (#${ls.id})` : ''} · ${money(c.amount)} each · due ${due}</span></div>
+        <div class="mt-3 flex items-center gap-3">
+          <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:${(100 * n / total).toFixed(1)}%"></div></div>
+          <span class="text-sm font-bold num text-slate-100">${n} of ${total} paid · ${money(sum(Object.values(paid)))} of ${money(c.amount * total)}</span></div>
+        <div class="mt-3 flex flex-wrap gap-1.5 text-xs">${fids().map(f => paid[f]
+          ? `<span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" title="Paid ${paid[f].date}">✓ ${esc(teamName(f, cur()))} <span class="text-emerald-400/70">${paid[f].date.slice(5).replace('-', '/')}</span></span>`
+          : `<span class="px-2 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700">${esc(teamName(f, cur()))}</span>`).join('')}</div>`;
+    }
+
     function renderYears() {
       const P = pools();
       document.getElementById('years').innerHTML = Object.keys(P).map(y =>
@@ -280,23 +313,24 @@
         const thisY = dues.filter(e => e.season === y);
         const nextY = dues.filter(e => e.season === y + 1);
         const later = dues.filter(e => e.season > y + 1 && (y === cur() || e.ls_year <= y));
+        const collecting = y === cur() && S.ledger.collecting ? dues.filter(e => e.season === S.ledger.collecting.season) : null;
         const shares = sum(S.ledger.entries.filter(e => e.fid === f && e.type === 'mfl_share' && e.season === y));
         const won = aw.filter(a => a.fid === f);
         const wonAmt = sum(won);
         const paidIn = sum(thisY) + shares;
-        return { f, thisY, nextY, later, won, wonAmt, paidIn, net: r2(wonAmt - paidIn) };
+        return { f, thisY, nextY, later, collecting, won, wonAmt, paidIn, net: r2(wonAmt - paidIn) };
       }).sort((a, b) => b.wonAmt - a.wonAmt || a.f.localeCompare(b.f));
       const dueCell = list => list.length ? `<span class="text-emerald-400">✓ ${money(sum(list))}</span> <span class="text-slate-500 text-xs">${list.map(e => e.date).join(', ')}</span>` : '<span class="text-slate-500">—</span>';
       const nextCell = r => r.nextY.length ? dueCell(r.nextY) : (y >= cur() ? '<span class="text-amber-400">not yet</span>' : '<span class="text-slate-500">—</span>');
       return `<div class="overflow-x-auto"><table class="w-full text-sm">
         <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
-          <th class="py-2 pr-3">Team</th><th class="py-2 pr-3">${y} dues</th><th class="py-2 pr-3">${y + 1} dues (due Feb ${y})</th><th class="py-2 pr-3">Paid further ahead</th>
+          <th class="py-2 pr-3">Team</th><th class="py-2 pr-3">${y} dues</th><th class="py-2 pr-3">${y + 1} dues (due Feb ${y})</th><th class="py-2 pr-3">${y === cur() && S.ledger.collecting ? `${S.ledger.collecting.season} dues (due ${S.ledger.collecting.due.slice(5).replace('-', '/')}/${S.ledger.collecting.due.slice(2, 4)})` : 'Paid further ahead'}</th>
           <th class="py-2 pr-3 text-right">Awards</th><th class="py-2 pr-3 text-right">Won</th><th class="py-2 text-right">Net for ${y}</th></tr></thead>
         <tbody class="divide-y divide-slate-800/70">${rows.map(r => `<tr>
           <td class="py-2 pr-3"><div class="font-bold text-slate-100">${esc(teamName(r.f, y))}</div><div class="text-[11px] text-slate-500">${esc(ownerName(r.f, y))} · ${r.f}</div></td>
           <td class="py-2 pr-3 num">${dueCell(r.thisY)}</td>
           <td class="py-2 pr-3 num">${nextCell(r)}</td>
-          <td class="py-2 pr-3 num">${r.later.length ? `<span class="text-violet-400">${r.later.map(e => `${e.season}: ${money(e.amount)}`).join(', ')}</span>` : '<span class="text-slate-500">—</span>'}</td>
+          <td class="py-2 pr-3 num">${r.collecting ? (r.collecting.length ? dueCell(r.collecting) : '<span class="text-amber-400">not yet</span>') : r.later.length ? `<span class="text-violet-400">${r.later.map(e => `${e.season}: ${money(e.amount)}`).join(', ')}</span>` : '<span class="text-slate-500">—</span>'}</td>
           <td class="py-2 pr-3 text-right num text-slate-300" title="${esc(r.won.map(a => a.award).join('\n'))}">${r.won.length || ''}</td>
           <td class="py-2 pr-3 text-right num font-bold text-amber-400">${r.wonAmt ? money(r.wonAmt, true) : ''}</td>
           <td class="py-2 text-right num font-bold ${r.net >= 0 ? 'text-emerald-400' : 'text-slate-400'}">${money(r.net, true)}</td></tr>`).join('')}
@@ -444,6 +478,7 @@
         S.year = q && q >= 2021 && q <= l.current_season ? q : l.current_season;
         document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderTab(); });
         renderStatus();
+        renderCollecting();
         renderPicks();
         render();
       } catch (err) {
