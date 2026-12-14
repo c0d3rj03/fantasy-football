@@ -25,6 +25,7 @@ on:
       - PBR Daily Token Tracker
       - PBR Tuesday Commish Automation
       - BaD Owner Pulse
+      - BaD Ledger Entry
     types: [completed]
 
 permissions:

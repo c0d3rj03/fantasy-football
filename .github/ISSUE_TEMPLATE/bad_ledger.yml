@@ -1,0 +1,72 @@
+name: BaD ledger entry
+description: Log a BaD dues payment, prize, payout, MFL fee or savings balance. The ledger page updates in a minute or two.
+title: "BaD ledger: "
+labels: ["bad-ledger"]
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: What happened
+      options:
+        - Dues payment received
+        - Prize won
+        - Prize paid out
+        - MFL fee paid
+        - Charge dues to every team (season start)
+        - Savings balance
+        - Commish gift to the pool
+    validations:
+      required: true
+  - type: dropdown
+    id: team
+    attributes:
+      label: Team
+      description: Leave blank for MFL fee, charge dues, savings balance or gift.
+      options:
+        - "(none)"
+        - "0001 Walla Walla Winos (Joe)"
+        - "0002 Key West Bartenders (Rick)"
+        - "0003 The FFootball Team (Steven)"
+        - "0004 Jimmie's Jam Squad (Jim)"
+        - "0005 Door Matts (Matt P.)"
+        - "0006 RockyTop RuffRyders (TJ)"
+        - "0007 Global Camdemic (Matthew H.)"
+        - "0008 Joey B & the Mahomies (Stu)"
+        - "0009 Damn Patriots (Kevin)"
+        - "0010 CrackBack Dynasty (Sushil)"
+  - type: input
+    id: amount
+    attributes:
+      label: Amount
+      description: "Plain number, e.g. 110. Dues payment defaults to that season's dues."
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: "e.g. 2/10/2027. Blank = today."
+  - type: dropdown
+    id: how
+    attributes:
+      label: How
+      options:
+        - n/a
+        - Venmo
+        - Zelle
+        - PayPal
+        - Bank transfer
+        - Cash
+  - type: input
+    id: season
+    attributes:
+      label: Season
+      description: "Optional. Dues payment: the oldest season the team owes (or next season). Prize: the season it was won. Charge dues: next year."
+  - type: input
+    id: prize
+    attributes:
+      label: Prize
+      description: "Prize won only, e.g. League Season Champion, League Season Runner-Up, Consecutive Playoff Award (3 yrs), Dynasty Pot Award"
+  - type: input
+    id: note
+    attributes:
+      label: Note
+      description: Optional.

@@ -1,0 +1,71 @@
+name: BaD Ledger Entry
+
+# Reads a "BaD ledger entry" issue (.github/ISSUE_TEMPLATE/bad_ledger.yml), adds it to bad/ledger.json
+# with bad/ledger_issue.js, commits, comments the result and closes the issue. Only issues opened or
+# edited by the repo owner (the commissioner) are read. If the form can't be read, it comments why,
+# leaves the issue open and changes nothing; editing the issue runs it again.
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Issue number to (re)process'
+        required: true
+
+concurrency:
+  group: bad-ledger
+  cancel-in-progress: false
+
+jobs:
+  entry:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.labels.*.name, 'bad-ledger') && github.event.issue.state == 'open' &&
+       github.event.issue.user.login == github.repository_owner && github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Read the issue
+        id: issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number || github.event.inputs.issue }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues/$NUM" > /tmp/issue.json
+          echo "num=$NUM" >> "$GITHUB_OUTPUT"
+      - name: Add to the ledger
+        id: add
+        run: |
+          export ISSUE_BODY="$(jq -r .body /tmp/issue.json)"
+          node bad/ledger_issue.js
+      - name: Commit ledger.json
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bad/ledger.json
+          git diff --cached --quiet && exit 0
+          git commit -m "bad ledger: issue #${{ steps.issue.outputs.num }}"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Reply and close
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment "${{ steps.issue.outputs.num }}" --repo "${{ github.repository }}" --body-file ledger_issue_reply.md
+          gh issue close "${{ steps.issue.outputs.num }}" --repo "${{ github.repository }}"
+      - name: Explain the failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f ledger_issue_reply.md ] || echo "The ledger run failed before it could read the form. See the Actions log." > ledger_issue_reply.md
+          gh issue comment "${{ steps.issue.outputs.num }}" --repo "${{ github.repository }}" --body-file ledger_issue_reply.md

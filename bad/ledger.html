@@ -58,8 +58,7 @@
     <section class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
       <div class="p-3 sm:px-5 flex flex-wrap gap-2 border-b border-slate-800" id="tabs">
         <button data-tab="season" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">📅 Season</button>
-        <button data-tab="teams" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">🏟️ Teams (all-time)</button>
-        <button data-tab="tx" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">🧾 Transactions</button>
+        <button data-tab="tx" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">🧾 Money in / out</button>
       </div>
       <div id="panel" class="p-3 sm:p-5"></div>
     </section>
@@ -77,6 +76,8 @@
         <p class="text-xs text-slate-500">Dues: $200 + $6 MFL share in 2021 (2021 and 2022 seasons, less a $40 reset credit), $100 + $4 in 2022, $100 + $8 in 2023 (for 2024). From the 2025 season (charged in 2024) dues are a flat $110: the extra $10 a team covers the MFL fee and whatever is left stays in the prize pool. Ledger before 2021 (the 2019-2020 owners and $47 fees) is left out.</p>
       </div>
     </details>
+
+    <p class="text-center text-xs text-slate-500"><a class="underline decoration-dotted hover:text-slate-300" href="https://github.com/c0d3rj03/fantasy-football/issues/new?template=bad_ledger.yml" target="_blank" rel="noopener">✏️ Commish: log a payment, prize or payout</a></p>
   </main>
 
   <script>
@@ -90,7 +91,9 @@
     const teamName = (fid, year) => fid ? pickAt(S.ledger.teams[fid].names, year) : 'League';
     const ownerName = (fid, year) => { if (!fid) return ''; let o; for (const x of S.ledger.teams[fid].owners) if (x.from <= year) o = x.name; return o; };
     const fids = () => Object.keys(S.ledger.teams).sort();
-    const cur = () => S.ledger.current_season;
+    // The season rolls over on March 1 (prizes are paid by January, next season's dues by end of February).
+    const seasonAt = d => { const [y, m] = d.split('-').map(Number); return m >= 3 ? y : y - 1; };
+    const cur = () => Math.max(S.ledger.current_season || 0, seasonAt(new Date().toLocaleDateString('en-CA')));
     const yearOf = e => +e.date.slice(0, 4);
     const TYPE_LABEL = { opening: 'Opening credit', dues: 'Dues charged', mfl_share: 'MFL share charged', payment: 'Payment', award: 'Prize', payout: 'Payout', mfl_fee: 'MFL fee', gift: 'Commish gift', adjustment: 'Adjustment' };
 
@@ -273,7 +276,15 @@
 
     // ---- Tabs
     function seasonTab(y) {
-      const cols = fids().map(f => ({ f, d: duesFor(f, y), won: sum(seasonAwards(y).filter(a => a.fid === f)) }));
+      const cols = fids().map(f => {
+        const won = sum(seasonAwards(y).filter(a => a.fid === f));
+        const outs = S.ledger.entries.filter(e => e.type === 'payout' && e.fid === f && e.season === y);
+        const out = sum(outs, e => -e.amount);
+        return { f, d: duesFor(f, y), won, outs, out, kept: r2(won - out) };
+      });
+      const paidCell = c => !c.won ? '<span class="text-slate-600">—</span>'
+        : `${c.out ? `<div class="text-emerald-400 font-bold">${money(c.out, true)}</div><div class="text-[10px] text-slate-500">${esc([...new Set(c.outs.map(e => e.via).filter(Boolean))].join(', '))} ${esc(c.outs[c.outs.length - 1].date)}</div>` : ''}`
+          + (c.kept > 0.004 ? `<div class="text-[11px] ${c.out ? 'text-slate-400' : 'text-violet-400 font-bold'}">${money(c.kept, true)} ${y < cur() || c.out ? "kept toward dues" : "not paid yet"}</div>` : '');
       const cell = 'py-2 px-2 text-right num whitespace-nowrap';
       return `<div class="overflow-x-auto"><table class="w-full text-sm">
         <thead><tr class="text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800"><th class="py-2 pr-3 text-left">${y}</th>
@@ -286,80 +297,44 @@
           <tr><td class="py-2 pr-3 font-bold text-slate-300 whitespace-nowrap">Prizes won</td>
             ${cols.map(c => `<td class="${cell}">${c.won ? `<a href="#prizes" class="prize-link text-amber-400 font-bold underline decoration-dotted">${money(c.won, true)}</a>` : '<span class="text-slate-600">$0</span>'}</td>`).join('')}
             <td class="${cell} font-bold text-amber-400">${money(sum(cols, c => c.won), true)}</td></tr>
+          <tr><td class="py-2 pr-3 font-bold text-slate-300 whitespace-nowrap align-top">Prize paid out</td>
+            ${cols.map(c => `<td class="${cell} align-top">${paidCell(c)}</td>`).join('')}
+            <td class="${cell} font-bold text-emerald-400 align-top">${money(sum(cols, c => c.out), true)}</td></tr>
         </tbody></table></div>
-        <p class="text-xs text-slate-500 mt-3">Dues paid counts prizes kept toward dues. Click a prize amount for the season's prize list.</p>`;
+        <p class="text-xs text-slate-500 mt-3">Dues paid counts prizes kept toward dues. A prize not paid out stays on the team's account and covers its next dues. Click a prize amount for the season's prize list.</p>`;
     }
 
-    function teamsTab() {
-      const bal = balances();
-      const rows = fids().map(f => {
-        const es = S.ledger.entries.filter(e => e.fid === f);
-        const paid = sum(es.filter(e => ['dues', 'mfl_share'].includes(e.type) && e.season <= cur()), e => -e.amount);
-        const aws = es.filter(e => e.type === 'award');
-        const won = sum(aws);
-        const titles = aws.filter(e => e.award === 'League Season Champion').map(e => e.season);
-        const later = sum(es.filter(e => e.type === 'dues' && e.season > cur()), e => -e.amount);
-        return { f, name: teamName(f, cur()), paid, won, count: aws.length, net: r2(won - paid), titles, bal: bal[f], later };
-      });
-      const k = S.sort.key, d = S.sort.dir;
-      rows.sort((a, b) => (typeof a[k] === 'string' ? a[k].localeCompare(b[k]) : (Array.isArray(a[k]) ? a[k].length - b[k].length : a[k] - b[k])) * d);
-      const th = (key, label, right) => `<th data-key="${key}" class="sortable py-2 pr-3 ${right ? 'text-right' : ''}">${label}${S.sort.key === key ? (S.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
-      return `<div class="overflow-x-auto"><table class="w-full text-sm">
-        <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
-          ${th('name', 'Team')}${th('paid', `Dues 2021-${cur()}`, 1)}${th('count', 'Prizes', 1)}${th('won', 'Won', 1)}${th('net', 'Net', 1)}${th('titles', 'Titles', 1)}${th('later', `Dues ${cur() + 1}+`, 1)}${th('bal', 'Account now', 1)}</tr></thead>
-        <tbody class="divide-y divide-slate-800/70">${rows.map(r => `<tr>
-          <td class="py-2 pr-3"><div class="font-bold text-slate-100">${esc(r.name)}</div><div class="text-[11px] text-slate-500">${S.ledger.teams[r.f].owners.map(o => esc(o.name) + (o.from > 2021 ? ` (${o.from}+)` : '')).join(' → ')} · ${r.f}</div></td>
-          <td class="py-2 pr-3 text-right num text-sky-400">${money(r.paid, true)}</td>
-          <td class="py-2 pr-3 text-right num text-slate-300">${r.count}</td>
-          <td class="py-2 pr-3 text-right num font-bold text-amber-400">${money(r.won, true)}</td>
-          <td class="py-2 pr-3 text-right num font-bold ${r.net >= 0 ? 'text-emerald-400' : 'text-slate-400'}">${money(r.net, true)}</td>
-          <td class="py-2 pr-3 text-right">${r.titles.map(t => `<span title="${t}">🏆</span>`).join('') || '<span class="text-slate-600">—</span>'}</td>
-          <td class="py-2 pr-3 text-right num text-violet-400">${r.later ? money(r.later) : '<span class="text-slate-600">—</span>'}</td>
-          <td class="py-2 text-right num ${Math.abs(r.bal) < 0.005 ? 'text-slate-500' : r.bal > 0 ? 'text-sky-400' : 'text-red-400 font-bold'}">${Math.abs(r.bal) < 0.005 ? '$0' : money(r.bal, true)}</td></tr>`).join('')}
-        </tbody>
-        <tfoot><tr class="border-t border-slate-700 font-bold"><td class="py-2 pr-3 text-slate-400">League</td>
-          <td class="py-2 pr-3 text-right num">${money(sum(rows, r => r.paid), true)}</td><td class="py-2 pr-3 text-right num">${sum(rows, r => r.count)}</td>
-          <td class="py-2 pr-3 text-right num">${money(sum(rows, r => r.won), true)}</td><td></td><td></td>
-          <td class="py-2 pr-3 text-right num">${money(sum(rows, r => r.later))}</td><td class="py-2 text-right num">${money(sum(rows, r => r.bal), true)}</td></tr></tfoot>
-        </table></div>
-        <p class="text-xs text-slate-500 mt-3">All seasons since the 2021 reset, by franchise (a franchise keeps its history when its owner changes). Dues include MFL shares. Account now: + means paid ahead or owed by the league, − means owes. Click a column to sort.</p>`;
-    }
-
+    // Money in and out of savings only (charges and prizes are in the season statement above).
     function txTab(y) {
       const f = S.txFilter;
-      const list = S.ledger.entries.filter(e => (yearOf(e) === y || e.season === y) && (!f.team || e.fid === f.team) && (!f.type || e.type === f.type));
-      const types = [...new Set(S.ledger.entries.map(e => e.type))];
-      const sel = (id, opts, v) => `<select id="${id}" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-sm text-slate-200">${opts.map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-      const amt = (v, pos, neg) => v ? `<span class="${v >= 0 ? pos : neg}">${money(v, true)}</span>` : '<span class="text-slate-700">·</span>';
+      const list = S.ledger.entries.filter(e => cashOf(e) && yearOf(e) === y && (!f.team || e.fid === f.team));
+      const what = e => ({ payment: `${e.season} dues`, payout: `${e.season} prize payout`, mfl_fee: `MFL fee (${e.season})`, gift: 'Commish gift to the pool', opening: 'Reset credit (already held)' }[e.type] || TYPE_LABEL[e.type]);
+      const tin = sum(list.filter(e => cashOf(e) > 0), cashOf), tout = sum(list.filter(e => cashOf(e) < 0), cashOf);
       return `<div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
-          ${sel('f-team', [['', 'All teams'], ...fids().map(x => [x, teamName(x, y)])], f.team)}
-          ${sel('f-type', [['', 'All types'], ...types.map(t => [t, TYPE_LABEL[t] || t])], f.type)}
-          <span class="text-xs text-slate-500">Rows dated ${y} or for the ${y} season.</span></div>
-        <div class="overflow-x-auto"><table class="w-full text-sm">
+          <select id="f-team" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-sm text-slate-200">${[['', 'All teams'], ...fids().map(x => [x, teamName(x, y)])].map(([k, l]) => `<option value="${k}" ${k === f.team ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+          <span class="text-xs text-slate-500">Money that went into or out of savings during ${y}.</span></div>
+        ${list.length ? `<div class="overflow-x-auto"><table class="w-full text-sm">
         <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
-          <th class="py-2 pr-3">Date</th><th class="py-2 pr-3">For season</th><th class="py-2 pr-3">Type</th><th class="py-2 pr-3">Team</th>
-          <th class="py-2 pr-3 text-right" title="Effect on the team's account">Team account</th><th class="py-2 pr-3 text-right" title="Money in or out of savings">Savings</th><th class="py-2">Detail</th></tr></thead>
+          <th class="py-2 pr-3">Date</th><th class="py-2 pr-3">Who</th><th class="py-2 pr-3">What</th><th class="py-2 pr-3 text-right">Amount</th><th class="py-2">How</th></tr></thead>
         <tbody class="divide-y divide-slate-800/70">${list.map(e => `<tr>
           <td class="py-1.5 pr-3 num text-slate-300 whitespace-nowrap">${e.date}</td>
-          <td class="py-1.5 pr-3 num ${e.season > y ? 'text-violet-400' : 'text-slate-400'}">${e.season || '—'}</td>
-          <td class="py-1.5 pr-3 text-slate-300">${TYPE_LABEL[e.type] || e.type}</td>
-          <td class="py-1.5 pr-3 text-slate-100">${e.fid ? esc(teamName(e.fid, e.season || yearOf(e))) : '<span class="text-slate-500">League</span>'}</td>
-          <td class="py-1.5 pr-3 text-right num font-bold">${amt(acctOf(e), 'text-sky-400', 'text-red-400')}</td>
-          <td class="py-1.5 pr-3 text-right num font-bold">${amt(cashOf(e), 'text-emerald-400', 'text-red-400')}</td>
-          <td class="py-1.5 text-xs text-slate-400">${esc(e.award || '')}${e.award && e.note ? ' · ' : ''}${esc(e.note || '')}${e.via ? ` · via ${esc(e.via)}` : ''}</td></tr>`).join('')}
+          <td class="py-1.5 pr-3 text-slate-100">${e.fid ? esc(teamName(e.fid, e.season || yearOf(e))) : '<span class="text-slate-400">League</span>'}</td>
+          <td class="py-1.5 pr-3 text-slate-300">${esc(what(e))}</td>
+          <td class="py-1.5 pr-3 text-right num font-bold ${cashOf(e) >= 0 ? 'text-emerald-400' : 'text-red-400'}">${cashOf(e) > 0 ? '+' : ''}${money(cashOf(e), true)}</td>
+          <td class="py-1.5 text-xs text-slate-400">${esc(e.via || '')}</td></tr>`).join('')}
         </tbody>
-        <tfoot><tr class="border-t border-slate-700 font-bold"><td colspan="4" class="py-2 text-slate-400">${list.length} rows</td>
-          <td class="py-2 pr-3 text-right num">${money(sum(list, acctOf), true)}</td><td class="py-2 pr-3 text-right num">${money(sum(list, cashOf), true)}</td><td></td></tr></tfoot></table></div>`;
+        <tfoot><tr class="border-t border-slate-700 font-bold"><td colspan="3" class="py-2 text-slate-400">In ${money(tin, true)} · Out ${money(tout, true)}</td>
+          <td class="py-2 pr-3 text-right num">${money(r2(tin + tout), true)}</td><td></td></tr></tfoot></table></div>` : `<p class="text-sm text-slate-400">No money in or out during ${y}.</p>`}`;
     }
 
     function renderTab() {
       document.querySelectorAll('#tabs button').forEach(b => b.className = 'px-3 py-1.5 text-sm font-bold rounded-lg ' + (b.dataset.tab === S.tab ? 'tab-on' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'));
       const panel = document.getElementById('panel');
-      panel.innerHTML = S.tab === 'season' ? seasonTab(S.year) : S.tab === 'teams' ? teamsTab() : txTab(S.year);
+      panel.innerHTML = S.tab === 'season' ? seasonTab(S.year) : txTab(S.year);
       panel.querySelectorAll('th.sortable').forEach(th => th.onclick = () => {
         const k = th.dataset.key; S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : (k === 'name' ? 1 : -1) }; renderTab();
       });
-      const ft = document.getElementById('f-team'), fy = document.getElementById('f-type');
+      const ft = document.getElementById('f-team'), fy = null;
       if (ft) ft.onchange = () => { S.txFilter.team = ft.value; renderTab(); };
       if (fy) fy.onchange = () => { S.txFilter.type = fy.value; renderTab(); };
       panel.querySelectorAll('.prize-link').forEach(a => a.onclick = ev => { ev.preventDefault(); const d = document.getElementById('prizes'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); });

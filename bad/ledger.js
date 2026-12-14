@@ -39,7 +39,7 @@ function args(argv) {
 }
 
 export function summarize(l) {
-  const cur = l.current_season;
+  const cur = currentSeason(l);
   const cash = r2(l.entries.reduce((a, e) => a + cashOf(e), 0));
   const pools = {};
   let carry = 0;
@@ -57,11 +57,57 @@ export function summarize(l) {
   return { cash, pools, future, bal, balSum, parts, ok: Math.abs(parts - cash) < 0.005 };
 }
 
-function check(l) {
+// Season "now": the season rolls over on March 1 (prizes are paid by January, next dues by end of February).
+export function seasonAt(date) {
+  const [y, m] = date.split('-').map(Number);
+  return m >= 3 ? y : y - 1;
+}
+
+export function currentSeason(l, today = new Date().toISOString().slice(0, 10)) {
+  return Math.max(l.current_season || 0, seasonAt(today));
+}
+
+// Adds one entry (a = { date, type, fid?, amount, season?, via?, award?, note? }). Returns the entry.
+export function addEntry(l, a) {
+  for (const k of ['date', 'type', 'amount']) if (a[k] === undefined || a[k] === '') throw new Error(`${k} required`);
+  if (!TYPES.includes(a.type)) throw new Error('type must be one of ' + TYPES.join(', '));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date)) throw new Error('date must be YYYY-MM-DD');
+  const fid = a.fid ? String(a.fid).padStart(4, '0') : undefined;
+  if (!['mfl_fee', 'gift'].includes(a.type) && !fid) throw new Error('a team is required for ' + a.type);
+  if (fid && !l.teams[fid]) throw new Error('unknown team ' + fid);
+  let amount = r2(+a.amount);
+  if (!Number.isFinite(amount) || amount === 0) throw new Error('amount must be a number');
+  // Accept a plain amount and apply the type's sign (adjustment keeps the sign given).
+  if (SIGN[a.type]) amount = SIGN[a.type] * Math.abs(amount);
+  const e = { date: a.date, season: +(a.season || seasonAt(a.date)), type: a.type };
+  if (fid) e.fid = fid;
+  e.amount = amount;
+  if (a.via) e.via = a.via;
+  if (a.award) e.award = a.award;
+  if (a.note) e.note = a.note;
+  l.entries.push(e);
+  l.entries.sort((x, y) => x.date.localeCompare(y.date));
+  return e;
+}
+
+// Charges every team that season's dues once. Returns the entries added.
+export function chargeDues(l, season, date, amt) {
+  const amount = +(amt || l.dues[season] || l.dues[Object.keys(l.dues).sort().pop()]);
+  const have = new Set(l.entries.filter(e => e.type === 'dues' && e.season === season).map(e => e.fid));
+  const add = Object.keys(l.teams).filter(f => !have.has(f)).map(f => ({ date, season, type: 'dues', fid: f, amount: -amount, note: `${season} dues` }));
+  l.entries.push(...add);
+  l.entries.sort((x, y) => x.date.localeCompare(y.date));
+  l.dues[season] = amount;
+  return add;
+}
+
+export { load, save };
+
+export function check(l) {
   const s = summarize(l);
   console.log('Season pools (end):', Object.entries(s.pools).map(([y, v]) => `${y} ${money(v)}`).join(' | '));
   console.log(`League balance (in savings): ${money(s.cash)}`);
-  console.log(`  = pool ${money(s.pools[l.current_season])} + later dues ${money(s.future)} + team balances ${money(s.balSum)} = ${money(s.parts)} ${s.ok ? 'OK' : 'MISMATCH'}`);
+  console.log(`  = pool ${money(s.pools[currentSeason(l)])} + later dues ${money(s.future)} + team balances ${money(s.balSum)} = ${money(s.parts)} ${s.ok ? 'OK' : 'MISMATCH'}`);
   for (const [f, v] of Object.entries(s.bal)) if (Math.abs(v) >= 0.005) console.log(`  ${f} ${v < 0 ? 'owes' : 'ahead'} ${money(Math.abs(v))}`);
   const sv = l.savings || {};
   let short = false;
@@ -71,14 +117,14 @@ function check(l) {
     short = d < 0;
     console.log(`Savings ${money(sv.balance)} (${sv.checked || 'no date'}): ${short ? 'SHORT ' + money(-d) : 'covered, extra ' + money(d)}`);
   }
-  if (!s.ok || short) process.exit(1);
+  return { ...s, short };
 }
 
 function main() {
   const a = args(process.argv.slice(2));
   const cmd = a._[0] || 'check';
   const l = load();
-  if (cmd === 'check') return check(l);
+  if (cmd === 'check') { const r = check(l); if (!r.ok || r.short) process.exit(1); return; }
   if (cmd === 'balance') {
     if (a.amount === undefined) throw new Error('--amount required');
     l.savings = { ...(l.savings || {}), balance: r2(+a.amount), checked: a.checked || new Date().toISOString().slice(0, 10) };
@@ -86,39 +132,17 @@ function main() {
     return check(l);
   }
   if (cmd === 'add') {
-    for (const k of ['date', 'type', 'amount']) if (a[k] === undefined) throw new Error(`--${k} required`);
-    if (!TYPES.includes(a.type)) throw new Error('type must be one of ' + TYPES.join(', '));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date)) throw new Error('--date must be YYYY-MM-DD');
-    const fid = a.fid ? String(a.fid).padStart(4, '0') : undefined;
-    if (!['mfl_fee', 'gift'].includes(a.type) && !fid) throw new Error('--fid required for team rows');
-    if (fid && !l.teams[fid]) throw new Error('unknown fid ' + fid);
-    let amount = r2(+a.amount);
-    // Accept a plain amount and apply the type's sign (adjustment keeps the sign given).
-    if (SIGN[a.type]) amount = SIGN[a.type] * Math.abs(amount);
-    const e = { date: a.date, season: +(a.season || a.date.slice(0, 4)), type: a.type };
-    if (fid) e.fid = fid;
-    e.amount = amount;
-    if (a.via) e.via = a.via;
-    if (a.award) e.award = a.award;
-    if (a.note) e.note = a.note;
-    l.entries.push(e);
-    l.entries.sort((x, y) => x.date.localeCompare(y.date));
+    const e = addEntry(l, a);
     save(l);
     console.log('Added', JSON.stringify(e));
     return check(l);
   }
   if (cmd === 'charge-dues') {
     if (!a.season || !a.date) throw new Error('--season and --date required');
-    const season = +a.season;
-    const amount = +(a.amount || l.dues[season] || l.dues[Object.keys(l.dues).sort().pop()]);
-    const have = new Set(l.entries.filter(e => e.type === 'dues' && e.season === season).map(e => e.fid));
-    const add = Object.keys(l.teams).filter(f => !have.has(f)).map(f => ({ date: a.date, season, type: 'dues', fid: f, amount: -amount, note: `${season} dues` }));
-    console.log(`${add.length} teams to charge ${money(amount)} for ${season}${have.size ? ` (${have.size} already charged)` : ''}.`);
-    if (!a.apply) return console.log('Dry run. Add --apply to write.');
-    l.entries.push(...add);
-    l.entries.sort((x, y) => x.date.localeCompare(y.date));
-    l.dues[season] = amount;
+    if (!a.apply) return console.log(`Dry run: would charge every team not yet charged for ${a.season}. Add --apply to write.`);
+    const add = chargeDues(l, +a.season, a.date, a.amount);
     save(l);
+    console.log(`Charged ${add.length} teams for ${a.season}.`);
     return check(l);
   }
   throw new Error('unknown command ' + cmd);
