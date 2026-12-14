@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T10:15:17.857Z",
+  "updated": "2026-12-14T10:15:35.659Z",
   "season": "2026",
   "through_week": 13,
   "rules": {
@@ -1094,7 +1094,7 @@
       "out_after": null,
       "last_pickup": 1793912474,
       "last_trade": 1793112959,
-      "last_move": 1796579734,
+      "last_move": 1797180230,
       "weeks": [
         {
           "week": 1,
@@ -1429,7 +1429,7 @@
       "out_after": null,
       "last_pickup": 1796227200,
       "last_trade": 1795036903,
-      "last_move": 1796517066,
+      "last_move": 1797169525,
       "weeks": [
         {
           "week": 1,
@@ -2147,38 +2147,9 @@
   ],
   "watch": {
     "week": 14,
-    "checked": "2026-12-13T10:15:17.856Z",
+    "checked": "2026-12-14T10:15:35.659Z",
     "injuries_checked": true,
-    "items": [
-      {
-        "id": "0006",
-        "name": "Ted Lasso",
-        "flags": [
-          {
-            "kind": "bye",
-            "player": "Tyler Allgeier (RB, ARI)",
-            "label": "on bye"
-          },
-          {
-            "kind": "bye",
-            "player": "Javonte Williams (RB, DAL)",
-            "label": "on bye"
-          }
-        ]
-      },
-      {
-        "id": "0008",
-        "name": "The Two Tones",
-        "flags": [
-          {
-            "kind": "inactive",
-            "player": "Ollie Gordon II (RB, MIA)",
-            "label": "Doubtful",
-            "kickoff": 1797184800
-          }
-        ]
-      }
-    ],
+    "items": [],
     "posted_on": null
   },
   "injury_cache": {
