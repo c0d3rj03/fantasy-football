@@ -1,0 +1,3330 @@
+{
+ "version": 1,
+ "description": "PBR league money ledger. Every LeagueSafe cash movement, tagged with the LeagueSafe league that holds it (ls_year) and the season it funds (season). Amounts are signed from the pot's side: + in, - out.",
+ "current_season": 2026,
+ "dues": {
+  "2021": 100,
+  "2022": 100,
+  "2023": 100,
+  "2024": 100,
+  "2025": 110,
+  "2026": 110,
+  "2027": 110,
+  "2028": 110
+ },
+ "leaguesafe_checked": "2026-12-14",
+ "leaguesafe": {
+  "2021": {
+   "id": 3971105,
+   "balance": 0,
+   "payouts": {
+    "0011": 10,
+    "0001": 20,
+    "0009": 20,
+    "0005": 40,
+    "0004": 90,
+    "0012": 90,
+    "0007": 110,
+    "0003": 130,
+    "0008": 330
+   }
+  },
+  "2022": {
+   "id": 4017450,
+   "balance": 0,
+   "payouts": {
+    "0009": 10,
+    "0010": 20,
+    "0012": 20,
+    "0002": 20,
+    "0007": 50,
+    "0005": 60,
+    "0011": 130,
+    "0003": 280,
+    "0008": 290
+   }
+  },
+  "2023": {
+   "id": 4090916,
+   "balance": 0,
+   "payouts": {
+    "0005": 10,
+    "0010": 30,
+    "0004": 30,
+    "0012": 40,
+    "0011": 60,
+    "0009": 220,
+    "0003": 1504.15
+   }
+  },
+  "2024": {
+   "id": 4156200,
+   "balance": 0,
+   "payouts": {
+    "0008": 30,
+    "0009": 30,
+    "0010": 50,
+    "0005": 50,
+    "0001": 130,
+    "0003": 160,
+    "0011": 190,
+    "0002": 280
+   }
+  },
+  "2025": {
+   "id": 4280360,
+   "balance": 0,
+   "payouts": {
+    "0011": 10,
+    "0010": 20,
+    "0006": 60,
+    "0009": 70,
+    "0001": 90,
+    "0005": 110,
+    "0002": 250,
+    "0003": 907
+   }
+  },
+  "2026": {
+   "id": 4387103,
+   "balance": 2547.08,
+   "payouts": {}
+  },
+  "2027": {
+   "id": 4487428,
+   "balance": 110,
+   "payouts": {}
+  }
+ },
+ "teams": {
+  "0001": {
+   "names": {
+    "2021": "Orcan Terror"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Joe"
+    }
+   ]
+  },
+  "0002": {
+   "names": {
+    "2021": "BattleBots"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Jim"
+    }
+   ]
+  },
+  "0003": {
+   "names": {
+    "2021": "Shankly's Ghost"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Steven"
+    }
+   ]
+  },
+  "0004": {
+   "names": {
+    "2021": "Taco Flavored Kisses",
+    "2023": "Hamsterdam"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Rusty"
+    },
+    {
+     "from": 2023,
+     "name": "Amar"
+    }
+   ]
+  },
+  "0005": {
+   "names": {
+    "2021": "Peaky Fookin Blinders"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Kushan"
+    }
+   ]
+  },
+  "0006": {
+   "names": {
+    "2021": "Ted Lasso"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Ali"
+    }
+   ]
+  },
+  "0007": {
+   "names": {
+    "2021": "Norsemen"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Stu"
+    }
+   ]
+  },
+  "0008": {
+   "names": {
+    "2021": "The Two Tones"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "TJ"
+    }
+   ]
+  },
+  "0009": {
+   "names": {
+    "2021": "Pocket Dogs",
+    "2023": "Springfield Isotopes"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Alex"
+    },
+    {
+     "from": 2023,
+     "name": "Lee"
+    }
+   ]
+  },
+  "0010": {
+   "names": {
+    "2021": "The Meaty Ogres"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Seth"
+    }
+   ]
+  },
+  "0011": {
+   "names": {
+    "2021": "The Wild Cards"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Josh"
+    }
+   ]
+  },
+  "0012": {
+   "names": {
+    "2021": "The Golden God",
+    "2022": "2 Roops, 1 Silva"
+   },
+   "owners": [
+    {
+     "from": 2021,
+     "name": "Jayson"
+    },
+    {
+     "from": 2022,
+     "name": "Kevin"
+    }
+   ]
+  }
+ },
+ "entries": [
+  {
+   "date": "2021-04-03",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0001",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-03",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0001",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-03",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0001",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-03",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_fee",
+   "fid": null,
+   "amount": -49.95,
+   "via": "LeagueSafe",
+   "note": "MFL hosting"
+  },
+  {
+   "date": "2021-04-04",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0007",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-04",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0007",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-04",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0007",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-06",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-06",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-06",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0009",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-09",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0011",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-09",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0011",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-09",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0011",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-09",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0005",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-09",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0005",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-09",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0005",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-12",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-12",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-12",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0010",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-13",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-13",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-13",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0012",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-17",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-17",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-17",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0002",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-17",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0004",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-17",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0004",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-17",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0004",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-18",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0006",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-18",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0006",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-18",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0006",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-19",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0008",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-19",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0008",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-19",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0008",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2021-04-26",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "dues",
+   "fid": "0003",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2021 dues"
+  },
+  {
+   "date": "2021-04-26",
+   "ls_year": 2021,
+   "season": 2022,
+   "type": "dues",
+   "fid": "0003",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$205 payment: 2022 dues"
+  },
+  {
+   "date": "2021-04-26",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "mfl_share",
+   "fid": "0003",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$205 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0012",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W1 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0007",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W2 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0008",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W3 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0009",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W4 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Upper Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0004",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Middle Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Lower Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0008",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W5 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0012",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W6 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W7 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0004",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W8 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0004",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Upper Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Middle Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Lower Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0004",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W9 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0009",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W10 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0012",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W11 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0007",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W12 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0007",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Upper Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0012",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Middle Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0001",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Lower Division Winner"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0012",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0008",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Regular Season League High Scorer"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0007",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0004",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0012",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0007",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0008",
+   "amount": -200,
+   "via": "LeagueSafe",
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2022-01-11",
+   "ls_year": 2021,
+   "season": 2021,
+   "type": "award",
+   "fid": "0003",
+   "amount": -100,
+   "via": "LeagueSafe",
+   "award": "Token Pool Free Fees Award"
+  },
+  {
+   "date": "2022-01-24",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-01-24",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0010",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-01-25",
+   "ls_year": 2021,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": -1570.05,
+   "via": "LeagueSafe",
+   "note": "Rolled over to LeagueSafe 2022"
+  },
+  {
+   "date": "2022-01-25",
+   "ls_year": 2022,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": 1570.05,
+   "via": "LeagueSafe",
+   "note": "Rolled over from LeagueSafe 2021"
+  },
+  {
+   "date": "2022-01-27",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-01-27",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0002",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-01-27",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0007",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-01-27",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0007",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-01-27",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0003",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-01-27",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0003",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-01-31",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0004",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-01-31",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0004",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-02-01",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0001",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-02-01",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0001",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-02-03",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0006",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-02-03",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0006",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-02-07",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0011",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-02-07",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0011",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-02-11",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0005",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-02-11",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0005",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-02-20",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues; Joe paid on owner's behalf"
+  },
+  {
+   "date": "2022-02-20",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0009",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-02-20",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0008",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues; Joe paid on owner's behalf"
+  },
+  {
+   "date": "2022-02-20",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0008",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-03-07",
+   "ls_year": 2022,
+   "season": 2023,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$105 payment: 2023 dues"
+  },
+  {
+   "date": "2022-03-07",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_share",
+   "fid": "0012",
+   "amount": 5,
+   "via": "LeagueSafe",
+   "note": "$105 payment: MFL hosting share"
+  },
+  {
+   "date": "2022-04-21",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "mfl_fee",
+   "fid": null,
+   "amount": -69.95,
+   "via": "LeagueSafe",
+   "note": "MFL hosting"
+  },
+  {
+   "date": "2022-05-16",
+   "ls_year": 2022,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0011",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "Prepaid 2024 dues"
+  },
+  {
+   "date": "2022-08-27",
+   "ls_year": 2022,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "Prepaid 2024 dues"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W1 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0009",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W2 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W3 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W4 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Upper Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Middle Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Lower Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0007",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W5 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0005",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W6 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0005",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W7 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W8 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Upper Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Middle Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0010",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Lower Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W9 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W10 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0002",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W11 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0002",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W12 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Upper Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Middle Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0012",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Lower Division Winner"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Regular Season League High Scorer"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0007",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0003",
+   "amount": -200,
+   "via": "LeagueSafe",
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0011",
+   "amount": -100,
+   "via": "LeagueSafe",
+   "award": "Token Pool Free Fees Award"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2023-01-18",
+   "ls_year": 2022,
+   "season": 2022,
+   "type": "award",
+   "fid": "0007",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0008",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0008",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0004",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0004",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0002",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0006",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0006",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0003",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0003",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0005",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0005",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0001",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0001",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-02-16",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "Joe paid on owner's behalf (owner paid Joe by Venmo 2022-08-29)"
+  },
+  {
+   "date": "2023-02-17",
+   "ls_year": 2022,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": -2080.1,
+   "via": "LeagueSafe",
+   "note": "Rolled over to LeagueSafe 2023"
+  },
+  {
+   "date": "2023-02-17",
+   "ls_year": 2023,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": 2080.1,
+   "via": "LeagueSafe",
+   "note": "Rolled over from LeagueSafe 2022"
+  },
+  {
+   "date": "2023-02-20",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0010",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "MFL hosting share"
+  },
+  {
+   "date": "2023-02-23",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0007",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-02-23",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0007",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-03-02",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0012",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "MFL hosting share"
+  },
+  {
+   "date": "2023-03-03",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0011",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "MFL hosting share"
+  },
+  {
+   "date": "2023-03-07",
+   "ls_year": 2023,
+   "season": 2024,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 100,
+   "via": "LeagueSafe",
+   "note": "$107 payment: 2024 dues"
+  },
+  {
+   "date": "2023-03-07",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_share",
+   "fid": "0009",
+   "amount": 7,
+   "via": "LeagueSafe",
+   "note": "$107 payment: MFL hosting share"
+  },
+  {
+   "date": "2023-05-01",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "mfl_fee",
+   "fid": null,
+   "amount": -69.95,
+   "via": "LeagueSafe",
+   "note": "MFL hosting"
+  },
+  {
+   "date": "2023-09-18",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2023-09-18",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0006",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2023-09-25",
+   "ls_year": 2023,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": -1200,
+   "via": "LeagueSafe",
+   "note": "2024 dues moved to LeagueSafe 2024"
+  },
+  {
+   "date": "2023-09-25",
+   "ls_year": 2024,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": 1200,
+   "via": "LeagueSafe",
+   "note": "2024 dues moved from LeagueSafe 2023"
+  },
+  {
+   "date": "2023-12-21",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0007",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-01-02",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-01-02",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W1 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W2 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W3 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W4 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Upper Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0012",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Middle Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Lower Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W5 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W6 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0010",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W7 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0005",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W8 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Upper Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Middle Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0010",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Lower Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0004",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W9 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W10 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W11 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W12 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Upper Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Middle Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0004",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Lower Division Winner"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Regular Season League High Scorer"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0012",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -200,
+   "via": "LeagueSafe",
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0009",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Token Pool Free Fees Award"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -1070,
+   "via": "LeagueSafe",
+   "award": "Empire Pot Award"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2023,
+   "season": 2023,
+   "type": "award",
+   "fid": "0003",
+   "amount": -14.15,
+   "via": "LeagueSafe",
+   "award": "Empire Pot remainder (pool cents and MFL shares)"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0001",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-01-22",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-01-23",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0003",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-02-04",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0005",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-02-08",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0011",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-02-17",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0004",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2024-03-02",
+   "ls_year": 2024,
+   "season": 2025,
+   "type": "dues",
+   "fid": "0008",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2025 dues"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "mfl_fee",
+   "fid": "0001",
+   "amount": -70,
+   "via": "LeagueSafe",
+   "note": "MFL hosting: Joe paid MFL directly, reimbursed in the 2024 payout"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W1 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0009",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W2 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0008",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W3 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W4 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Upper Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0008",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Middle Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Lower Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0002",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W5 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0005",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W6 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0001",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W7 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0001",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W8 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Upper Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Middle Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0001",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Lower Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0001",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W9 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W10 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0002",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W11 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W12 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Upper Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Middle Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0009",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Lower Division Winner"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Regular Season League High Scorer"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0002",
+   "amount": -200,
+   "via": "LeagueSafe",
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0010",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Token Pool Free Fees Award"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0003",
+   "amount": -40,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2025-01-13",
+   "ls_year": 2024,
+   "season": 2024,
+   "type": "award",
+   "fid": "0011",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2025-02-05",
+   "ls_year": 2024,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": -1600,
+   "via": "LeagueSafe",
+   "note": "Rolled over to LeagueSafe 2025"
+  },
+  {
+   "date": "2025-02-05",
+   "ls_year": 2025,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": 1600,
+   "via": "LeagueSafe",
+   "note": "Rolled over from LeagueSafe 2024"
+  },
+  {
+   "date": "2025-02-05",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-05",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-05",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0001",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-06",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0006",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-06",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-06",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0003",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-06",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-06",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0004",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-10",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0007",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-20",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0005",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-22",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0011",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-02-28",
+   "ls_year": 2025,
+   "season": 2026,
+   "type": "dues",
+   "fid": "0008",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2026 dues"
+  },
+  {
+   "date": "2025-04-13",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "mfl_fee",
+   "fid": null,
+   "amount": -82.81,
+   "via": "LeagueSafe",
+   "note": "MFL hosting"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0011",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W1 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W2 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0006",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W3 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0001",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W4 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Upper Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0001",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Middle Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0006",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 Lower Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q1 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W5 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0001",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W6 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0005",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W7 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0005",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W8 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0001",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Upper Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0006",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Middle Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0010",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 Lower Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q2 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W9 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0005",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W10 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0001",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W11 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0006",
+   "amount": -10,
+   "via": "LeagueSafe",
+   "award": "W12 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Upper Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Middle Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0009",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 Lower Division Winner"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Q3 League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Regular Season League High Scorer"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0003",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0001",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Upper Division Postseason Participant"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "League Season Runner-Up"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0003",
+   "amount": -200,
+   "via": "LeagueSafe",
+   "award": "League Season Champion"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0009",
+   "amount": -50,
+   "via": "LeagueSafe",
+   "award": "Token Pool Free Fees Award"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0003",
+   "amount": -60,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0002",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0005",
+   "amount": -20,
+   "via": "LeagueSafe",
+   "award": "Consecutive Upper Div Postseason Award"
+  },
+  {
+   "date": "2026-01-11",
+   "ls_year": 2025,
+   "season": 2025,
+   "type": "award",
+   "fid": "0003",
+   "amount": -627,
+   "via": "LeagueSafe",
+   "award": "Empire Pot Award"
+  },
+  {
+   "date": "2026-01-13",
+   "ls_year": 2025,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": -1320.19,
+   "via": "LeagueSafe",
+   "note": "Rolled over to LeagueSafe 2026"
+  },
+  {
+   "date": "2026-01-13",
+   "ls_year": 2026,
+   "season": null,
+   "type": "transfer",
+   "fid": null,
+   "amount": 1320.19,
+   "via": "LeagueSafe",
+   "note": "Rolled over from LeagueSafe 2025"
+  },
+  {
+   "date": "2026-02-05",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0009",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-05",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0001",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-05",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0010",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-06",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0004",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-10",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0002",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-14",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0007",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-21",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0005",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-23",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0003",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues; Joe paid on owner's behalf"
+  },
+  {
+   "date": "2026-02-24",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0006",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-02-28",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-03-04",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0008",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-03-04",
+   "ls_year": 2026,
+   "season": 2027,
+   "type": "dues",
+   "fid": "0011",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "2027 dues"
+  },
+  {
+   "date": "2026-04-01",
+   "ls_year": 2026,
+   "season": 2026,
+   "type": "mfl_fee",
+   "fid": null,
+   "amount": -93.11,
+   "via": "LeagueSafe",
+   "note": "MFL hosting"
+  },
+  {
+   "date": "2026-11-08",
+   "ls_year": 2027,
+   "season": 2028,
+   "type": "dues",
+   "fid": "0012",
+   "amount": 110,
+   "via": "LeagueSafe",
+   "note": "Prepaid 2028 dues"
+  }
+ ]
+}

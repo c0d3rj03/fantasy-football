@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>PBR - League Ledger</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../common/theme.js"></script>
+  <script src="ledger_awards.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+    /* Waterfall colors: palette slot 1 (blue, money in) and slot 8 (red, money out); totals neutral. */
+    :root { --wf-in: #338ced; --wf-out: #eb6263; --wf-total: #94a3b8; --wf-line: #475569; --wf-text: #cbd5e1; --wf-gap: #0f172a; }
+    @media (prefers-color-scheme: light) {
+      :root { --wf-in: #257de0; --wf-out: #ec4647; --wf-total: #64748b; --wf-line: #cbd5e1; --wf-text: #334155; --wf-gap: #ffffff; }
+    }
+    .tab-on { background: rgb(var(--c-amber-500)); color: rgb(var(--c-slate-950)); }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: rgb(var(--c-amber-300)); }
+    #tip { pointer-events: none; }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-12">
+
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">📒</span>
+        <div>
+          <h1 class="text-xl font-black tracking-wider text-amber-400">PREMIER BATTLE ROYALE</h1>
+          <p class="text-xs text-slate-400 font-semibold">League Ledger · dues, prize pool and payouts since 2021</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap justify-center gap-2">
+        <a href="index.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🏈</span> Results</a>
+        <a href="postseason.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🪓</span> Postseason</a>
+        <a href="prizes.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>💰</span> Prizes</a>
+        <a href="ledger.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-amber-500 text-slate-950 transition flex items-center gap-1.5 shadow-lg shadow-amber-500/20"><span>📒</span> Ledger</a>
+        <a href="tokens.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🎟️</span> Tokens</a>
+        <a href="pulse.html" class="px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5"><span>🩹</span> Pulse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+
+    <div id="status" class="rounded-xl px-4 py-3 text-sm border border-slate-800 bg-slate-900 text-slate-300">Loading…</div>
+
+    <!-- Year picker -->
+    <section class="flex flex-wrap items-center gap-2">
+      <span class="text-xs uppercase font-bold tracking-wider text-slate-400 mr-1">League year</span>
+      <div id="years" class="flex flex-wrap gap-1.5"></div>
+    </section>
+
+    <!-- KPI tiles -->
+    <section id="tiles" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></section>
+
+    <!-- Pool flow -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+        <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>🌊</span> Prize pool flow <span id="flow-year" class="text-slate-400 font-semibold text-sm"></span></h2>
+        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--wf-total)"></span>Balance</span>
+          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--wf-in)"></span>Money in</span>
+          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--wf-out)"></span>Money out</span>
+        </div>
+      </div>
+      <div class="relative">
+        <svg id="flow" class="w-full" viewBox="0 0 760 260" role="img" aria-label="Prize pool waterfall"></svg>
+        <div id="tip" class="hidden absolute z-10 px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 border border-slate-700 text-slate-100 shadow-lg"></div>
+      </div>
+      <p id="flow-note" class="text-xs text-slate-400 mt-2"></p>
+    </section>
+
+    <!-- Tabs -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
+      <div class="p-3 sm:px-5 flex flex-wrap gap-2 border-b border-slate-800" id="tabs">
+        <button data-tab="season" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">📅 Season</button>
+        <button data-tab="awards" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">🏅 Awards</button>
+        <button data-tab="teams" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">🏟️ Teams (all-time)</button>
+        <button data-tab="tx" class="px-3 py-1.5 text-sm font-bold rounded-lg bg-slate-800 text-slate-300">🧾 Transactions</button>
+      </div>
+      <div id="panel" class="p-3 sm:p-5"></div>
+    </section>
+
+    <details class="group bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
+      <summary class="cursor-pointer select-none p-4 sm:px-5 flex items-center justify-between gap-2">
+        <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>🧮</span> How the money works</h2>
+        <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd"/></svg>
+      </summary>
+      <div class="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 border-t border-slate-800 space-y-3 text-sm text-slate-300 leading-relaxed">
+        <p><b>Dues are paid a year ahead.</b> Dues for season Y are paid in February of Y−1, into that year's LeagueSafe league. So each LeagueSafe league holds two pots: this season's prize pool and next season's dues. When the season's prizes are paid, LeagueSafe rolls what is left into the next year's league.</p>
+        <p><b>Season pool</b> = carryover from last season + this season's dues + MFL hosting shares − the MFL fee − awards. What is left carries over. Dues for later seasons are shown apart as <b>future dues held</b>; a team that pays two years ahead shows there too.</p>
+        <p><b>LeagueSafe check:</b> every LeagueSafe cash movement is one row in the ledger, tagged with the LeagueSafe league that holds it. The rows for each league must add up to the balance LeagueSafe shows, and each team's payouts must match LeagueSafe's payout list. A green check means they do, to the cent.</p>
+        <p><b>This season's awards</b> are worked out from the live results (same rules as the Prizes page) until LeagueSafe pays them out, then they are booked as paid.</p>
+        <p class="text-xs text-slate-500">Dues: $205 in 2021 (2021 + 2022 dues + $5 MFL share), $105 in 2022 and $107 in 2023 (next year's $100 + that year's MFL share), $110 since 2024 with MFL paid from the pot.</p>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    const S = { ledger: null, data: null, year: null, tab: 'season', sort: { key: 'net', dir: -1 }, txFilter: { team: '', type: '' } };
+    const DYNASTY = /Consecutive|Empire/;
+    const money = (n, cents) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+    const r2 = n => Math.round(n * 100) / 100;
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const sum = (list, f = e => e.amount) => r2(list.reduce((a, e) => a + f(e), 0));
+    const pickAt = (obj, year) => { let v; for (const y of Object.keys(obj).sort()) if (+y <= year) v = obj[y]; return v; };
+    const teamName = (fid, year) => fid ? pickAt(S.ledger.teams[fid].names, year) : 'League';
+    const ownerName = (fid, year) => { if (!fid) return ''; let o; for (const x of S.ledger.teams[fid].owners) if (x.from <= year) o = x.name; return o; };
+    const fids = () => Object.keys(S.ledger.teams).sort();
+    const cur = () => S.ledger.current_season;
+    const TYPE_LABEL = { dues: 'Dues', mfl_share: 'MFL share', mfl_fee: 'MFL fee', award: 'Award', transfer: 'LeagueSafe rollover', refund: 'Refund', adjustment: 'Adjustment' };
+
+    // Awards for a season: booked (paid) rows, or for an unpaid season the ones earned so far from data.json.
+    function seasonAwards(y) {
+      const paid = S.ledger.entries.filter(e => e.type === 'award' && e.season === y);
+      if (paid.length || y !== cur() || !S.data) return { list: paid.map(e => ({ award: e.award, fid: e.fid, amount: -e.amount, paid: true })), pending: [], live: false };
+      const r = LedgerAwards.earnedAwards(S.data, S.ledger, y);
+      return { list: r.awards.map(a => ({ ...a, paid: false })), pending: r.pending, live: true };
+    }
+
+    // Season pool, carried forward from 2021.
+    function pools() {
+      const out = {};
+      let carry = 0;
+      const years = [...new Set(S.ledger.entries.map(e => e.season).filter(Boolean))].filter(y => y <= cur()).sort();
+      for (const y of years) {
+        const es = S.ledger.entries.filter(e => e.season === y);
+        const aw = seasonAwards(y);
+        const season = sum(aw.list.filter(a => !DYNASTY.test(a.award)));
+        const dynasty = sum(aw.list.filter(a => DYNASTY.test(a.award)));
+        const p = {
+          year: y, carry: r2(carry),
+          dues: sum(es.filter(e => e.type === 'dues')), shares: sum(es.filter(e => e.type === 'mfl_share')),
+          mfl: sum(es.filter(e => e.type === 'mfl_fee')), other: sum(es.filter(e => ['refund', 'adjustment'].includes(e.type))),
+          season, dynasty, live: aw.live, pending: aw.pending
+        };
+        p.end = r2(p.carry + p.dues + p.shares + p.mfl + p.other - season - dynasty);
+        // Dues for later seasons collected by the end of this league year.
+        const fut = S.ledger.entries.filter(e => e.type === 'dues' && e.season > y && e.ls_year <= y);
+        p.future = sum(fut);
+        p.futureBy = {};
+        for (const e of fut) p.futureBy[e.season] = r2((p.futureBy[e.season] || 0) + e.amount);
+        if (y === cur()) {
+          const later = S.ledger.entries.filter(e => e.type === 'dues' && e.season > y);
+          p.future = sum(later);
+          p.futureBy = {};
+          for (const e of later) p.futureBy[e.season] = r2((p.futureBy[e.season] || 0) + e.amount);
+        }
+        out[y] = p;
+        carry = p.end;
+      }
+      return out;
+    }
+
+    function reconcile() {
+      const res = {};
+      for (const [y, ls] of Object.entries(S.ledger.leaguesafe)) {
+        const es = S.ledger.entries.filter(e => e.ls_year === +y);
+        const bal = sum(es);
+        const paid = {};
+        for (const e of es) if (e.fid && e.amount < 0 && ['award', 'mfl_fee', 'refund'].includes(e.type)) paid[e.fid] = r2((paid[e.fid] || 0) - e.amount);
+        const all = new Set([...Object.keys(paid), ...Object.keys(ls.payouts || {})]);
+        const payOk = [...all].every(f => Math.abs((paid[f] || 0) - ((ls.payouts || {})[f] || 0)) < 0.005);
+        res[y] = { id: ls.id, ledger: bal, leaguesafe: ls.balance, ok: Math.abs(bal - ls.balance) < 0.005 && payOk, payOk };
+      }
+      return res;
+    }
+
+    function renderStatus() {
+      const rec = reconcile();
+      const bad = Object.entries(rec).filter(([, r]) => !r.ok);
+      const el = document.getElementById('status');
+      const now = rec[cur()];
+      el.className = 'rounded-xl px-4 py-3 text-sm border ' + (bad.length ? 'border-red-500/50 bg-red-950/40 text-red-200' : 'border-emerald-600/40 bg-emerald-950/30 text-emerald-200');
+      el.innerHTML = bad.length
+        ? `⚠️ Ledger does not match LeagueSafe for ${bad.map(([y]) => y).join(', ')}. Check the Transactions tab.`
+        : `✅ Matches LeagueSafe to the cent for all ${Object.keys(rec).length} league years (checked ${esc(S.ledger.leaguesafe_checked)}). ` +
+          `LeagueSafe ${cur()} holds <b class="num">${money(now.leaguesafe, true)}</b>` +
+          (rec[cur() + 1] ? `, and the ${cur() + 1} league already holds <b class="num">${money(rec[cur() + 1].leaguesafe, true)}</b> in prepaid dues.` : '.');
+    }
+
+    function renderYears() {
+      const P = pools();
+      document.getElementById('years').innerHTML = Object.keys(P).map(y =>
+        `<button data-year="${y}" class="px-3 py-1.5 text-sm font-bold rounded-lg ${+y === S.year ? 'tab-on' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${y}${+y === cur() ? ' <span class="text-[10px] font-semibold opacity-80">live</span>' : ''}</button>`).join('');
+      document.querySelectorAll('#years button').forEach(b => b.onclick = () => { S.year = +b.dataset.year; render(); });
+    }
+
+    function tile(label, value, sub, tone) {
+      return `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md">
+        <div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">${label}</div>
+        <div class="text-2xl font-black num mt-1 ${tone || 'text-slate-100'}">${value}</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">${sub || ''}</div></div>`;
+    }
+
+    function renderTiles(p) {
+      const live = p.live;
+      const fut = Object.entries(p.futureBy).map(([s, a]) => `${s}: ${money(a)}`).join(' · ');
+      document.getElementById('tiles').innerHTML = [
+        tile('Carryover in', money(p.carry, true), `from ${p.year - 1 < 2021 ? 'no prior season' : p.year - 1}`),
+        tile('Dues for ' + p.year, money(p.dues + p.shares), p.shares ? `incl. ${money(p.shares)} MFL shares` : `paid ${p.year - 1}${p.year === 2021 ? '/2021' : ''}`, 'text-sky-400'),
+        tile('MFL fee', money(-p.mfl, true), 'hosting, paid from the pot', 'text-slate-300'),
+        tile(live ? 'Awards earned so far' : 'Awards paid', money(p.season + p.dynasty), `${money(p.season)} season · ${money(p.dynasty)} dynasty`, 'text-amber-400'),
+        tile(live ? 'Pool left now' : 'Ending pool', money(p.end, true), live ? `${money(sum(p.pending.filter(x => x.amount), x => x.amount))} more prizes still open` : `carried to ${p.year + 1}`, 'text-emerald-400'),
+        tile('Future dues held', money(p.future), fut || 'none', 'text-violet-400')
+      ].join('');
+    }
+
+    function renderFlow(p) {
+      document.getElementById('flow-year').textContent = `· ${p.year}${p.live ? ' (so far)' : ''}`;
+      const steps = [
+        { label: 'Carryover', v: p.carry, total: true },
+        { label: 'Dues', v: p.dues },
+        ...(p.shares ? [{ label: 'MFL shares', v: p.shares }] : []),
+        { label: 'MFL fee', v: p.mfl },
+        ...(p.other ? [{ label: 'Adjustments', v: p.other }] : []),
+        { label: p.live ? 'Season awards (earned)' : 'Season awards', v: -p.season },
+        { label: 'Dynasty awards', v: -p.dynasty },
+        { label: p.live ? 'Pool left' : 'Ending pool', v: p.end, total: true }
+      ];
+      let run = 0;
+      for (const s of steps) {
+        if (s.total) { s.a = 0; s.b = s.v; run = s.v; } else { s.a = run; s.b = run + s.v; run = s.b; }
+      }
+      const W = 760, H = 260, L = 56, R = 8, T = 22, B = 44;
+      const max = Math.max(...steps.map(s => Math.max(s.a, s.b)), 1);
+      const y = v => T + (H - T - B) * (1 - v / max);
+      const bw = (W - L - R) / steps.length;
+      const tickStep = max > 2000 ? 500 : max > 800 ? 250 : 100;
+      let g = '';
+      for (let t = 0; t <= max; t += tickStep) {
+        g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--wf-line)" stroke-width="1" ${t ? 'stroke-dasharray="2 4"' : ''}/>`;
+        g += `<text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10" fill="var(--wf-text)">$${t.toLocaleString()}</text>`;
+      }
+      steps.forEach((s, i) => {
+        const x = L + i * bw + 6, w = bw - 12;
+        const top = y(Math.max(s.a, s.b)), h = Math.max(Math.abs(y(s.a) - y(s.b)), s.v ? 2 : 0);
+        const color = s.total ? 'var(--wf-total)' : s.v >= 0 ? 'var(--wf-in)' : 'var(--wf-out)';
+        const sign = s.total ? '' : s.v >= 0 ? '+' : '';
+        g += `<g class="wf" data-tip="${esc(s.label)}: ${sign}${money(s.v, true)}${s.total ? '' : ` → ${money(s.b, true)}`}">
+          <rect x="${x - 4}" y="${T}" width="${w + 8}" height="${H - T - B}" fill="transparent"/>
+          <rect x="${x}" y="${top}" width="${w}" height="${h}" rx="4" fill="${color}" stroke="var(--wf-gap)" stroke-width="2"/>
+          <text x="${x + w / 2}" y="${top - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--wf-text)">${sign}${money(s.v, s.v % 1 !== 0)}</text>
+          <text x="${x + w / 2}" y="${H - B + 16}" text-anchor="middle" font-size="10.5" fill="var(--wf-text)">${esc(s.label.replace(' (earned)', ''))}</text>
+          ${s.label.includes('(earned)') ? `<text x="${x + w / 2}" y="${H - B + 29}" text-anchor="middle" font-size="9.5" fill="var(--wf-text)" opacity=".7">earned so far</text>` : ''}
+        </g>`;
+        if (i < steps.length - 1) g += `<line x1="${x + w}" x2="${x + bw}" y1="${y(s.b)}" y2="${y(s.b)}" stroke="var(--wf-total)" stroke-width="1" stroke-dasharray="3 3"/>`;
+      });
+      const svg = document.getElementById('flow');
+      svg.innerHTML = g;
+      const tip = document.getElementById('tip');
+      svg.querySelectorAll('.wf').forEach(el => {
+        el.onmousemove = ev => {
+          const box = svg.parentElement.getBoundingClientRect();
+          tip.textContent = el.dataset.tip; tip.classList.remove('hidden');
+          tip.style.left = Math.min(ev.clientX - box.left + 12, box.width - 220) + 'px'; tip.style.top = (ev.clientY - box.top - 34) + 'px';
+        };
+        el.onmouseleave = () => tip.classList.add('hidden');
+      });
+      document.getElementById('flow-note').textContent = p.live
+        ? `Payouts open on LeagueSafe after the season. Still open: ${p.pending.map(x => x.award + (x.amount ? ` (${money(x.amount)})` : '')).join(', ')}.`
+        : `Dues for later seasons (${money(p.future)}) sit in the same LeagueSafe league but are not part of this pool.`;
+    }
+
+    // ---- Tabs
+    function seasonTab(y) {
+      const aw = seasonAwards(y).list;
+      const rows = fids().map(f => {
+        const dues = S.ledger.entries.filter(e => e.fid === f && e.type === 'dues');
+        const thisY = dues.filter(e => e.season === y);
+        const nextY = dues.filter(e => e.season === y + 1);
+        const later = dues.filter(e => e.season > y + 1 && (y === cur() || e.ls_year <= y));
+        const shares = sum(S.ledger.entries.filter(e => e.fid === f && e.type === 'mfl_share' && e.season === y));
+        const won = aw.filter(a => a.fid === f);
+        const wonAmt = sum(won);
+        const paidIn = sum(thisY) + shares;
+        return { f, thisY, nextY, later, won, wonAmt, paidIn, net: r2(wonAmt - paidIn) };
+      }).sort((a, b) => b.wonAmt - a.wonAmt || a.f.localeCompare(b.f));
+      const dueCell = list => list.length ? `<span class="text-emerald-400">✓ ${money(sum(list))}</span> <span class="text-slate-500 text-xs">${list.map(e => e.date).join(', ')}</span>` : '<span class="text-slate-500">—</span>';
+      const nextCell = r => r.nextY.length ? dueCell(r.nextY) : (y >= cur() ? '<span class="text-amber-400">not yet</span>' : '<span class="text-slate-500">—</span>');
+      return `<div class="overflow-x-auto"><table class="w-full text-sm">
+        <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+          <th class="py-2 pr-3">Team</th><th class="py-2 pr-3">${y} dues</th><th class="py-2 pr-3">${y + 1} dues (due Feb ${y})</th><th class="py-2 pr-3">Paid further ahead</th>
+          <th class="py-2 pr-3 text-right">Awards</th><th class="py-2 pr-3 text-right">Won</th><th class="py-2 text-right">Net for ${y}</th></tr></thead>
+        <tbody class="divide-y divide-slate-800/70">${rows.map(r => `<tr>
+          <td class="py-2 pr-3"><div class="font-bold text-slate-100">${esc(teamName(r.f, y))}</div><div class="text-[11px] text-slate-500">${esc(ownerName(r.f, y))} · ${r.f}</div></td>
+          <td class="py-2 pr-3 num">${dueCell(r.thisY)}</td>
+          <td class="py-2 pr-3 num">${nextCell(r)}</td>
+          <td class="py-2 pr-3 num">${r.later.length ? `<span class="text-violet-400">${r.later.map(e => `${e.season}: ${money(e.amount)}`).join(', ')}</span>` : '<span class="text-slate-500">—</span>'}</td>
+          <td class="py-2 pr-3 text-right num text-slate-300" title="${esc(r.won.map(a => a.award).join('\n'))}">${r.won.length || ''}</td>
+          <td class="py-2 pr-3 text-right num font-bold text-amber-400">${r.wonAmt ? money(r.wonAmt, true) : ''}</td>
+          <td class="py-2 text-right num font-bold ${r.net >= 0 ? 'text-emerald-400' : 'text-slate-400'}">${money(r.net, true)}</td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="text-xs text-slate-500 mt-3">Net = awards won − what the team paid toward ${y} (dues${y <= 2023 ? ' and MFL share' : ''}). ${seasonAwards(y).live ? 'Awards are earned so far, not yet paid.' : ''} Hover the award count for the list.</p>`;
+    }
+
+    function awardsTab(y) {
+      const { list, pending, live } = seasonAwards(y);
+      const groups = [
+        ['Weekly high scores', a => /^W\d+ /.test(a.award)],
+        ['Quarter prizes', a => /^Q\d /.test(a.award)],
+        ['Season & postseason', a => !/^W\d+ |^Q\d /.test(a.award) && !DYNASTY.test(a.award)],
+        ['Dynasty', a => DYNASTY.test(a.award)]
+      ];
+      const block = ([title, fn]) => {
+        const items = list.filter(fn);
+        if (!items.length) return '';
+        return `<div class="bg-slate-950/50 border border-slate-800 rounded-xl p-3">
+          <div class="flex justify-between text-xs font-black uppercase tracking-wider text-slate-400 mb-2"><span>${title}</span><span class="num text-amber-400">${money(sum(items), true)}</span></div>
+          <ul class="space-y-1 text-sm">${items.map(a => `<li class="flex justify-between gap-3"><span class="text-slate-400">${esc(a.award)}</span>
+            <span class="text-right"><span class="font-semibold text-slate-100">${esc(teamName(a.fid, y))}</span> <span class="num text-amber-400 ml-1">${money(a.amount, true)}</span></span></li>`).join('')}</ul></div>`;
+      };
+      return `${live ? '<p class="text-xs text-amber-300 mb-3">Earned so far from this season\'s results. Not paid yet.</p>' : ''}
+        <div class="grid md:grid-cols-2 gap-3">${groups.map(block).join('')}</div>
+        ${pending.length ? `<div class="mt-3 text-sm text-slate-400"><b class="text-slate-300">Still open:</b> ${pending.map(p => esc(p.award) + (p.amount ? ` (${money(p.amount)})` : '') + (p.note ? ` <span class="text-slate-500 text-xs">${esc(p.note)}</span>` : '')).join(' · ')}</div>` : ''}`;
+    }
+
+    function teamsTab() {
+      const P = pools();
+      const titles = {};
+      const rows = fids().map(f => {
+        const es = S.ledger.entries.filter(e => e.fid === f);
+        const paid = sum(es.filter(e => ['dues', 'mfl_share'].includes(e.type) && e.season <= cur()));
+        let won = 0, count = 0, champs = [];
+        for (const y of Object.keys(P).map(Number)) {
+          for (const a of seasonAwards(y).list.filter(a => a.fid === f)) {
+            won += a.amount; count++;
+            if (a.award === 'League Season Champion') champs.push(y);
+          }
+        }
+        const prepaid = sum(es.filter(e => e.type === 'dues' && e.season > cur()));
+        return { f, name: teamName(f, cur()), owner: ownerName(f, cur()), paid, won: r2(won), count, net: r2(won - paid), titles: champs, prepaid };
+      });
+      const k = S.sort.key, d = S.sort.dir;
+      rows.sort((a, b) => (typeof a[k] === 'string' ? a[k].localeCompare(b[k]) : (Array.isArray(a[k]) ? a[k].length - b[k].length : a[k] - b[k])) * d);
+      const th = (key, label, right) => `<th data-key="${key}" class="sortable py-2 pr-3 ${right ? 'text-right' : ''}">${label}${S.sort.key === key ? (S.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+      return `<div class="overflow-x-auto"><table class="w-full text-sm">
+        <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+          ${th('name', 'Team')}${th('paid', `Dues paid 2021-${cur()}`, 1)}${th('count', 'Awards', 1)}${th('won', 'Won', 1)}${th('net', 'Net', 1)}${th('titles', 'Titles', 1)}${th('prepaid', `Paid for ${cur() + 1}+`, 1)}</tr></thead>
+        <tbody class="divide-y divide-slate-800/70">${rows.map(r => `<tr>
+          <td class="py-2 pr-3"><div class="font-bold text-slate-100">${esc(r.name)}</div><div class="text-[11px] text-slate-500">${S.ledger.teams[r.f].owners.map(o => esc(o.name) + (o.from > 2021 ? ` (${o.from}+)` : '')).join(' → ')} · ${r.f}</div></td>
+          <td class="py-2 pr-3 text-right num text-sky-400">${money(r.paid, true)}</td>
+          <td class="py-2 pr-3 text-right num text-slate-300">${r.count}</td>
+          <td class="py-2 pr-3 text-right num font-bold text-amber-400">${money(r.won, true)}</td>
+          <td class="py-2 pr-3 text-right num font-bold ${r.net >= 0 ? 'text-emerald-400' : 'text-slate-400'}">${money(r.net, true)}</td>
+          <td class="py-2 pr-3 text-right">${r.titles.map(t => `<span title="${t}">🏆</span>`).join('') || '<span class="text-slate-600">—</span>'}</td>
+          <td class="py-2 text-right num text-violet-400">${r.prepaid ? money(r.prepaid) : '<span class="text-slate-600">—</span>'}</td></tr>`).join('')}
+        </tbody>
+        <tfoot><tr class="border-t border-slate-700 font-bold"><td class="py-2 pr-3 text-slate-400">League</td>
+          <td class="py-2 pr-3 text-right num">${money(sum(rows, r => r.paid), true)}</td><td class="py-2 pr-3 text-right num">${sum(rows, r => r.count)}</td>
+          <td class="py-2 pr-3 text-right num">${money(sum(rows, r => r.won), true)}</td><td></td><td></td><td class="py-2 text-right num">${money(sum(rows, r => r.prepaid))}</td></tr></tfoot>
+        </table></div>
+        <p class="text-xs text-slate-500 mt-3">All seasons, by franchise (a franchise keeps its history when its owner changes). ${cur()} awards are earned so far. Click a column to sort.</p>`;
+    }
+
+    function txTab(y) {
+      const f = S.txFilter;
+      const list = S.ledger.entries.filter(e => (e.ls_year === y || e.season === y) && (!f.team || e.fid === f.team) && (!f.type || e.type === f.type));
+      const types = [...new Set(S.ledger.entries.map(e => e.type))];
+      const sel = (id, opts, v) => `<select id="${id}" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-sm text-slate-200">${opts.map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+      const ls = S.ledger.leaguesafe[y];
+      return `<div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
+          ${sel('f-team', [['', 'All teams'], ...fids().map(x => [x, teamName(x, y)])], f.team)}
+          ${sel('f-type', [['', 'All types'], ...types.map(t => [t, TYPE_LABEL[t] || t])], f.type)}
+          <span class="text-xs text-slate-500">Rows in LeagueSafe ${y}${ls ? ` (#${ls.id})` : ''} or for the ${y} season.</span></div>
+        <div class="overflow-x-auto"><table class="w-full text-sm">
+        <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+          <th class="py-2 pr-3">Date</th><th class="py-2 pr-3">LeagueSafe</th><th class="py-2 pr-3">For season</th><th class="py-2 pr-3">Type</th><th class="py-2 pr-3">Team</th><th class="py-2 pr-3 text-right">Amount</th><th class="py-2">Detail</th></tr></thead>
+        <tbody class="divide-y divide-slate-800/70">${list.map(e => `<tr>
+          <td class="py-1.5 pr-3 num text-slate-300 whitespace-nowrap">${e.date}</td>
+          <td class="py-1.5 pr-3 num text-slate-400">${e.ls_year}</td>
+          <td class="py-1.5 pr-3 num ${e.season && e.season > y ? 'text-violet-400' : 'text-slate-400'}">${e.season || '—'}</td>
+          <td class="py-1.5 pr-3 text-slate-300">${TYPE_LABEL[e.type] || e.type}</td>
+          <td class="py-1.5 pr-3 text-slate-100">${e.fid ? esc(teamName(e.fid, e.season || e.ls_year)) : '<span class="text-slate-500">League</span>'}</td>
+          <td class="py-1.5 pr-3 text-right num font-bold ${e.amount >= 0 ? 'text-sky-400' : 'text-red-400'}">${money(e.amount, true)}</td>
+          <td class="py-1.5 text-xs text-slate-400">${esc(e.award || '')}${e.award && e.note ? ' · ' : ''}${esc(e.note || '')}${e.via && e.via !== 'LeagueSafe' ? ` · via ${esc(e.via)}` : ''}</td></tr>`).join('')}
+        </tbody>
+        <tfoot><tr class="border-t border-slate-700 font-bold"><td colspan="5" class="py-2 text-slate-400">${list.length} rows</td><td class="py-2 pr-3 text-right num">${money(sum(list), true)}</td><td></td></tr></tfoot></table></div>`;
+    }
+
+    function renderTab() {
+      document.querySelectorAll('#tabs button').forEach(b => b.className = 'px-3 py-1.5 text-sm font-bold rounded-lg ' + (b.dataset.tab === S.tab ? 'tab-on' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'));
+      const panel = document.getElementById('panel');
+      panel.innerHTML = S.tab === 'season' ? seasonTab(S.year) : S.tab === 'awards' ? awardsTab(S.year) : S.tab === 'teams' ? teamsTab() : txTab(S.year);
+      panel.querySelectorAll('th.sortable').forEach(th => th.onclick = () => {
+        const k = th.dataset.key; S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : (k === 'name' ? 1 : -1) }; renderTab();
+      });
+      const ft = document.getElementById('f-team'), fy = document.getElementById('f-type');
+      if (ft) ft.onchange = () => { S.txFilter.team = ft.value; renderTab(); };
+      if (fy) fy.onchange = () => { S.txFilter.type = fy.value; renderTab(); };
+    }
+
+    function render() {
+      const P = pools();
+      renderYears();
+      renderTiles(P[S.year]);
+      renderFlow(P[S.year]);
+      renderTab();
+    }
+
+    async function init() {
+      try {
+        const [l, d] = await Promise.all([
+          fetch(`ledger.json?t=${Date.now()}`).then(r => { if (!r.ok) throw new Error('ledger.json ' + r.status); return r.json(); }),
+          fetch(`data.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+        S.ledger = l; S.data = d;
+        const q = +new URLSearchParams(location.search).get('year');
+        S.year = q && q >= 2021 && q <= l.current_season ? q : l.current_season;
+        document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderTab(); });
+        renderStatus();
+        render();
+      } catch (err) {
+        document.getElementById('status').textContent = 'Could not load the ledger: ' + err.message;
+      }
+    }
+    init();
+  </script>
+</body>
+
+</html>
