@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 14,
       "games_in_progress": 1,
-      "updated": "2026-12-15T01:55:41.435Z"
+      "updated": "2026-12-15T02:05:40.971Z"
     },
     "divisions": {
       "00": {
@@ -7894,6 +7894,33 @@
             }
           },
           {
+            "id": "0009",
+            "season_total": 1769.96,
+            "avg": 147.5,
+            "diff": -4.75,
+            "bonus": 23.75,
+            "name": "Springfield Isotopes",
+            "mfl_bonus": 23.75,
+            "scores": {
+              "13": 136.67,
+              "14": 134.08
+            },
+            "total": 294.5,
+            "cumulative": {
+              "13": 160.42,
+              "14": 294.5
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 0,
+              "in_game": 2,
+              "done": 8,
+              "in_game_points": 10.95
+            }
+          },
+          {
             "id": "0012",
             "season_total": 1826.95,
             "avg": 152.25,
@@ -7918,33 +7945,6 @@
               "in_game": 0,
               "done": 10,
               "in_game_points": 0
-            }
-          },
-          {
-            "id": "0009",
-            "season_total": 1769.96,
-            "avg": 147.5,
-            "diff": -4.75,
-            "bonus": 23.75,
-            "name": "Springfield Isotopes",
-            "mfl_bonus": 23.75,
-            "scores": {
-              "13": 136.67,
-              "14": 124.13
-            },
-            "total": 284.55,
-            "cumulative": {
-              "13": 160.42,
-              "14": 284.55
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 0,
-              "in_game": 2,
-              "done": 8,
-              "in_game_points": 1
             }
           },
           {
@@ -8047,12 +8047,12 @@
             "mfl_bonus": 1.32,
             "scores": {
               "13": 118.86,
-              "14": 93.69
+              "14": 96.81
             },
-            "total": 213.87,
+            "total": 216.99,
             "cumulative": {
               "13": 120.18,
-              "14": 213.87
+              "14": 216.99
             },
             "place": null,
             "out_after": null,
@@ -8061,7 +8061,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 1.28
+              "in_game_points": 4.4
             }
           },
           {
