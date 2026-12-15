@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 14,
       "games_in_progress": 1,
-      "updated": "2026-12-15T03:05:36.407Z"
+      "updated": "2026-12-15T03:15:38.837Z"
     },
     "divisions": {
       "00": {
@@ -7786,12 +7786,12 @@
             "name": "Orcan Terror",
             "scores": {
               "13": 135.72,
-              "14": 143.77
+              "14": 145.83
             },
-            "total": 279.49,
+            "total": 281.55,
             "cumulative": {
               "13": 135.72,
-              "14": 279.49
+              "14": 281.55
             },
             "place": null,
             "out_after": null,
@@ -7800,7 +7800,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 1.45
+              "in_game_points": 3.51
             }
           },
           {
@@ -7992,12 +7992,12 @@
             "mfl_bonus": 100.01,
             "scores": {
               "13": 88.74,
-              "14": 96.88
+              "14": 100.98
             },
-            "total": 285.63,
+            "total": 289.73,
             "cumulative": {
               "13": 188.75,
-              "14": 285.63
+              "14": 289.73
             },
             "place": null,
             "out_after": null,
@@ -8006,7 +8006,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 10.5
+              "in_game_points": 14.6
             }
           },
           {
