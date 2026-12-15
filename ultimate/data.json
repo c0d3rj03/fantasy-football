@@ -6,7 +6,7 @@
   "phase": "results",
   "displayWeek": 14,
   "lastCompletedWeek": 14,
-  "lastUpdated": "2026-12-15T05:36:08.746Z",
+  "lastUpdated": "2026-12-15T10:27:01.622Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -714,6 +714,12 @@
       "rollingScore": 308.24,
       "singleScore": 148.36,
       "franchiseName": "Tight Ends"
+    },
+    "0010": {
+      "eliminatedWeek": 14,
+      "rollingScore": 389.64,
+      "singleScore": 221.24,
+      "franchiseName": "The Elite"
     }
   },
   "weeklyWinners": {
@@ -833,8 +839,17 @@
         "type": "cash",
         "amount": 50
       }
+    },
+    "14": {
+      "franchiseId": "0022",
+      "franchiseName": "Questionable Descisions",
+      "score": 274.41,
+      "prize": {
+        "type": "cash",
+        "amount": 50
+      }
     }
   },
-  "fetchMode": "live",
+  "fetchMode": "full",
   "gamesInProgress": 0
 }
