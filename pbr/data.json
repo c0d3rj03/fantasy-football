@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 14,
       "games_in_progress": 1,
-      "updated": "2026-12-15T01:35:37.758Z"
+      "updated": "2026-12-15T01:45:37.991Z"
     },
     "divisions": {
       "00": {
@@ -7813,12 +7813,12 @@
             "name": "Orcan Terror",
             "scores": {
               "13": 135.72,
-              "14": 139.47
+              "14": 139.89
             },
-            "total": 275.19,
+            "total": 275.61,
             "cumulative": {
               "13": 135.72,
-              "14": 275.19
+              "14": 275.61
             },
             "place": null,
             "out_after": null,
@@ -7827,7 +7827,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": -2.85
+              "in_game_points": -2.43
             }
           },
           {
@@ -7957,12 +7957,12 @@
             "mfl_bonus": 12.31,
             "scores": {
               "13": 127.71,
-              "14": 52.97
+              "14": 54.87
             },
-            "total": 192.99,
+            "total": 194.89,
             "cumulative": {
               "13": 140.02,
-              "14": 192.99
+              "14": 194.89
             },
             "place": null,
             "out_after": null,
@@ -7971,7 +7971,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 2.3
+              "in_game_points": 4.2
             }
           }
         ]
@@ -8047,12 +8047,12 @@
             "mfl_bonus": 1.32,
             "scores": {
               "13": 118.86,
-              "14": 93.53
+              "14": 93.69
             },
-            "total": 213.71,
+            "total": 213.87,
             "cumulative": {
               "13": 120.18,
-              "14": 213.71
+              "14": 213.87
             },
             "place": null,
             "out_after": null,
@@ -8061,7 +8061,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 1.12
+              "in_game_points": 1.28
             }
           },
           {
