@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 14,
       "games_in_progress": 1,
-      "updated": "2026-12-15T01:15:46.004Z"
+      "updated": "2026-12-15T01:25:39.252Z"
     },
     "divisions": {
       "00": {
@@ -7824,8 +7824,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 1,
-              "in_game": 0,
+              "ytp": 0,
+              "in_game": 1,
               "done": 9,
               "in_game_points": 0
             }
@@ -7930,21 +7930,21 @@
             "mfl_bonus": 23.75,
             "scores": {
               "13": 136.67,
-              "14": 123.13
+              "14": 123.93
             },
-            "total": 283.55,
+            "total": 284.35,
             "cumulative": {
               "13": 160.42,
-              "14": 283.55
+              "14": 284.35
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 2,
-              "in_game": 0,
+              "ytp": 0,
+              "in_game": 2,
               "done": 8,
-              "in_game_points": 0
+              "in_game_points": 0.8
             }
           },
           {
@@ -7968,8 +7968,8 @@
             "out_after": null,
             "on_block": true,
             "live": {
-              "ytp": 1,
-              "in_game": 0,
+              "ytp": 0,
+              "in_game": 1,
               "done": 9,
               "in_game_points": 0
             }
@@ -8030,8 +8030,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 1,
-              "in_game": 0,
+              "ytp": 0,
+              "in_game": 1,
               "done": 9,
               "in_game_points": 0
             }
@@ -8058,8 +8058,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 1,
-              "in_game": 0,
+              "ytp": 0,
+              "in_game": 1,
               "done": 9,
               "in_game_points": 0
             }
