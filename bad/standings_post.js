@@ -176,6 +176,10 @@ export async function standingsPost(after) {
     lines.push('*Playoffs*');
     lines.push(`Week 15: (3) ${seed(3).name} vs (6) ${seed(6).name}, (4) ${seed(4).name} vs (5) ${seed(5).name}`);
     lines.push(`Byes: (1) ${seed(1).name}, (2) ${seed(2).name}. In Week 16, (1) plays the lowest seed left and (2) the other winner.`);
+    // Bylaws, "Draft Order Determination": slots 1-4 by weighted lottery of the 4 non-playoff teams.
+    const balls = { 10: 4, 9: 3, 8: 2, 7: 1 };
+    lines.push('*Draft lottery*');
+    lines.push(`The rookie draft lottery happens after the postseason is done. Picks 1-4 go to the non-playoff teams by weighted lottery, using these final standings: ${[10, 9, 8, 7].map(r => `${seed(r).name} (${r}th) ${balls[r]} ball${balls[r] === 1 ? '' : 's'}`).join(', ')}. Playoff teams get picks 5-9 in reverse order of seeding, and the champion picks 10th.`);
   } else {
     const clinched = teams.filter(t => t.mark === 'x' || t.mark === 'y');
     const out = teams.filter(t => t.mark === 'e');
