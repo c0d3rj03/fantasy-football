@@ -7741,7 +7741,7 @@
       "games_total": 15,
       "games_final": 14,
       "games_in_progress": 1,
-      "updated": "2026-12-15T04:05:38.224Z"
+      "updated": "2026-12-15T04:15:41.847Z"
     },
     "divisions": {
       "00": {
@@ -7786,21 +7786,21 @@
             "name": "Orcan Terror",
             "scores": {
               "13": 135.72,
-              "14": 148.09
+              "14": 148.15
             },
-            "total": 283.81,
+            "total": 283.87,
             "cumulative": {
               "13": 135.72,
-              "14": 283.81
+              "14": 283.87
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 5.77
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -7915,9 +7915,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 2,
-              "done": 8,
-              "in_game_points": 22.05
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -7969,9 +7969,9 @@
             "on_block": true,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 11.2
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           }
         ]
@@ -8004,9 +8004,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 21.8
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -8059,9 +8059,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 7.84
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
