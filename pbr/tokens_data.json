@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-11T17:51:44.376Z",
+  "last_updated": "2026-12-16T17:51:40.407Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -335,11 +335,11 @@
     "0008": {
       "name": "The Two Tones",
       "start": 11,
-      "trades": 18,
+      "trades": 22,
       "waivers": 2,
       "promotions": 0,
       "adjustments": 0,
-      "total": 31,
+      "total": 35,
       "by_period": {
         "Offseason": {
           "trades": 18,
@@ -366,7 +366,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 0,
+          "trades": 4,
           "waivers": 0,
           "promotions": 0,
           "adjustments": 0
@@ -377,10 +377,10 @@
       "name": "Springfield Isotopes",
       "start": 20,
       "trades": 22,
-      "waivers": 2,
+      "waivers": 3,
       "promotions": 0,
       "adjustments": 0,
-      "total": 44,
+      "total": 45,
       "by_period": {
         "Offseason": {
           "trades": 14,
@@ -408,7 +408,7 @@
         },
         "Post": {
           "trades": 0,
-          "waivers": 0,
+          "waivers": 1,
           "promotions": 0,
           "adjustments": 0
         }
@@ -417,11 +417,11 @@
     "0010": {
       "name": "The Meaty Ogres",
       "start": 13,
-      "trades": 26,
+      "trades": 30,
       "waivers": 9,
       "promotions": 1,
       "adjustments": 0,
-      "total": 49,
+      "total": 53,
       "by_period": {
         "Offseason": {
           "trades": 14,
@@ -448,7 +448,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 0,
+          "trades": 4,
           "waivers": 3,
           "promotions": 0,
           "adjustments": 0
@@ -539,6 +539,46 @@
     }
   },
   "trades": [
+    {
+      "id": "1797431374",
+      "date": "2026-12-16",
+      "period": "Post",
+      "ktc_month": "2026-12",
+      "sides": [
+        {
+          "franchise": "0010",
+          "name": "The Meaty Ogres",
+          "assets": [
+            {
+              "code": "12616",
+              "name": "Jacoby Brissett (QB, BAL)",
+              "value": 2269
+            },
+            {
+              "code": "FP_0002_2027_4",
+              "name": "2027 4th Round Pick (BattleBots)",
+              "value": 1906
+            }
+          ],
+          "value": 4175
+        },
+        {
+          "franchise": "0008",
+          "name": "The Two Tones",
+          "assets": [
+            {
+              "code": "16206",
+              "name": "Michael Wilson (WR, ARI)",
+              "value": 3844
+            }
+          ],
+          "value": 3844
+        }
+      ],
+      "total_value": 8019,
+      "tokens_each": 4,
+      "tokens_awarded": 4
+    },
     {
       "id": "1796187967",
       "date": "2026-12-02",
@@ -1895,6 +1935,19 @@
     }
   ],
   "waivers": [
+    {
+      "id": "1797436800|0009|17359",
+      "timestamp": 1797436800,
+      "date": "2026-12-16",
+      "franchise": "0009",
+      "name": "Springfield Isotopes",
+      "player_id": "17359",
+      "player": "Josh Williams (RB, TBB)",
+      "dropped": "Elijah Higgins (TE, ARI)",
+      "bid": 45,
+      "period": "Post",
+      "tokens": 1
+    },
     {
       "id": "1797004800|0010|16215",
       "timestamp": 1797004800,
