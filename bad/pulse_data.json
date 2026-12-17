@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T11:46:12.052Z",
+  "updated": "2026-12-17T11:46:09.697Z",
   "season": "2026",
   "through_week": 14,
   "rules": {
@@ -971,9 +971,9 @@
       "trend": "worsening",
       "out_after": 14,
       "out_note": "missed the playoffs",
-      "last_pickup": 1793203200,
+      "last_pickup": 1797472767,
       "last_trade": 1795054758,
-      "last_move": 1795054758,
+      "last_move": 1797472767,
       "weeks": [
         {
           "week": 1,
@@ -1754,9 +1754,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1796579949,
+      "last_pickup": 1797440400,
       "last_trade": 1796579629,
-      "last_move": 1796579949,
+      "last_move": 1797440400,
       "weeks": [
         {
           "week": 1,
@@ -2059,7 +2059,26 @@
       ]
     }
   ],
-  "watch": null,
+  "watch": {
+    "week": 15,
+    "checked": "2026-12-17T11:46:09.697Z",
+    "injuries_checked": true,
+    "items": [
+      {
+        "id": "0008",
+        "name": "Joey B & the Mahomies",
+        "flags": [
+          {
+            "kind": "inactive",
+            "player": "Jeremiyah Love (RB, ARI)",
+            "label": "IR-R",
+            "kickoff": 1797800700
+          }
+        ]
+      }
+    ],
+    "posted_on": null
+  },
   "injury_cache": {
     "1": {
       "15329": null,
