@@ -1,12 +1,12 @@
 {
   "leagueId": "25918",
   "seasonYear": "2026",
-  "currentWeek": 14,
+  "currentWeek": 15,
   "isLive": false,
   "phase": "results",
   "displayWeek": 14,
   "lastCompletedWeek": 14,
-  "lastUpdated": "2026-12-16T10:26:55.644Z",
+  "lastUpdated": "2026-12-17T10:26:55.980Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -405,11 +405,11 @@
       "emptySlots": 0
     },
     "0002": {
-      "doneScore": 197.15,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 13,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -432,11 +432,11 @@
       "emptySlots": 0
     },
     "0005": {
-      "doneScore": 244.57,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 13,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -477,11 +477,11 @@
       "emptySlots": 0
     },
     "0010": {
-      "doneScore": 221.24,
+      "doneScore": 0,
       "liveScore": 0,
       "ytp": 0,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -495,11 +495,11 @@
       "emptySlots": 0
     },
     "0012": {
-      "doneScore": 236.09,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 13,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -531,11 +531,11 @@
       "emptySlots": 0
     },
     "0016": {
-      "doneScore": 272.19,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 13,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -585,11 +585,11 @@
       "emptySlots": 0
     },
     "0022": {
-      "doneScore": 274.41,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 13,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -603,13 +603,13 @@
       "emptySlots": 0
     },
     "0024": {
-      "doneScore": 254.28,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 11,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
-      "emptySlots": 0
+      "emptySlots": 2
     }
   },
   "eliminatedTeams": {
