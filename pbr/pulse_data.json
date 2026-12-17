@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T10:15:31.599Z",
+  "updated": "2026-12-17T10:15:22.245Z",
   "season": "2026",
   "through_week": 14,
   "rules": {
@@ -329,9 +329,9 @@
       "level_label": "Bruised",
       "trend": "worsening",
       "out_after": null,
-      "last_pickup": 1793199600,
-      "last_trade": 1778452371,
-      "last_move": 1793199600,
+      "last_pickup": 1797472920,
+      "last_trade": 1797431374,
+      "last_move": 1797472920,
       "weeks": [
         {
           "week": 1,
@@ -2005,9 +2005,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1795622400,
+      "last_pickup": 1797436800,
       "last_trade": 1795049267,
-      "last_move": 1796254644,
+      "last_move": 1797436800,
       "weeks": [
         {
           "week": 1,
@@ -2147,8 +2147,8 @@
       "trend": "steady",
       "out_after": null,
       "last_pickup": 1797004800,
-      "last_trade": 1795049267,
-      "last_move": 1797004800,
+      "last_trade": 1797431374,
+      "last_move": 1797431374,
       "weeks": [
         {
           "week": 1,
@@ -2309,7 +2309,13 @@
       ]
     }
   ],
-  "watch": null,
+  "watch": {
+    "week": 15,
+    "checked": "2026-12-17T10:15:22.245Z",
+    "injuries_checked": true,
+    "items": [],
+    "posted_on": null
+  },
   "injury_cache": {
     "1": {
       "13635": null,
