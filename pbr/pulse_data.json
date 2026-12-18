@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T10:15:22.245Z",
+  "updated": "2026-12-18T10:15:28.394Z",
   "season": "2026",
   "through_week": 14,
   "rules": {
@@ -557,8 +557,8 @@
       "trend": "worsening",
       "out_after": null,
       "last_pickup": 1788798432,
-      "last_trade": 1793110208,
-      "last_move": 1793110208,
+      "last_trade": 1797519991,
+      "last_move": 1797519991,
       "weeks": [
         {
           "week": 1,
@@ -1711,9 +1711,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": 14,
-      "last_pickup": 1796832000,
-      "last_trade": 1794838043,
-      "last_move": 1796846028,
+      "last_pickup": 1797512053,
+      "last_trade": 1797519991,
+      "last_move": 1797519991,
       "weeks": [
         {
           "week": 1,
@@ -2311,7 +2311,7 @@
   ],
   "watch": {
     "week": 15,
-    "checked": "2026-12-17T10:15:22.245Z",
+    "checked": "2026-12-18T10:15:28.394Z",
     "injuries_checked": true,
     "items": [],
     "posted_on": null
