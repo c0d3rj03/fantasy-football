@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:35:40.704Z",
+ "updated": "2026-12-19T17:51:51.558Z",
  "grace_days": 3,
  "flags": [
   {
@@ -236,6 +236,23 @@
    "status": "paid_before"
   },
   {
+   "fid": "0011",
+   "season": 2027,
+   "first_trade": "2026-12-19",
+   "rounds": [
+    4
+   ],
+   "trades": [
+    {
+     "date": "2026-12-19",
+     "round": 4
+    }
+   ],
+   "dues_paid": "2026-03-04",
+   "days_after_trade": -290,
+   "status": "paid_before"
+  },
+  {
    "fid": "0012",
    "season": 2027,
    "first_trade": "2026-03-13",
@@ -267,5 +284,6 @@
    "days_after_trade": -13,
    "status": "paid_before"
   }
- ]
+ ],
+ "notified": {}
 }

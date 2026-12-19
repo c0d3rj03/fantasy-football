@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-17T17:51:41.090Z",
+  "last_updated": "2026-12-19T17:51:51.224Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -89,11 +89,11 @@
     "0002": {
       "name": "BattleBots",
       "start": 84,
-      "trades": 34,
+      "trades": 38,
       "waivers": 7,
       "promotions": 0,
       "adjustments": 0,
-      "total": 125,
+      "total": 129,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -120,7 +120,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 2,
+          "trades": 6,
           "waivers": 1,
           "promotions": 0,
           "adjustments": 0
@@ -458,11 +458,11 @@
     "0011": {
       "name": "The Wild Cards",
       "start": 11,
-      "trades": 14,
+      "trades": 18,
       "waivers": 0,
       "promotions": 0,
       "adjustments": 0,
-      "total": 25,
+      "total": 29,
       "by_period": {
         "Offseason": {
           "trades": 0,
@@ -489,7 +489,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 2,
+          "trades": 6,
           "waivers": 0,
           "promotions": 0,
           "adjustments": 0
@@ -539,6 +539,51 @@
     }
   },
   "trades": [
+    {
+      "id": "1797701817",
+      "date": "2026-12-19",
+      "period": "Post",
+      "ktc_month": "2026-12",
+      "sides": [
+        {
+          "franchise": "0002",
+          "name": "BattleBots",
+          "assets": [
+            {
+              "code": "13635",
+              "name": "D.J. Moore (WR, BUF)",
+              "value": 3609
+            },
+            {
+              "code": "FP_0005_2027_6",
+              "name": "2027 6th Round Pick (Peaky Fookin Blinders)",
+              "value": 1019
+            }
+          ],
+          "value": 4628
+        },
+        {
+          "franchise": "0011",
+          "name": "The Wild Cards",
+          "assets": [
+            {
+              "code": "FP_0002_2027_2",
+              "name": "2027 2nd Round Pick (BattleBots)",
+              "value": 3540
+            },
+            {
+              "code": "FP_0011_2027_4",
+              "name": "2027 4th Round Pick (The Wild Cards)",
+              "value": 1906
+            }
+          ],
+          "value": 5446
+        }
+      ],
+      "total_value": 10074,
+      "tokens_each": 4,
+      "tokens_awarded": 4
+    },
     {
       "id": "1797519991",
       "date": "2026-12-17",
