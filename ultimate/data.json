@@ -6,7 +6,7 @@
   "phase": "live",
   "displayWeek": 15,
   "lastCompletedWeek": 14,
-  "lastUpdated": "2026-12-20T03:26:21.038Z",
+  "lastUpdated": "2026-12-20T03:36:11.801Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -604,7 +604,7 @@
     },
     "0024": {
       "doneScore": 0,
-      "liveScore": 42.48,
+      "liveScore": 56.68,
       "ytp": 10,
       "inGame": 3,
       "finished": 0,
