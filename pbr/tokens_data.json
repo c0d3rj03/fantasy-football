@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-19T17:51:51.224Z",
+  "last_updated": "2026-12-20T17:51:37.412Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -48,11 +48,11 @@
     "0001": {
       "name": "Orcan Terror",
       "start": 15,
-      "trades": 28,
+      "trades": 32,
       "waivers": 11,
       "promotions": 0,
       "adjustments": 0,
-      "total": 54,
+      "total": 58,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -79,7 +79,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 8,
+          "trades": 12,
           "waivers": 3,
           "promotions": 0,
           "adjustments": 0
@@ -171,11 +171,11 @@
     "0004": {
       "name": "Hamsterdam",
       "start": 13,
-      "trades": 26,
+      "trades": 30,
       "waivers": 0,
       "promotions": 1,
       "adjustments": 0,
-      "total": 40,
+      "total": 44,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -202,7 +202,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 0,
+          "trades": 4,
           "waivers": 0,
           "promotions": 0,
           "adjustments": 0
@@ -539,6 +539,51 @@
     }
   },
   "trades": [
+    {
+      "id": "1797720188",
+      "date": "2026-12-19",
+      "period": "Post",
+      "ktc_month": "2026-12",
+      "sides": [
+        {
+          "franchise": "0001",
+          "name": "Orcan Terror",
+          "assets": [
+            {
+              "code": "FP_0001_2028_1",
+              "name": "2028 1st Round Pick (Orcan Terror)",
+              "value": 4957
+            },
+            {
+              "code": "FP_0001_2028_3",
+              "name": "2028 3rd Round Pick (Orcan Terror)",
+              "value": 2443
+            }
+          ],
+          "value": 7400
+        },
+        {
+          "franchise": "0004",
+          "name": "Hamsterdam",
+          "assets": [
+            {
+              "code": "14835",
+              "name": "Tee Higgins (WR, CIN)",
+              "value": 5841
+            },
+            {
+              "code": "FP_0004_2028_4",
+              "name": "2028 4th Round Pick (Hamsterdam)",
+              "value": 1739
+            }
+          ],
+          "value": 7580
+        }
+      ],
+      "total_value": 14980,
+      "tokens_each": 4,
+      "tokens_awarded": 4
+    },
     {
       "id": "1797701817",
       "date": "2026-12-19",

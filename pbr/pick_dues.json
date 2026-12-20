@@ -1,7 +1,46 @@
 {
- "updated": "2026-12-19T17:51:51.558Z",
+ "updated": "2026-12-20T17:51:38.196Z",
  "grace_days": 3,
  "flags": [
+  {
+   "fid": "0001",
+   "season": 2028,
+   "first_trade": "2026-12-19",
+   "rounds": [
+    1,
+    3
+   ],
+   "trades": [
+    {
+     "date": "2026-12-19",
+     "round": 1
+    },
+    {
+     "date": "2026-12-19",
+     "round": 3
+    }
+   ],
+   "dues_paid": null,
+   "days_after_trade": null,
+   "status": "unpaid"
+  },
+  {
+   "fid": "0004",
+   "season": 2028,
+   "first_trade": "2026-12-19",
+   "rounds": [
+    4
+   ],
+   "trades": [
+    {
+     "date": "2026-12-19",
+     "round": 4
+    }
+   ],
+   "dues_paid": null,
+   "days_after_trade": null,
+   "status": "unpaid"
+  },
   {
    "fid": "0005",
    "season": 2027,
@@ -285,5 +324,8 @@
    "status": "paid_before"
   }
  ],
- "notified": {}
+ "notified": {
+  "0001_2028": "2026-12-20",
+  "0004_2028": "2026-12-20"
+ }
 }
