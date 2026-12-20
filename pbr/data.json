@@ -7740,9 +7740,9 @@
     "live_week": 15,
     "live": {
       "games_total": 16,
-      "games_final": 8,
-      "games_in_progress": 4,
-      "updated": "2026-12-20T21:15:46.611Z"
+      "games_final": 4,
+      "games_in_progress": 10,
+      "updated": "2026-12-20T21:25:46.278Z"
     },
     "divisions": {
       "00": {
@@ -7762,22 +7762,22 @@
             "scores": {
               "13": 124.89,
               "14": 176.87,
-              "15": 107.13
+              "15": 110.83
             },
-            "total": 437.11,
+            "total": 440.81,
             "cumulative": {
               "13": 153.11,
               "14": 329.98,
-              "15": 437.11
+              "15": 440.81
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 3,
-              "in_game": 2,
-              "done": 5,
-              "in_game_points": 19.9
+              "in_game": 1,
+              "done": 6,
+              "in_game_points": 4.2
             }
           },
           {
@@ -7790,13 +7790,13 @@
             "scores": {
               "13": 135.72,
               "14": 148.15,
-              "15": 125.7
+              "15": 127.1
             },
-            "total": 409.57,
+            "total": 410.97,
             "cumulative": {
               "13": 135.72,
               "14": 283.87,
-              "15": 409.57
+              "15": 410.97
             },
             "place": null,
             "out_after": null,
@@ -7805,7 +7805,7 @@
               "ytp": 2,
               "in_game": 1,
               "done": 7,
-              "in_game_points": 9
+              "in_game_points": 10.4
             }
           },
           {
@@ -7832,9 +7832,9 @@
             "on_block": true,
             "live": {
               "ytp": 2,
-              "in_game": 2,
-              "done": 6,
-              "in_game_points": 13.75
+              "in_game": 1,
+              "done": 7,
+              "in_game_points": 0
             }
           },
           {
@@ -7860,9 +7860,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 8.65
+              "in_game": 1,
+              "done": 8,
+              "in_game_points": 0.9
             }
           }
         ]
@@ -7884,13 +7884,13 @@
             "scores": {
               "13": 136.67,
               "14": 145.18,
-              "15": 113
+              "15": 116.9
             },
-            "total": 418.6,
+            "total": 422.5,
             "cumulative": {
               "13": 160.42,
               "14": 305.6,
-              "15": 418.6
+              "15": 422.5
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 3,
               "in_game": 2,
               "done": 5,
-              "in_game_points": 12.4
+              "in_game_points": 16.3
             }
           },
           {
@@ -7956,9 +7956,9 @@
             "on_block": true,
             "live": {
               "ytp": 4,
-              "in_game": 1,
-              "done": 5,
-              "in_game_points": 8.7
+              "in_game": 0,
+              "done": 6,
+              "in_game_points": 0
             }
           },
           {
@@ -7984,9 +7984,9 @@
             "on_block": false,
             "live": {
               "ytp": 2,
-              "in_game": 3,
-              "done": 5,
-              "in_game_points": 13.25
+              "in_game": 2,
+              "done": 6,
+              "in_game_points": 11.2
             }
           }
         ]
@@ -8008,22 +8008,22 @@
             "scores": {
               "13": 88.74,
               "14": 108.18,
-              "15": 79.47
+              "15": 82.37
             },
-            "total": 376.4,
+            "total": 379.3,
             "cumulative": {
               "13": 188.75,
               "14": 296.93,
-              "15": 376.4
+              "15": 379.3
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 3,
-              "done": 6,
-              "in_game_points": 9
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -8037,13 +8037,13 @@
             "scores": {
               "13": 93.95,
               "14": 107.8,
-              "15": 62.15
+              "15": 63.11
             },
-            "total": 345.48,
+            "total": 346.44,
             "cumulative": {
               "13": 175.53,
               "14": 283.33,
-              "15": 345.48
+              "15": 346.44
             },
             "place": null,
             "out_after": null,
@@ -8052,7 +8052,7 @@
               "ytp": 3,
               "in_game": 1,
               "done": 6,
-              "in_game_points": 4.85
+              "in_game_points": 5.81
             }
           },
           {
@@ -8067,22 +8067,22 @@
             "scores": {
               "13": 118.86,
               "14": 100.25,
-              "15": 53.03
+              "15": 53.79
             },
-            "total": 273.46,
+            "total": 274.22,
             "cumulative": {
               "13": 120.18,
               "14": 220.43,
-              "15": 273.46
+              "15": 274.22
             },
             "place": null,
             "out_after": null,
             "on_block": true,
             "live": {
               "ytp": 2,
-              "in_game": 4,
-              "done": 4,
-              "in_game_points": 19.27
+              "in_game": 3,
+              "done": 5,
+              "in_game_points": 13.83
             }
           },
           {
@@ -8095,7 +8095,7 @@
             "scores": {
               "13": 80.62,
               "14": 85.09,
-              "15": 42.54
+              "15": 41.9
             },
             "total": 165.71,
             "cumulative": {
@@ -8107,9 +8107,9 @@
             "on_block": false,
             "live": {
               "ytp": 3,
-              "in_game": 3,
-              "done": 3,
-              "in_game_points": 23.24
+              "in_game": 1,
+              "done": 5,
+              "in_game_points": 11.65
             }
           }
         ]
