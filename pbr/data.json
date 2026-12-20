@@ -7742,7 +7742,7 @@
       "games_total": 16,
       "games_final": 3,
       "games_in_progress": 8,
-      "updated": "2026-12-20T19:25:43.046Z"
+      "updated": "2026-12-20T19:36:00.205Z"
     },
     "divisions": {
       "00": {
@@ -7751,6 +7751,34 @@
         "reference": 140.1,
         "ties": [],
         "teams": [
+          {
+            "id": "0001",
+            "season_total": 1678.5,
+            "avg": 139.88,
+            "diff": -0.22,
+            "bonus": 0,
+            "name": "Orcan Terror",
+            "scores": {
+              "13": 135.72,
+              "14": 148.15,
+              "15": 99.5
+            },
+            "total": 383.37,
+            "cumulative": {
+              "13": 135.72,
+              "14": 283.87,
+              "15": 383.37
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 2,
+              "in_game": 5,
+              "done": 3,
+              "in_game_points": 50.15
+            }
+          },
           {
             "id": "0010",
             "season_total": 1748.92,
@@ -7762,13 +7790,13 @@
             "scores": {
               "13": 124.89,
               "14": 176.87,
-              "15": 43
+              "15": 45.2
             },
-            "total": 372.98,
+            "total": 375.18,
             "cumulative": {
               "13": 153.11,
               "14": 329.98,
-              "15": 372.98
+              "15": 375.18
             },
             "place": null,
             "out_after": null,
@@ -7777,35 +7805,7 @@
               "ytp": 4,
               "in_game": 6,
               "done": 0,
-              "in_game_points": 43
-            }
-          },
-          {
-            "id": "0001",
-            "season_total": 1678.5,
-            "avg": 139.88,
-            "diff": -0.22,
-            "bonus": 0,
-            "name": "Orcan Terror",
-            "scores": {
-              "13": 135.72,
-              "14": 148.15,
-              "15": 88.58
-            },
-            "total": 372.45,
-            "cumulative": {
-              "13": 135.72,
-              "14": 283.87,
-              "15": 372.45
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 2,
-              "in_game": 5,
-              "done": 3,
-              "in_game_points": 39.23
+              "in_game_points": 45.2
             }
           },
           {
@@ -7819,13 +7819,13 @@
             "scores": {
               "13": 144.83,
               "14": 133.61,
-              "15": 65.73
+              "15": 72.13
             },
-            "total": 344.17,
+            "total": 350.57,
             "cumulative": {
               "13": 144.83,
               "14": 278.44,
-              "15": 344.17
+              "15": 350.57
             },
             "place": null,
             "out_after": null,
@@ -7834,7 +7834,7 @@
               "ytp": 3,
               "in_game": 4,
               "done": 3,
-              "in_game_points": 22.9
+              "in_game_points": 29.3
             }
           },
           {
@@ -7848,7 +7848,7 @@
             "scores": {
               "13": 78.69,
               "14": 151.77,
-              "15": 93.44
+              "15": 93.74
             },
             "total": 245.06,
             "cumulative": {
@@ -7862,7 +7862,7 @@
               "ytp": 1,
               "in_game": 4,
               "done": 5,
-              "in_game_points": 16.82
+              "in_game_points": 17.12
             }
           }
         ]
@@ -7943,13 +7943,13 @@
             "scores": {
               "13": 149.55,
               "14": 139.27,
-              "15": 32.75
+              "15": 38.55
             },
-            "total": 321.57,
+            "total": 327.37,
             "cumulative": {
               "13": 149.55,
               "14": 288.82,
-              "15": 321.57
+              "15": 327.37
             },
             "place": null,
             "out_after": null,
@@ -7958,7 +7958,7 @@
               "ytp": 4,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 12.85
+              "in_game_points": 18.65
             }
           },
           {
@@ -8037,13 +8037,13 @@
             "scores": {
               "13": 93.95,
               "14": 107.8,
-              "15": 35.49
+              "15": 36.42
             },
-            "total": 318.82,
+            "total": 319.75,
             "cumulative": {
               "13": 175.53,
               "14": 283.33,
-              "15": 318.82
+              "15": 319.75
             },
             "place": null,
             "out_after": null,
@@ -8052,7 +8052,7 @@
               "ytp": 3,
               "in_game": 6,
               "done": 1,
-              "in_game_points": 23.29
+              "in_game_points": 24.22
             }
           },
           {
@@ -8067,13 +8067,13 @@
             "scores": {
               "13": 118.86,
               "14": 100.25,
-              "15": 35.81
+              "15": 42.03
             },
-            "total": 256.24,
+            "total": 262.46,
             "cumulative": {
               "13": 120.18,
               "14": 220.43,
-              "15": 256.24
+              "15": 262.46
             },
             "place": null,
             "out_after": null,
@@ -8082,7 +8082,7 @@
               "ytp": 3,
               "in_game": 6,
               "done": 1,
-              "in_game_points": 24.06
+              "in_game_points": 30.28
             }
           },
           {
@@ -8095,7 +8095,7 @@
             "scores": {
               "13": 80.62,
               "14": 85.09,
-              "15": 21.43
+              "15": 22.55
             },
             "total": 165.71,
             "cumulative": {
@@ -8109,7 +8109,7 @@
               "ytp": 3,
               "in_game": 5,
               "done": 1,
-              "in_game_points": 11.83
+              "in_game_points": 12.95
             }
           }
         ]
