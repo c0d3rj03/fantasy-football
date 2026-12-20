@@ -6,7 +6,7 @@
   "phase": "live",
   "displayWeek": 15,
   "lastCompletedWeek": 14,
-  "lastUpdated": "2026-12-20T21:16:13.211Z",
+  "lastUpdated": "2026-12-20T21:26:11.779Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -406,9 +406,9 @@
     },
     "0002": {
       "doneScore": 125.51,
-      "liveScore": 15.35,
-      "ytp": 5,
-      "inGame": 1,
+      "liveScore": 15.9,
+      "ytp": 3,
+      "inGame": 3,
       "finished": 7,
       "byeStarters": 0,
       "emptySlots": 0
@@ -433,9 +433,9 @@
     },
     "0005": {
       "doneScore": 208.73,
-      "liveScore": 0.65,
-      "ytp": 2,
-      "inGame": 2,
+      "liveScore": 5.6,
+      "ytp": 1,
+      "inGame": 3,
       "finished": 9,
       "byeStarters": 0,
       "emptySlots": 0
@@ -497,8 +497,8 @@
     "0012": {
       "doneScore": 87.98,
       "liveScore": 0,
-      "ytp": 7,
-      "inGame": 0,
+      "ytp": 5,
+      "inGame": 2,
       "finished": 6,
       "byeStarters": 0,
       "emptySlots": 0
@@ -531,11 +531,11 @@
       "emptySlots": 0
     },
     "0016": {
-      "doneScore": 196.71,
-      "liveScore": 40.25,
+      "doneScore": 229.06,
+      "liveScore": 7.9,
       "ytp": 0,
-      "inGame": 3,
-      "finished": 10,
+      "inGame": 1,
+      "finished": 12,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -585,11 +585,11 @@
       "emptySlots": 0
     },
     "0022": {
-      "doneScore": 100.7,
-      "liveScore": 75.1,
+      "doneScore": 162.3,
+      "liveScore": 13.4,
       "ytp": 3,
-      "inGame": 6,
-      "finished": 4,
+      "inGame": 2,
+      "finished": 8,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -603,11 +603,11 @@
       "emptySlots": 0
     },
     "0024": {
-      "doneScore": 163.43,
-      "liveScore": 37.75,
+      "doneScore": 201.18,
+      "liveScore": 0,
       "ytp": 3,
-      "inGame": 2,
-      "finished": 8,
+      "inGame": 0,
+      "finished": 10,
       "byeStarters": 0,
       "emptySlots": 0
     }
@@ -851,5 +851,5 @@
     }
   },
   "fetchMode": "live",
-  "gamesInProgress": 9
+  "gamesInProgress": 11
 }
