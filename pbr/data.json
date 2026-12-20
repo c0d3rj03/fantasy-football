@@ -7742,7 +7742,7 @@
       "games_total": 16,
       "games_final": 1,
       "games_in_progress": 1,
-      "updated": "2026-12-20T00:05:49.077Z"
+      "updated": "2026-12-20T00:15:53.145Z"
     },
     "divisions": {
       "00": {
@@ -7904,6 +7904,35 @@
             }
           },
           {
+            "id": "0012",
+            "season_total": 1826.95,
+            "avg": 152.25,
+            "diff": 0,
+            "bonus": 0,
+            "name": "2 Roops, 1 Silva",
+            "came_from": "00",
+            "scores": {
+              "13": 149.55,
+              "14": 139.27,
+              "15": 17.7
+            },
+            "total": 306.52,
+            "cumulative": {
+              "13": 149.55,
+              "14": 288.82,
+              "15": 306.52
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 9,
+              "in_game": 1,
+              "done": 0,
+              "in_game_points": 17.7
+            }
+          },
+          {
             "id": "0009",
             "season_total": 1769.96,
             "avg": 147.5,
@@ -7924,41 +7953,12 @@
             },
             "place": null,
             "out_after": null,
-            "on_block": false,
+            "on_block": true,
             "live": {
               "ytp": 10,
               "in_game": 0,
               "done": 0,
               "in_game_points": 0
-            }
-          },
-          {
-            "id": "0012",
-            "season_total": 1826.95,
-            "avg": 152.25,
-            "diff": 0,
-            "bonus": 0,
-            "name": "2 Roops, 1 Silva",
-            "came_from": "00",
-            "scores": {
-              "13": 149.55,
-              "14": 139.27,
-              "15": 16.3
-            },
-            "total": 305.12,
-            "cumulative": {
-              "13": 149.55,
-              "14": 288.82,
-              "15": 305.12
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": true,
-            "live": {
-              "ytp": 9,
-              "in_game": 1,
-              "done": 0,
-              "in_game_points": 16.3
             }
           },
           {
@@ -7972,7 +7972,7 @@
             "scores": {
               "13": 127.71,
               "14": 61.87,
-              "15": 21.65
+              "15": 21.81
             },
             "total": 201.89,
             "cumulative": {
@@ -7986,7 +7986,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 21.65
+              "in_game_points": 21.81
             }
           }
         ]
@@ -8067,13 +8067,13 @@
             "scores": {
               "13": 118.86,
               "14": 100.25,
-              "15": 0.5
+              "15": 3.45
             },
-            "total": 220.93,
+            "total": 223.88,
             "cumulative": {
               "13": 120.18,
               "14": 220.43,
-              "15": 220.93
+              "15": 223.88
             },
             "place": null,
             "out_after": null,
@@ -8082,7 +8082,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0.5
+              "in_game_points": 3.45
             }
           },
           {
