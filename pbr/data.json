@@ -7742,7 +7742,7 @@
       "games_total": 16,
       "games_final": 2,
       "games_in_progress": 1,
-      "updated": "2026-12-20T03:55:51.594Z"
+      "updated": "2026-12-20T04:05:48.995Z"
     },
     "divisions": {
       "00": {
@@ -7751,6 +7751,34 @@
         "reference": 140.1,
         "ties": [],
         "teams": [
+          {
+            "id": "0001",
+            "season_total": 1678.5,
+            "avg": 139.88,
+            "diff": -0.22,
+            "bonus": 0,
+            "name": "Orcan Terror",
+            "scores": {
+              "13": 135.72,
+              "14": 148.15,
+              "15": 49.35
+            },
+            "total": 333.22,
+            "cumulative": {
+              "13": 135.72,
+              "14": 283.87,
+              "15": 333.22
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 7,
+              "in_game": 1,
+              "done": 2,
+              "in_game_points": 14.4
+            }
+          },
           {
             "id": "0010",
             "season_total": 1748.92,
@@ -7778,34 +7806,6 @@
               "in_game": 0,
               "done": 0,
               "in_game_points": 0
-            }
-          },
-          {
-            "id": "0001",
-            "season_total": 1678.5,
-            "avg": 139.88,
-            "diff": -0.22,
-            "bonus": 0,
-            "name": "Orcan Terror",
-            "scores": {
-              "13": 135.72,
-              "14": 148.15,
-              "15": 45.05
-            },
-            "total": 328.92,
-            "cumulative": {
-              "13": 135.72,
-              "14": 283.87,
-              "15": 328.92
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 7,
-              "in_game": 1,
-              "done": 2,
-              "in_game_points": 10.1
             }
           },
           {
@@ -7848,7 +7848,7 @@
             "scores": {
               "13": 78.69,
               "14": 151.77,
-              "15": 58.66
+              "15": 61.06
             },
             "total": 245.06,
             "cumulative": {
@@ -7862,7 +7862,7 @@
               "ytp": 5,
               "in_game": 4,
               "done": 1,
-              "in_game_points": 43.16
+              "in_game_points": 45.56
             }
           }
         ]
@@ -7884,13 +7884,13 @@
             "scores": {
               "13": 136.67,
               "14": 145.18,
-              "15": 30.5
+              "15": 35.4
             },
-            "total": 336.1,
+            "total": 341,
             "cumulative": {
               "13": 160.42,
               "14": 305.6,
-              "15": 336.1
+              "15": 341
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 8,
               "in_game": 2,
               "done": 0,
-              "in_game_points": 30.5
+              "in_game_points": 35.4
             }
           },
           {
@@ -7972,7 +7972,7 @@
             "scores": {
               "13": 127.71,
               "14": 61.87,
-              "15": 53.33
+              "15": 61.59
             },
             "total": 201.89,
             "cumulative": {
@@ -7986,7 +7986,7 @@
               "ytp": 7,
               "in_game": 2,
               "done": 1,
-              "in_game_points": 30.36
+              "in_game_points": 38.62
             }
           }
         ]
