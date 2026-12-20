@@ -7740,9 +7740,9 @@
     "live_week": 15,
     "live": {
       "games_total": 16,
-      "games_final": 10,
-      "games_in_progress": 4,
-      "updated": "2026-12-20T22:25:49.378Z"
+      "games_final": 11,
+      "games_in_progress": 3,
+      "updated": "2026-12-20T22:35:45.224Z"
     },
     "divisions": {
       "00": {
@@ -7819,13 +7819,13 @@
             "scores": {
               "13": 144.83,
               "14": 133.61,
-              "15": 106.28
+              "15": 110.98
             },
-            "total": 384.72,
+            "total": 389.42,
             "cumulative": {
               "13": 144.83,
               "14": 278.44,
-              "15": 384.72
+              "15": 389.42
             },
             "place": null,
             "out_after": null,
@@ -7834,7 +7834,7 @@
               "ytp": 1,
               "in_game": 2,
               "done": 7,
-              "in_game_points": 10.3
+              "in_game_points": 15
             }
           },
           {
@@ -7884,13 +7884,13 @@
             "scores": {
               "13": 136.67,
               "14": 145.18,
-              "15": 126.81
+              "15": 128.88
             },
-            "total": 432.41,
+            "total": 434.48,
             "cumulative": {
               "13": 160.42,
               "14": 305.6,
-              "15": 432.41
+              "15": 434.48
             },
             "place": null,
             "out_after": null,
@@ -7899,7 +7899,7 @@
               "ytp": 2,
               "in_game": 1,
               "done": 7,
-              "in_game_points": 7.81
+              "in_game_points": 9.88
             }
           },
           {
@@ -8037,13 +8037,13 @@
             "scores": {
               "13": 93.95,
               "14": 107.8,
-              "15": 80.11
+              "15": 89.41
             },
-            "total": 363.44,
+            "total": 372.74,
             "cumulative": {
               "13": 175.53,
               "14": 283.33,
-              "15": 363.44
+              "15": 372.74
             },
             "place": null,
             "out_after": null,
@@ -8052,7 +8052,7 @@
               "ytp": 0,
               "in_game": 3,
               "done": 7,
-              "in_game_points": 17
+              "in_game_points": 26.3
             }
           },
           {
