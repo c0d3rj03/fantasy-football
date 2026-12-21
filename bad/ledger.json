@@ -24,76 +24,55 @@
   "2026": {
    "updated": "2026-12-21",
    "stage": "Regular season over. Playoff field set (Weeks 15-17).",
-   "known": [
+   "prizes": [
     {
-     "award": "Consecutive Playoff Award (6 yrs)",
+     "award": "League Season Runner-Up",
+     "amount": 100
+    },
+    {
+     "award": "League Season Champion",
+     "amount": 300
+    },
+    {
+     "award": "Consecutive Playoff Award",
      "fid": "0001",
      "amount": 150,
      "streak": 6
     },
     {
-     "award": "Consecutive Playoff Award (4 yrs)",
+     "award": "Consecutive Playoff Award",
      "fid": "0003",
      "amount": 150,
      "streak": 4
     },
     {
-     "award": "Consecutive Playoff Award (3 yrs)",
+     "award": "Consecutive Playoff Award",
      "fid": "0010",
      "amount": 100,
      "streak": 3
     },
     {
-     "award": "Consecutive Playoff Award (2 yrs)",
+     "award": "Consecutive Playoff Award",
      "fid": "0009",
      "amount": 50,
      "streak": 2
     },
     {
-     "award": "Consecutive Playoff Award (1 yr)",
+     "award": "Consecutive Playoff Award",
      "fid": "0008",
      "amount": 0,
      "streak": 1
     },
     {
-     "award": "Consecutive Playoff Award (1 yr)",
+     "award": "Consecutive Playoff Award",
      "fid": "0005",
      "amount": 0,
      "streak": 1
-    }
-   ],
-   "possible": [
-    {
-     "award": "League Season Runner-Up",
-     "amount": 100,
-     "fids": [
-      "0003",
-      "0009",
-      "0001",
-      "0008",
-      "0005",
-      "0010"
-     ]
-    },
-    {
-     "award": "League Season Champion",
-     "amount": 300,
-     "fids": [
-      "0003",
-      "0009",
-      "0001",
-      "0008",
-      "0005",
-      "0010"
-     ]
     },
     {
      "award": "Dynasty Pot Award (champ 2 of last 3)",
      "amount": null,
-     "fids": [
-      "0001"
-     ],
-     "note": "Only Walla Walla Winos can win it (2024 champion). Any other champion: the rest of the pool carries over to 2027."
+     "note": "Only Walla Walla Winos can win it (2024 champ). If anyone else wins, the rest of the pool carries over to 2027."
     }
    ]
   }
