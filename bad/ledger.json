@@ -20,6 +20,84 @@
  "notes": {
   "2025": "The 2025 Dynasty Pot was sized from the old sheet's pool, which counted 2024 dues as $1,100 when $1,080 ($100 + $8 MFL share each) was charged. That made the prizes $20 more than the pool held. Joe covered the $20 as a commish gift, so the pool ends at $0 and 2026 starts fresh."
  },
+ "outlook": {
+  "2026": {
+   "updated": "2026-12-21",
+   "stage": "Regular season over. Playoff field set (Weeks 15-17).",
+   "known": [
+    {
+     "award": "Consecutive Playoff Award (6 yrs)",
+     "fid": "0001",
+     "amount": 150,
+     "streak": 6
+    },
+    {
+     "award": "Consecutive Playoff Award (4 yrs)",
+     "fid": "0003",
+     "amount": 150,
+     "streak": 4
+    },
+    {
+     "award": "Consecutive Playoff Award (3 yrs)",
+     "fid": "0010",
+     "amount": 100,
+     "streak": 3
+    },
+    {
+     "award": "Consecutive Playoff Award (2 yrs)",
+     "fid": "0009",
+     "amount": 50,
+     "streak": 2
+    },
+    {
+     "award": "Consecutive Playoff Award (1 yr)",
+     "fid": "0008",
+     "amount": 0,
+     "streak": 1
+    },
+    {
+     "award": "Consecutive Playoff Award (1 yr)",
+     "fid": "0005",
+     "amount": 0,
+     "streak": 1
+    }
+   ],
+   "possible": [
+    {
+     "award": "League Season Runner-Up",
+     "amount": 100,
+     "fids": [
+      "0003",
+      "0009",
+      "0001",
+      "0008",
+      "0005",
+      "0010"
+     ]
+    },
+    {
+     "award": "League Season Champion",
+     "amount": 300,
+     "fids": [
+      "0003",
+      "0009",
+      "0001",
+      "0008",
+      "0005",
+      "0010"
+     ]
+    },
+    {
+     "award": "Dynasty Pot Award (champ 2 of last 3)",
+     "amount": null,
+     "fids": [
+      "0001"
+     ],
+     "note": "Only Walla Walla Winos can win it (2024 champion). Any other champion: the rest of the pool carries over to 2027."
+    }
+   ]
+  }
+ },
  "teams": {
   "0001": {
    "names": {

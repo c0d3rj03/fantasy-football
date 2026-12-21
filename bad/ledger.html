@@ -255,7 +255,7 @@
           <td class="py-1 pr-3 text-slate-400">${esc(a.award)}</td><td class="py-1 pr-3 font-semibold text-slate-100">${esc(teamName(a.fid, y))}</td>
           <td class="py-1 pr-3 text-right num text-amber-400">${money(a.amount)}</td><td class="py-1 text-right num text-slate-400">${money(pool)}</td></tr>`; }).join('')}</tbody></table>
           <p class="text-xs text-slate-500 mt-2">Prizes booked ${esc([...new Set(ordered.map(a => a.date))].join(', '))}. A winner can keep part of a prize toward next year's dues.</p>`
-        : `<p class="text-slate-400">Prizes for ${y} are added after the playoffs (Weeks 15-17).</p>`;
+        : outlookBody(y, r2(p.carry + p.dues + p.shares + p.mfl + p.other));
       const gift = p.gift ? line('+ Commish gift', money(p.gift), { tone: 'text-sky-400' }) : '';
       const adj = p.other ? line('+ Adjustments', money(p.other, true)) : '';
       const note = (S.ledger.notes || {})[y];
@@ -267,11 +267,38 @@
           ${line(`− MFL fee <span class="text-xs text-slate-500">${p.shares ? 'covered by the MFL shares' : 'changes each year'}</span>`, money(p.mfl, true), { tone: 'text-red-400' })}
           ${adj}
           ${line('= Season prize pool', money(r2(p.carry + p.dues + p.shares + p.mfl + p.other), true), { total: true })}
-          ${expand('prizes', `− Prizes won ${!aw.length && now ? '<span class="text-xs text-slate-500">after the playoffs</span>' : ''}`, money(-(p.season + p.dynasty), true), 'text-amber-400', prizeBody)}
+          ${expand('prizes', `− Prizes won ${!aw.length && now ? `<span class="text-xs text-slate-500">${(S.ledger.outlook || {})[y] ? 'known and possible, tap to see' : 'after the playoffs'}</span>` : ''}`, money(-(p.season + p.dynasty), true), 'text-amber-400', prizeBody)}
           ${gift}
           ${line(p.booked ? `= Carryover to ${y + 1}` : '= Pool now', money(p.end, true), { total: true, tone: p.end < 0 ? 'text-red-400 text-lg' : 'text-emerald-400 text-lg' })}
           ${note ? `<p class="text-xs text-slate-400 mt-2">${esc(note)}</p>` : ''}
         </div>`;
+    }
+
+    // Prizes not booked yet: what is already known (consecutive playoff awards, set once the regular
+    // season ends) and what is still possible (champion, runner-up, Dynasty Pot), from ledger.json "outlook".
+    function outlookBody(y, pool) {
+      const o = (S.ledger.outlook || {})[y];
+      if (!o) return `<p class="text-slate-400">Prizes for ${y} are added after the playoffs (Weeks 15-17).</p>`;
+      const names = fs => fs.map(f => esc(teamName(f, y))).join(', ');
+      const head = `<thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500">
+          <th class="py-1 pr-3">Prize</th><th class="py-1 pr-3">Winner</th><th class="py-1 pr-3 text-right">Amount</th><th class="py-1 text-right">Pool left</th></tr></thead>`;
+      const known = (o.known || []).map(a => { pool = r2(pool - a.amount); return `<tr>
+          <td class="py-1 pr-3 text-slate-400">${esc(a.award)}</td><td class="py-1 pr-3 font-semibold text-slate-100">${esc(teamName(a.fid, y))}</td>
+          <td class="py-1 pr-3 text-right num ${a.amount ? 'text-amber-400' : 'text-slate-600'}">${money(a.amount)}</td><td class="py-1 text-right num text-slate-400">${money(pool)}</td></tr>`; }).join('');
+      const possible = (o.possible || []).map(a => {
+        const amt = a.amount == null ? pool : a.amount;
+        if (a.amount != null) pool = r2(pool - a.amount);
+        return `<tr>
+          <td class="py-1 pr-3 text-slate-400">${esc(a.award)}</td>
+          <td class="py-1 pr-3 text-slate-300">${a.fids.length > 1 ? `<span class="text-[11px] text-slate-500">one of</span> ${names(a.fids)}` : names(a.fids)}${a.note ? `<div class="text-[11px] text-slate-500">${esc(a.note)}</div>` : ''}</td>
+          <td class="py-1 pr-3 text-right num text-amber-400/70">${money(amt)}</td><td class="py-1 text-right num text-slate-400">${a.amount == null ? '' : money(pool)}</td></tr>`;
+      }).join('');
+      const sect = (t, c) => `<tr><td colspan="4" class="pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider ${c}">${t}</td></tr>`;
+      return `<p class="text-xs text-slate-400 mb-1">${esc(o.stage || '')} Nothing is booked until the playoffs end.</p>
+        <table class="w-full text-sm">${head}<tbody class="divide-y divide-slate-800/60">
+          ${known ? sect('Known', 'text-emerald-400') + known : ''}
+          ${possible ? sect('Still possible', 'text-amber-400') + possible : ''}</tbody></table>
+        <p class="text-xs text-slate-500 mt-2">Consecutive playoff awards: 2 straight years $50, 3 years $100, 4 or more $150. Updated ${esc(o.updated)}.</p>`;
     }
 
     // ---- Tabs
