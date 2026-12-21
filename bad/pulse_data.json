@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T11:46:09.697Z",
+  "updated": "2026-12-21T11:46:29.631Z",
   "season": "2026",
   "through_week": 14,
   "rules": {
@@ -366,9 +366,9 @@
       "level_label": "Tender",
       "trend": "worsening",
       "out_after": null,
-      "last_pickup": 1797171385,
+      "last_pickup": 1797776001,
       "last_trade": 1788219220,
-      "last_move": 1797171385,
+      "last_move": 1797776001,
       "weeks": [
         {
           "week": 1,
@@ -2061,22 +2061,9 @@
   ],
   "watch": {
     "week": 15,
-    "checked": "2026-12-17T11:46:09.697Z",
+    "checked": "2026-12-21T11:46:29.631Z",
     "injuries_checked": true,
-    "items": [
-      {
-        "id": "0008",
-        "name": "Joey B & the Mahomies",
-        "flags": [
-          {
-            "kind": "inactive",
-            "player": "Jeremiyah Love (RB, ARI)",
-            "label": "IR-R",
-            "kickoff": 1797800700
-          }
-        ]
-      }
-    ],
+    "items": [],
     "posted_on": null
   },
   "injury_cache": {
