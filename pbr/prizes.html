@@ -16,6 +16,8 @@
     body {
       font-family: 'Inter', sans-serif;
     }
+    details.collapsible > summary::-webkit-details-marker { display: none; }
+    details.collapsible:not([open]) .chev { transform: rotate(-90deg); }
   </style>
 </head>
 
@@ -60,40 +62,37 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-4 mt-8 space-y-8">
+  <main class="max-w-7xl mx-auto px-4 mt-4 md:mt-8 space-y-4 md:space-y-8">
 
-    <!-- Total Prize Pool Summary Banner -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-center shadow-md">
+    <!-- Prize Pool Summary -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl px-5 py-4 shadow-md flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+      <div class="flex items-baseline justify-between sm:block sm:pr-6 sm:border-r sm:border-slate-800">
         <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">2026 Prize Pool</div>
-        <div id="pool-total" class="text-3xl font-black text-emerald-400 mt-1">$1,227</div>
-        <a href="ledger.html" class="text-[11px] text-slate-500 hover:text-amber-400">after the MFL fee · see the Ledger →</a>
+        <div class="text-right sm:text-left">
+          <div id="pool-total" class="text-2xl sm:text-3xl font-black text-emerald-400 leading-tight">$1,227</div>
+          <a href="ledger.html" class="text-[11px] text-slate-500 hover:text-amber-400">after the MFL fee · Ledger →</a>
+        </div>
       </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-center shadow-md">
-        <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">Weekly Prizes</div>
-        <div class="text-3xl font-black text-amber-400 mt-1">$120 <span
-            class="text-xs text-slate-500 font-normal">($10/wk)</span></div>
-      </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-center shadow-md">
-        <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">Quarterly Awards</div>
-        <div class="text-3xl font-black text-amber-400 mt-1">$240 <span
-            class="text-xs text-slate-500 font-normal">($20/ea)</span></div>
-      </div>
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-center shadow-md">
-        <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">Season Champion</div>
-        <div class="text-3xl font-black text-amber-400 mt-1">$200</div>
+      <div class="grid grid-cols-3 gap-2 flex-1 text-center sm:text-left">
+        <div><div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Weekly</div>
+          <div class="text-lg font-black text-amber-400">$120 <span class="text-[11px] text-slate-500 font-normal">$10/wk</span></div></div>
+        <div><div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Quarterly</div>
+          <div class="text-lg font-black text-amber-400">$240 <span class="text-[11px] text-slate-500 font-normal">$20 ea</span></div></div>
+        <div><div class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Champion</div>
+          <div class="text-lg font-black text-amber-400">$200</div></div>
       </div>
     </div>
 
     <!-- Champion's Trophy -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+    <details class="collapsible bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl" open>
+      <summary class="flex items-center justify-between gap-3 cursor-pointer select-none list-none">
+        <h2 class="text-lg font-black text-amber-400 flex items-center gap-2"><span>🏆</span> The Champion's Trophy</h2>
+        <span class="chev text-slate-500 text-sm transition-transform">▼</span>
+      </summary>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-center mt-4">
         <img src="trophy.jpg" alt="The PBR champion's trophy: a crooked crown on a throne of football players, above a riveted steel drum with bands for the champions and the Upper, Middle and Lower divisions"
           class="md:col-span-2 w-full max-w-sm mx-auto rounded-xl border border-slate-800 shadow-lg" loading="lazy">
         <div class="md:col-span-3 space-y-4">
-          <h2 class="text-lg font-black text-amber-400 flex items-center gap-2">
-            <span>🏆</span> The Champion's Trophy
-          </h2>
           <p class="text-sm text-slate-300">Three tiers, twelve houses, one throne. Climb the ladder, or get cast down.
             Each title adds a fin to the crown, and the champion's name is chiseled into the band.</p>
           <div>
@@ -109,45 +108,51 @@
           </div>
         </div>
       </div>
-    </section>
+    </details>
 
     <!-- Section 1: Weekly High Scorers ($10) -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-black text-amber-400 flex items-center gap-2">
-          <span>💰</span> Weekly High Scorers ($10)
-        </h2>
-        <span class="text-xs text-slate-400 font-semibold">Weeks 1 – 12</span>
-      </div>
+    <details class="collapsible bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl" open>
+        <summary class="flex items-center justify-between gap-3 cursor-pointer select-none list-none">
+          <h2 class="text-lg font-black text-amber-400 flex items-center gap-2"><span>💰</span> Weekly High Scorers ($10)</h2>
+          <span class="flex items-center gap-3"><span class="text-xs text-slate-400 font-semibold">Weeks 1 – 12</span><span class="chev text-slate-500 text-sm transition-transform">▼</span></span>
+        </summary>
+        <div class="mt-4">
       <div id="weekly-winners-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-    </section>
+    </div>
+      </details>
 
     <!-- Section 2: Quarterly Awards ($20) -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-black text-amber-400 flex items-center gap-2">
-          <span>🏅</span> Quarterly Awards ($20)
-        </h2>
-      </div>
+    <details class="collapsible bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl" open>
+        <summary class="flex items-center justify-between gap-3 cursor-pointer select-none list-none">
+          <h2 class="text-lg font-black text-amber-400 flex items-center gap-2"><span>🏅</span> Quarterly Awards ($20)</h2>
+          <span class="flex items-center gap-3"><span class="chev text-slate-500 text-sm transition-transform">▼</span></span>
+        </summary>
+        <div class="mt-4">
       <div id="quarterly-awards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-    </section>
+    </div>
+      </details>
 
     <!-- Section 3 & 4: Postseason Payouts & Dynasty / Empire Pot -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-start">
 
       <!-- Postseason & Championship Payouts -->
-      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-        <h2 class="text-lg font-black text-amber-400 flex items-center gap-2 mb-4">
-          <span>👑</span> Postseason & Championship Payouts
-        </h2>
+      <details class="collapsible bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl" open>
+        <summary class="flex items-center justify-between gap-3 cursor-pointer select-none list-none">
+          <h2 class="text-lg font-black text-amber-400 flex items-center gap-2"><span>👑</span> Postseason &amp; Championship Payouts</h2>
+          <span class="flex items-center gap-3"><span class="chev text-slate-500 text-sm transition-transform">▼</span></span>
+        </summary>
+        <div class="mt-4">
         <div class="space-y-3 text-sm" id="postseason-payouts-list"></div>
-      </section>
+      </div>
+      </details>
 
       <!-- Dynasty & Empire Pot -->
-      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-        <h2 class="text-lg font-black text-amber-400 flex items-center gap-2 mb-4">
-          <span>🏰</span> Dynasty & Empire Pot
-        </h2>
+      <details class="collapsible bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl" open>
+        <summary class="flex items-center justify-between gap-3 cursor-pointer select-none list-none">
+          <h2 class="text-lg font-black text-amber-400 flex items-center gap-2"><span>🏰</span> Dynasty &amp; Empire Pot</h2>
+          <span class="flex items-center gap-3"><span class="chev text-slate-500 text-sm transition-transform">▼</span></span>
+        </summary>
+        <div class="mt-4">
         <div class="space-y-3 text-sm">
           <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 shadow-inner">
             <div class="flex justify-between items-center mb-1">
@@ -168,13 +173,19 @@
             <ul id="consecutive-list" class="mt-2 space-y-1 text-xs"></ul>
           </div>
         </div>
-      </section>
+      </div>
+      </details>
 
     </div>
 
   </main>
 
   <script>
+    // Phones: start every section collapsed so the page is a short list of headings; tap one to open it.
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      document.querySelectorAll('details.collapsible').forEach(d => d.removeAttribute('open'));
+    }
+
     let leagueData = null;
     let ledger = null;   // ledger.json (pool, prize history)
     let earned = null;   // LedgerAwards.earnedAwards: { awards, pending }
