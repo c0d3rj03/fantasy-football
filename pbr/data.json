@@ -7740,9 +7740,9 @@
     "live_week": 15,
     "live": {
       "games_total": 16,
-      "games_final": 12,
-      "games_in_progress": 2,
-      "updated": "2026-12-21T00:15:49.086Z"
+      "games_final": 13,
+      "games_in_progress": 1,
+      "updated": "2026-12-21T00:25:51.758Z"
     },
     "divisions": {
       "00": {
@@ -7762,22 +7762,22 @@
             "scores": {
               "13": 124.89,
               "14": 176.87,
-              "15": 132.03
+              "15": 133.88
             },
-            "total": 462.01,
+            "total": 463.86,
             "cumulative": {
               "13": 153.11,
               "14": 329.98,
-              "15": 462.01
+              "15": 463.86
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 18.45
+              "in_game": 1,
+              "done": 8,
+              "in_game_points": 16.2
             }
           },
           {
@@ -7790,22 +7790,22 @@
             "scores": {
               "13": 135.72,
               "14": 148.15,
-              "15": 138.33
+              "15": 138.37
             },
-            "total": 422.2,
+            "total": 422.24,
             "cumulative": {
               "13": 135.72,
               "14": 283.87,
-              "15": 422.2
+              "15": 422.24
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 11.23
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           },
           {
@@ -7819,13 +7819,13 @@
             "scores": {
               "13": 144.83,
               "14": 133.61,
-              "15": 121.77
+              "15": 127.09
             },
-            "total": 400.21,
+            "total": 405.53,
             "cumulative": {
               "13": 144.83,
               "14": 278.44,
-              "15": 400.21
+              "15": 405.53
             },
             "place": null,
             "out_after": null,
@@ -7834,7 +7834,7 @@
               "ytp": 1,
               "in_game": 1,
               "done": 8,
-              "in_game_points": 10.09
+              "in_game_points": 15.41
             }
           },
           {
@@ -7848,7 +7848,7 @@
             "scores": {
               "13": 78.69,
               "14": 151.77,
-              "15": 118.85
+              "15": 120.55
             },
             "total": 245.06,
             "cumulative": {
@@ -7862,7 +7862,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 20.3
+              "in_game_points": 22
             }
           }
         ]
@@ -7873,6 +7873,36 @@
         "reference": 152.25,
         "ties": [],
         "teams": [
+          {
+            "id": "0007",
+            "season_total": 1633.91,
+            "avg": 136.16,
+            "diff": -16.09,
+            "bonus": 80.43,
+            "name": "Norsemen",
+            "came_from": "02",
+            "mfl_bonus": 80.43,
+            "scores": {
+              "13": 111.91,
+              "14": 124.3,
+              "15": 129.37
+            },
+            "total": 446.01,
+            "cumulative": {
+              "13": 192.34,
+              "14": 316.64,
+              "15": 446.01
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 1,
+              "in_game": 2,
+              "done": 7,
+              "in_game_points": 44.93
+            }
+          },
           {
             "id": "0009",
             "season_total": 1769.96,
@@ -7897,39 +7927,9 @@
             "on_block": false,
             "live": {
               "ytp": 2,
-              "in_game": 1,
-              "done": 7,
-              "in_game_points": 21.14
-            }
-          },
-          {
-            "id": "0007",
-            "season_total": 1633.91,
-            "avg": 136.16,
-            "diff": -16.09,
-            "bonus": 80.43,
-            "name": "Norsemen",
-            "came_from": "02",
-            "mfl_bonus": 80.43,
-            "scores": {
-              "13": 111.91,
-              "14": 124.3,
-              "15": 129.09
-            },
-            "total": 445.73,
-            "cumulative": {
-              "13": 192.34,
-              "14": 316.64,
-              "15": 445.73
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 44.65
+              "in_game": 0,
+              "done": 8,
+              "in_game_points": 0
             }
           },
           {
@@ -7984,9 +7984,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 11.75
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           }
         ]
@@ -8008,22 +8008,22 @@
             "scores": {
               "13": 93.95,
               "14": 107.8,
-              "15": 107.21
+              "15": 108.11
             },
-            "total": 390.54,
+            "total": 391.44,
             "cumulative": {
               "13": 175.53,
               "14": 283.33,
-              "15": 390.54
+              "15": 391.44
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 3,
-              "done": 7,
-              "in_game_points": 44.1
+              "in_game": 1,
+              "done": 9,
+              "in_game_points": 19.4
             }
           },
           {
@@ -8095,7 +8095,7 @@
             "scores": {
               "13": 80.62,
               "14": 85.09,
-              "15": 48.8
+              "15": 52.7
             },
             "total": 165.71,
             "cumulative": {
@@ -8109,7 +8109,7 @@
               "ytp": 2,
               "in_game": 1,
               "done": 6,
-              "in_game_points": 6.9
+              "in_game_points": 10.8
             }
           }
         ]
