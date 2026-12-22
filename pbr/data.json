@@ -7742,7 +7742,7 @@
       "games_total": 16,
       "games_final": 15,
       "games_in_progress": 1,
-      "updated": "2026-12-22T01:45:42.334Z"
+      "updated": "2026-12-22T01:55:46.092Z"
     },
     "divisions": {
       "00": {
@@ -7914,13 +7914,13 @@
             "scores": {
               "13": 111.91,
               "14": 124.3,
-              "15": 127.37
+              "15": 129.67
             },
-            "total": 444.01,
+            "total": 446.31,
             "cumulative": {
               "13": 192.34,
               "14": 316.64,
-              "15": 444.01
+              "15": 446.31
             },
             "place": null,
             "out_after": null,
@@ -7929,7 +7929,7 @@
               "ytp": 0,
               "in_game": 1,
               "done": 9,
-              "in_game_points": 0
+              "in_game_points": 2.3
             }
           },
           {
