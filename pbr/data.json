@@ -7740,9 +7740,9 @@
     "live_week": 15,
     "live": {
       "games_total": 16,
-      "games_final": 15,
-      "games_in_progress": 1,
-      "updated": "2026-12-22T04:15:42.793Z"
+      "games_final": 16,
+      "games_in_progress": 0,
+      "updated": "2026-12-22T04:25:40.579Z"
     },
     "divisions": {
       "00": {
@@ -7775,9 +7775,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 6.06
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -7897,9 +7897,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 2.7
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -7927,9 +7927,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 9,
-              "in_game_points": 5.7
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -7956,9 +7956,9 @@
             "on_block": true,
             "live": {
               "ytp": 0,
-              "in_game": 2,
-              "done": 8,
-              "in_game_points": 24.65
+              "in_game": 0,
+              "done": 10,
+              "in_game_points": 0
             }
           },
           {
@@ -8095,7 +8095,7 @@
             "scores": {
               "13": 80.62,
               "14": 85.09,
-              "15": 63.6
+              "15": 69.5
             },
             "total": 165.71,
             "cumulative": {
@@ -8107,9 +8107,9 @@
             "on_block": false,
             "live": {
               "ytp": 0,
-              "in_game": 1,
-              "done": 8,
-              "in_game_points": 9.1
+              "in_game": 0,
+              "done": 9,
+              "in_game_points": 0
             }
           }
         ]
