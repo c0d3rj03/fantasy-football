@@ -7740,9 +7740,9 @@
     "live_week": 15,
     "live": {
       "games_total": 16,
-      "games_final": 16,
-      "games_in_progress": 0,
-      "updated": "2026-12-22T04:25:40.579Z"
+      "games_final": 15,
+      "games_in_progress": 1,
+      "updated": "2026-12-22T04:36:02.600Z"
     },
     "divisions": {
       "00": {
