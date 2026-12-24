@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T11:46:17.279Z",
+  "updated": "2026-12-24T11:46:16.632Z",
   "season": "2026",
   "through_week": 15,
   "rules": {
@@ -1211,9 +1211,9 @@
       "level_label": "Tender",
       "trend": "worsening",
       "out_after": null,
-      "last_pickup": 1796835600,
+      "last_pickup": 1798045200,
       "last_trade": 1788368815,
-      "last_move": 1796835600,
+      "last_move": 1798045200,
       "weeks": [
         {
           "week": 1,
@@ -1826,9 +1826,9 @@
       "level_label": "Healthy",
       "trend": "steady",
       "out_after": null,
-      "last_pickup": 1797440400,
+      "last_pickup": 1798060089,
       "last_trade": 1796579629,
-      "last_move": 1797440400,
+      "last_move": 1798060089,
       "weeks": [
         {
           "week": 1,
@@ -1998,9 +1998,9 @@
       "trend": "steady",
       "out_after": 14,
       "out_note": "missed the playoffs",
-      "last_pickup": 1795626000,
+      "last_pickup": 1798045200,
       "last_trade": 1795514426,
-      "last_move": 1795626000,
+      "last_move": 1798045200,
       "weeks": [
         {
           "week": 1,
@@ -2131,7 +2131,13 @@
       ]
     }
   ],
-  "watch": null,
+  "watch": {
+    "week": 16,
+    "checked": "2026-12-24T11:46:16.632Z",
+    "injuries_checked": true,
+    "items": [],
+    "posted_on": null
+  },
   "injury_cache": {
     "1": {
       "15329": null,
