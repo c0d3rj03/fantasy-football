@@ -13,15 +13,9 @@
   <style>
     body { font-family: 'Inter', sans-serif; }
     .num { font-variant-numeric: tabular-nums; }
-    /* Waterfall colors: palette slot 1 (blue, money in) and slot 8 (red, money out); totals neutral. */
-    :root { --wf-in: #338ced; --wf-out: #eb6263; --wf-total: #94a3b8; --wf-line: #475569; --wf-text: #cbd5e1; --wf-gap: #0f172a; }
-    @media (prefers-color-scheme: light) {
-      :root { --wf-in: #257de0; --wf-out: #ec4647; --wf-total: #64748b; --wf-line: #cbd5e1; --wf-text: #334155; --wf-gap: #ffffff; }
-    }
     .tab-on { background: rgb(var(--c-amber-500)); color: rgb(var(--c-slate-950)); }
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { color: rgb(var(--c-amber-300)); }
-    #tip { pointer-events: none; }
   </style>
 </head>
 
@@ -71,22 +65,8 @@
     <!-- KPI tiles -->
     <section id="tiles" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></section>
 
-    <!-- Pool flow -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-        <h2 class="text-base font-black text-amber-400 flex items-center gap-2"><span>🌊</span> Prize pool flow <span id="flow-year" class="text-slate-400 font-semibold text-sm"></span></h2>
-        <div class="flex items-center gap-3 text-[11px] text-slate-400">
-          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--wf-total)"></span>Balance</span>
-          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--wf-in)"></span>Money in</span>
-          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--wf-out)"></span>Money out</span>
-        </div>
-      </div>
-      <div class="relative">
-        <svg id="flow" class="w-full" viewBox="0 0 760 260" role="img" aria-label="Prize pool waterfall"></svg>
-        <div id="tip" class="hidden absolute z-10 px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 border border-slate-700 text-slate-100 shadow-lg"></div>
-      </div>
-      <p id="flow-note" class="text-xs text-slate-400 mt-2"></p>
-    </section>
+    <!-- Season statement: the pool math as a calculated table (replaces the old waterfall chart) -->
+    <section id="statement" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl"></section>
 
     <!-- Tabs -->
     <section class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
@@ -249,60 +229,54 @@
       ].join('');
     }
 
-    function renderFlow(p) {
-      document.getElementById('flow-year').textContent = `· ${p.year}${p.live ? ' (so far)' : ''}`;
-      const steps = [
-        { label: 'Carryover', v: p.carry, total: true },
-        { label: 'Dues', v: p.dues },
-        ...(p.shares ? [{ label: 'MFL shares', v: p.shares }] : []),
-        { label: 'MFL fee', v: p.mfl },
-        ...(p.other ? [{ label: 'Adjustments', v: p.other }] : []),
-        { label: p.live ? 'Season awards (earned)' : 'Season awards', v: -p.season },
-        { label: 'Dynasty awards', v: -p.dynasty },
-        { label: p.live ? 'Pool left' : 'Ending pool', v: p.end, total: true }
-      ];
-      let run = 0;
-      for (const s of steps) {
-        if (s.total) { s.a = 0; s.b = s.v; run = s.v; } else { s.a = run; s.b = run + s.v; run = s.b; }
-      }
-      const W = 760, H = 260, L = 56, R = 8, T = 22, B = 44;
-      const max = Math.max(...steps.map(s => Math.max(s.a, s.b)), 1);
-      const y = v => T + (H - T - B) * (1 - v / max);
-      const bw = (W - L - R) / steps.length;
-      const tickStep = max > 2000 ? 500 : max > 800 ? 250 : 100;
-      let g = '';
-      for (let t = 0; t <= max; t += tickStep) {
-        g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--wf-line)" stroke-width="1" ${t ? 'stroke-dasharray="2 4"' : ''}/>`;
-        g += `<text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10" fill="var(--wf-text)">$${t.toLocaleString()}</text>`;
-      }
-      steps.forEach((s, i) => {
-        const x = L + i * bw + 6, w = bw - 12;
-        const top = y(Math.max(s.a, s.b)), h = Math.max(Math.abs(y(s.a) - y(s.b)), s.v ? 2 : 0);
-        const color = s.total ? 'var(--wf-total)' : s.v >= 0 ? 'var(--wf-in)' : 'var(--wf-out)';
-        const sign = s.total ? '' : s.v >= 0 ? '+' : '';
-        g += `<g class="wf" data-tip="${esc(s.label)}: ${sign}${money(s.v, true)}${s.total ? '' : ` → ${money(s.b, true)}`}">
-          <rect x="${x - 4}" y="${T}" width="${w + 8}" height="${H - T - B}" fill="transparent"/>
-          <rect x="${x}" y="${top}" width="${w}" height="${h}" rx="4" fill="${color}" stroke="var(--wf-gap)" stroke-width="2"/>
-          <text x="${x + w / 2}" y="${top - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--wf-text)">${sign}${money(s.v, s.v % 1 !== 0)}</text>
-          <text x="${x + w / 2}" y="${H - B + 16}" text-anchor="middle" font-size="10.5" fill="var(--wf-text)">${esc(s.label.replace(' (earned)', ''))}</text>
-          ${s.label.includes('(earned)') ? `<text x="${x + w / 2}" y="${H - B + 29}" text-anchor="middle" font-size="9.5" fill="var(--wf-text)" opacity=".7">earned so far</text>` : ''}
-        </g>`;
-        if (i < steps.length - 1) g += `<line x1="${x + w}" x2="${x + bw}" y1="${y(s.b)}" y2="${y(s.b)}" stroke="var(--wf-total)" stroke-width="1" stroke-dasharray="3 3"/>`;
-      });
-      const svg = document.getElementById('flow');
-      svg.innerHTML = g;
-      const tip = document.getElementById('tip');
-      svg.querySelectorAll('.wf').forEach(el => {
-        el.onmousemove = ev => {
-          const box = svg.parentElement.getBoundingClientRect();
-          tip.textContent = el.dataset.tip; tip.classList.remove('hidden');
-          tip.style.left = Math.min(ev.clientX - box.left + 12, box.width - 220) + 'px'; tip.style.top = (ev.clientY - box.top - 34) + 'px';
-        };
-        el.onmouseleave = () => tip.classList.add('hidden');
-      });
-      document.getElementById('flow-note').textContent = p.live
-        ? `Payouts open on LeagueSafe after the season. Still open: ${p.pending.map(x => x.award + (x.amount ? ` (${money(x.amount)})` : '')).join(', ')}.`
-        : `Dues for later seasons (${money(p.future)}) sit in the same LeagueSafe league but are not part of this pool.`;
+    // The season's pool math as a statement: each line adds or takes away, the totals are calculated.
+    function renderStatement(p) {
+      const y = p.year, live = p.live;
+      const line = (label, v, o = {}) => `<div class="flex justify-between items-baseline gap-3 py-2 ${o.total ? 'border-t border-slate-600 font-black' : 'border-t border-slate-800/70'}">
+          <span class="${o.total ? 'text-slate-100' : 'text-slate-300'}">${label}</span>
+          <span class="num font-bold ${o.tone || 'text-slate-100'} ${o.total ? 'text-lg' : ''}">${v}</span></div>`;
+      const expand = (label, v, tone, body) => `<details class="group border-t border-slate-800/70">
+          <summary class="cursor-pointer select-none flex justify-between items-baseline gap-3 py-2">
+            <span class="text-slate-300"><span class="inline-block w-3 text-slate-500 group-open:rotate-90 transition-transform">›</span> ${label}</span>
+            <span class="num font-bold ${tone}">${v}</span></summary>
+          <div class="pl-4 pb-3 text-sm">${body}</div></details>`;
+      // Dues: one row per team (the 2021 season also carries the MFL share).
+      const dues = S.ledger.entries.filter(e => ['dues', 'mfl_share'].includes(e.type) && e.season === y);
+      const byTeam = fids().map(f => ({ f, es: dues.filter(e => e.fid === f) })).filter(t => t.es.length);
+      const duesBody = `<div class="overflow-x-auto"><table class="w-full text-sm"><tbody class="divide-y divide-slate-800/60">${byTeam.map(t => {
+          const d = t.es.find(e => e.type === 'dues') || t.es[0];
+          const share = sum(t.es.filter(e => e.type === 'mfl_share'));
+          return `<tr><td class="py-1 pr-3"><span class="font-semibold text-slate-100">${esc(teamName(t.f, y))}</span> <span class="text-[11px] text-slate-500">${esc(ownerName(t.f, y))}</span></td>
+            <td class="py-1 pr-3 text-right num text-sky-400">${money(sum(t.es), true)}${share ? ` <span class="text-[11px] text-slate-500">incl. ${money(share, true)} MFL</span>` : ''}</td>
+            <td class="py-1 text-xs text-slate-400">${esc(d.date)}${d.via ? ' · ' + esc(d.via) : ''}</td></tr>`; }).join('')}</tbody></table></div>
+        <p class="text-xs text-slate-500 mt-2">${y > 2021 ? `Dues for ${y} were paid in ${y - 1}, into the ${y - 1} LeagueSafe league.` : 'The 2021 and 2022 dues were paid together in 2021.'}</p>`;
+      // Prizes in the order they come off the pool, with what is left after each.
+      let pool = r2(p.carry + p.dues + p.shares + p.mfl + p.other);
+      const aw = seasonAwards(y).list;
+      const prizeTable = list => list.length ? `<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500">
+          <th class="py-1 pr-3">Prize</th><th class="py-1 pr-3">Winner</th><th class="py-1 pr-3 text-right">Amount</th><th class="py-1 text-right">Pool left</th></tr></thead>
+          <tbody class="divide-y divide-slate-800/60">${list.map(a => { pool = r2(pool - a.amount); return `<tr>
+          <td class="py-1 pr-3 text-slate-400">${esc(a.award)}</td><td class="py-1 pr-3 font-semibold text-slate-100">${esc(teamName(a.fid, y))}</td>
+          <td class="py-1 pr-3 text-right num text-amber-400">${money(a.amount, true)}</td><td class="py-1 text-right num text-slate-400">${money(pool, true)}</td></tr>`; }).join('')}</tbody></table></div>`
+        : '<p class="text-slate-400">None yet.</p>';
+      const seasonList = aw.filter(a => !DYNASTY.test(a.award)), dynList = aw.filter(a => DYNASTY.test(a.award));
+      const open = live ? p.pending : [];
+      const openAmt = sum(open.filter(x => x.amount), x => x.amount);
+      const startPool = r2(p.carry + p.dues + p.shares + p.mfl + p.other);
+      document.getElementById('statement').innerHTML = `
+        <h2 class="text-base font-black text-amber-400 flex items-center gap-2 mb-1"><span>🧾</span> ${y} prize pool${live ? ' <span class="text-slate-400 font-semibold text-sm">· so far</span>' : ''}</h2>
+        <div class="text-sm max-w-2xl">
+          ${line(`Carryover${y > 2021 ? ` from ${y - 1}` : ''}`, money(p.carry, true))}
+          ${expand(`+ Dues <span class="text-xs text-slate-500">${byTeam.length} teams${p.shares ? `, incl. ${money(p.shares, true)} MFL shares` : ''}</span>`, money(p.dues + p.shares, true), 'text-sky-400', duesBody)}
+          ${line('− MFL fee <span class="text-xs text-slate-500">hosting, paid from the pot</span>', money(p.mfl, true), { tone: 'text-red-400' })}
+          ${p.other ? line('± Refunds and adjustments', money(p.other, true)) : ''}
+          ${line('= Season prize pool', money(startPool, true), { total: true })}
+          ${expand(`− Season awards <span class="text-xs text-slate-500">${seasonList.length} prize${seasonList.length === 1 ? '' : 's'}${live ? ' earned so far' : ''}</span>`, money(-p.season, true), 'text-amber-400', prizeTable(seasonList))}
+          ${expand(`− Dynasty awards <span class="text-xs text-slate-500">consecutive years, Empire Pot</span>`, money(-p.dynasty, true), 'text-amber-400', prizeTable(dynList))}
+          ${line(live ? '= Pool left now' : `= Carryover to ${y + 1}`, money(p.end, true), { total: true, tone: p.end < 0 ? 'text-red-400' : 'text-emerald-400' })}
+          ${open.length ? `<p class="text-xs text-slate-400 mt-2">Still open${openAmt ? ` (${money(openAmt)} known so far)` : ''}: ${esc(open.map(x => x.award + (x.amount ? ` ${money(x.amount)}` : '')).join(', '))}. Payouts open on LeagueSafe after the season.</p>` : ''}
+          <p class="text-xs text-slate-500 mt-2">Dues already paid for later seasons (${money(p.future)}${Object.keys(p.futureBy).length ? ': ' + Object.entries(p.futureBy).map(([s, a]) => `${s} ${money(a)}`).join(', ') : ''}) sit on LeagueSafe too but are not part of this pool.</p>
+        </div>`;
     }
 
     // ---- Tabs
@@ -462,7 +436,7 @@
       const P = pools();
       renderYears();
       renderTiles(P[S.year]);
-      renderFlow(P[S.year]);
+      renderStatement(P[S.year]);
       renderTab();
     }
 
