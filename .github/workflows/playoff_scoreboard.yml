@@ -1,0 +1,52 @@
+name: Playoff Scoreboard
+
+# The commissioner's own playoff games in BaD, Legends and PBR on one page (playoffs/index.html).
+# Reuses PBR's Apps Script triggers on purpose, so no new trigger has to be installed:
+#   pbr-livescore-trigger:  every 10 minutes during NFL games. Each run then refreshes once a minute
+#                           for 11 minutes, by which time the next run is waiting.
+#   pbr-dailyscore-trigger: 2 AM Pacific, one refresh (lineups, new week).
+# Read-only on MFL, no secrets. Pushes only to the live-scores branch (created on the first run), never
+# to main, so it adds no commits to main and needs no Pages deploy: the page reads that branch directly.
+# Weeks 15-17 only; in any other week a run stops after one look.
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [pbr-livescore-trigger, pbr-dailyscore-trigger]
+  push:
+    branches: [main]
+    paths: ['playoffs/**', '.github/workflows/playoff_scoreboard.yml']
+
+concurrency:
+  group: playoff-scoreboard
+  cancel-in-progress: false
+
+jobs:
+  scores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Open the live-scores branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          URL="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          LIVE="$RUNNER_TEMP/live"
+          if git ls-remote --exit-code --heads "$URL" live-scores >/dev/null; then
+            git clone -q --depth 1 --branch live-scores "$URL" "$LIVE"
+          else
+            git init -q "$LIVE"
+            git -C "$LIVE" remote add origin "$URL"
+          fi
+
+      - name: Refresh scores
+        run: node playoffs/scoreboard.js --out "$RUNNER_TEMP/live" --loop 11 --push
