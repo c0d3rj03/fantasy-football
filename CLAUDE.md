@@ -26,11 +26,13 @@ fantasy-football/ (Repo Root)
 │   ├── gemmy_alerts.yml          # PBR: ad-hoc Gemmy Slack announcement
 │   ├── bad_matchups.yml          # BaD: Weeks 10-12 themed matchups (preview / dry-run / apply WEEKSCHED)
 │   ├── bad_pulse.yml             # BaD: daily Owner Pulse (bad/pulse_data.json), weekend lineup watch
+│   ├── playoff_scoreboard.yml    # Playoffs: once-a-minute scores for the 3-league scoreboard (live-scores branch)
 │   └── pages_deploy.yml          # Both: publishes the site to GitHub Pages (see GitHub Pages below)
 ├── common/                       # Shared MFL client, csetup form helper, Owner Pulse, page theme (ES Modules, own package.json)
 ├── ultimate/                     # Ultimate league (ES Modules, own package.json)
 ├── pbr/                          # PBR league (currently CommonJS)
 ├── bad/                          # BaD league (ES Modules, own package.json)
+├── playoffs/                     # Weeks 15-17 scoreboard: the commissioner's own BaD, Legends and PBR games on one page
 ├── index.html                    # GitHub Pages landing page
 ├── notify_slack.js               # Posts a markdown file to SLACK_WEBHOOK_URL (PBR only)
 └── package.json                  # Root deps: @google/generative-ai, @slack/web-api
@@ -152,6 +154,17 @@ Rules for shared code:
 * It deploys on people's pushes to `main`, by hand, and via `workflow_run` after each data-committing workflow, only if that run moved `main`. Bot pushes made with `GITHUB_TOKEN` never start workflows themselves.
 * **A new workflow that commits to `main` must be added to the `workflow_run` list** in `pages_deploy.yml`, or its commits won't publish until the next deploy. The names are glob patterns: avoid `* + ? ! [ ]` in workflow names (`PBR Score Sync (daily + live)` never matched until it was renamed `… (daily and live)`).
 * To go back to branch builds: Settings → Pages → Source → "Deploy from a branch" (`main`, `/`).
+
+---
+
+## Playoff scoreboard (`playoffs/`, 2026-12-24)
+
+`c0d3rj03.github.io/fantasy-football/playoffs/`: the commissioner's own matchups in BaD, Legends of Dynasty (`52319`, he only plays there) and PBR, for Weeks 15-17. Not linked from the league pages.
+* MFL blocks browser calls from other domains, so `playoff_scoreboard.yml` runs `playoffs/scoreboard.js` and the page polls what it publishes.
+* The workflow deliberately shares PBR's `pbr-livescore-trigger` / `pbr-dailyscore-trigger` dispatches (an exception to the league-prefix rule), so there is no extra Apps Script trigger. It loops once a minute for 11 minutes per dispatch.
+* It pushes only to the `live-scores` branch, which the page reads from `raw.githubusercontent.com`. That host caches a path for 5 minutes, so each minute gets its own `snap/<minute>.json`. It needs no Pages deploy, so it is not in the `pages_deploy.yml` list.
+* Opponents come from the MFL playoff brackets, so Week 17 needs no edit. PBR's score is the running total; `carry` = score minus this week's starters.
+* Test the page with a local folder: `index.html?data=<folder>` holding a `latest.json` (`node playoffs/scoreboard.js --out <folder>`).
 
 ---
 

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Playoff scoreboard</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f1f5f9,#020617);--card:light-dark(#fff,#0f172a);--line:light-dark(#dbe2ea,#1e293b);
+  --ink:light-dark(#0f172a,#f1f5f9);--dim:light-dark(#526176,#94a3b8);
+  --mine:light-dark(#0369a1,#38bdf8);--theirs:light-dark(#b45309,#fbbf24);--live:light-dark(#b91c1c,#f87171)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,main{max-width:1280px;margin:auto;padding:0 14px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;padding-block:14px 10px}
+h1{font-size:22px;line-height:1.15;margin:0}
+h2{font-size:18px;margin:22px 0 8px}
+#status{color:var(--dim);font-size:14px}
+#status.warn{color:var(--live);font-weight:600}
+#leagues{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){#leagues{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.top{padding:12px 14px}
+.lg{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--dim)}
+.lg a{color:inherit;font-weight:700}
+.team{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.team b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team small{color:var(--dim);font-size:13px}
+.score{font-size:30px;font-weight:800;line-height:1;flex:none}
+.me .score,.me b{color:var(--mine)} .op .score,.op b{color:var(--theirs)}
+.edge{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-weight:600}
+.edge small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+summary{cursor:pointer;padding:11px 14px;border-top:1px solid var(--line);font-weight:600;font-size:14px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--mine);outline-offset:-2px}
+.lineups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.lineups>div+div{border-left:1px solid var(--line)}
+.p{display:flex;justify-content:space-between;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);height:50px}
+.p:last-child{border-bottom:0}
+.p span{overflow:hidden} .p i,.p em{display:block;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p i{font-weight:600;font-size:14px} .p em{font-size:12px;color:var(--dim)}
+.p strong{flex:none}
+.pre strong{color:var(--dim);font-weight:400}
+.on em{color:var(--live);font-weight:600}
+.games{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.g{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.g:last-child{border:0}
+.g small{display:block;color:var(--dim);font-size:13px} .g.on small{color:var(--live);font-weight:600}
+.g .for::before{content:"For you";color:var(--mine)} .g .vs::before{content:"Against you";color:var(--theirs)}
+.g .for::before,.g .vs::before{display:block;font-size:13px;font-weight:700}
+.g.done{opacity:.65}
+@media(max-width:640px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.g .nfl{grid-column:1/-1}}
+footer{max-width:1280px;margin:auto;padding:16px 14px 32px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header><h1 id="title">Playoff scoreboard</h1><div id="status" role="status">Loading scores…</div></header>
+<main>
+  <section id="leagues" aria-label="Matchups"></section>
+  <h2>NFL games to watch</h2>
+  <section id="games" class="games"></section>
+</main>
+<footer>Scores come from MFL about once a minute while games are on. PBR totals include Weeks 13 on, so that one is decided after Week 17.</footer>
+
+<script>
+{
+const RAW = 'https://raw.githubusercontent.com/c0d3rj03/fantasy-football/live-scores/';
+// ?data=<folder> reads a local copy instead (testing).
+const local = new URLSearchParams(location.search).get('data');
+const BASE = local && /^[\w-]+$/.test(local) ? `./${local}/` : RAW;
+const MIN = 60000, FULL = 3600;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fmt = n => n.toFixed(2);
+const time = (ms, day) => new Date(ms).toLocaleString([], { ...(day && { weekday: 'short' }), hour: 'numeric', minute: '2-digit' });
+let data = null;
+const open = {};
+
+const stateOf = g => !g ? 'none' : g.sec === 0 ? 'done' : g.sec < FULL || Date.now() >= g.kick ? 'on' : 'pre';
+const gameOf = team => data.games.find(g => g.away === team || g.home === team);
+const clock = g => {
+  if (g.sec >= FULL) return 'Just started';
+  const q = 4 - Math.floor((g.sec - 1) / 900), left = g.sec - (4 - q) * 900;
+  return `Q${q} ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+};
+const shortName = n => { const [last, first] = n.split(', '); return first ? `${first[0]}. ${last}` : last; };
+const byPos = p => ['QB', 'RB', 'WR', 'TE'].indexOf(p.pos) & 7;
+
+function count(side) {
+  const c = { pre: 0, on: 0, done: 0, none: 0 };
+  side.starters.forEach(p => c[stateOf(gameOf(p.team))]++);
+  return [c.on && `${c.on} playing`, `${c.pre} to play`, c.done && `${c.done} done`].filter(Boolean).join(', ');
+}
+
+function player(p) {
+  const g = gameOf(p.team), s = stateOf(g);
+  const when = { none: 'No game', done: 'Final', pre: g && time(g.kick, true), on: g && clock(g) }[s];
+  return `<div class="p ${s}"><span><i>${esc(shortName(p.name))}</i><em>${esc(p.pos)} ${esc(p.team)}, ${when}</em></span>
+    <strong>${s === 'pre' || s === 'none' ? '–' : fmt(p.pts)}</strong></div>`;
+}
+
+const team = (s, cls, cum) => `<div class="team ${cls}"><div><b>${esc(s.name)}</b><small>${count(s)}${cum ? `<br>${fmt(s.week)} this week` : ''}</small></div>
+  <div class="score">${fmt(s.score)}</div></div>`;
+
+function league(l) {
+  const head = right => `<div class="lg"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.key)}</a><span>${right}</span></div>`;
+  if (!l.me) return `<article class="card"><div class="top">${head('')}<p>No game this week.</p></div></article>`;
+  const d = Math.round((l.me.score - l.opp.score) * 100) / 100;
+  const finished = [...l.me.starters, ...l.opp.starters].every(p => ['done', 'none'].includes(stateOf(gameOf(p.team))));
+  const over = finished && !(l.cumulative && data.week < 17);
+  const edge = d === 0 ? 'Tied' : over ? `${d > 0 ? 'Won' : 'Lost'} by ${fmt(Math.abs(d))}` : `${d > 0 ? 'Up' : 'Down'} ${fmt(Math.abs(d))}`;
+  const other = l.others.map(g => `Other side: ${g.map(t => `${esc(t.name)} ${fmt(t.score)}`).join(', ')}`).join('<br>');
+  const side = s => `<div>${[...s.starters].sort((a, b) => byPos(a) - byPos(b)).map(player).join('')}</div>`;
+  return `<article class="card"><div class="top">${head(esc(l.stage))}
+    ${team(l.me, 'me', l.cumulative)}${team(l.opp, 'op', l.cumulative)}
+    <div class="edge">${edge}${other ? `<small>${other}</small>` : ''}</div></div>
+    <details data-key="${esc(l.key)}" ${open[l.key] ? 'open' : ''}><summary>Lineups</summary><div class="lineups">${side(l.me)}${side(l.opp)}</div></details></article>`;
+}
+
+function games() {
+  const rank = { on: 0, pre: 1, done: 2 };
+  return data.games.map(g => {
+    const who = side => {
+      const m = new Map();
+      for (const l of data.leagues) for (const p of l[side]?.starters || [])
+        if (p.team === g.away || p.team === g.home) m.set(p.id, { n: shortName(p.name), in: [...(m.get(p.id)?.in || []), l.key] });
+      return [...m.values()].map(x => `${esc(x.n)} (${esc(x.in.join(', '))})`).join('<br>') || 'Nobody';
+    };
+    return { g, s: stateOf(g), mine: who('me'), theirs: who('opp') };
+  }).filter(x => x.mine !== 'Nobody' || x.theirs !== 'Nobody')
+    .sort((a, b) => rank[a.s] - rank[b.s] || a.g.kick - b.g.kick)
+    .map(({ g, s, mine, theirs }) => {
+      const pt = n => s === 'pre' || n == null ? '' : ` ${n}`;
+      return `<div class="g ${s}"><div class="nfl"><b>${esc(g.away)}${pt(g.awayPts)} at ${esc(g.home)}${pt(g.homePts)}</b>
+        <small>${s === 'on' ? clock(g) : s === 'done' ? 'Final' : time(g.kick, true)}</small></div>
+        <div class="for">${mine}</div><div class="vs">${theirs}</div></div>`;
+    }).join('') || '<div class="g">No games.</div>';
+}
+
+function status() {
+  const on = data.games.some(g => stateOf(g) === 'on'), age = Date.now() - data.updated;
+  const next = data.games.find(g => stateOf(g) === 'pre');
+  const late = on && age > 15 * MIN;
+  $('status').className = late ? 'warn' : '';
+  $('status').textContent = `Updated ${time(data.updated, age > 12 * 60 * MIN)}` +
+    (late ? '. Updates are running late.' : on ? '' : next ? `. Next kickoff ${time(next.kick, true)}` : '');
+}
+
+function render() {
+  $('title').textContent = `Week ${data.week} playoff scoreboard`;
+  document.title = data.leagues.filter(l => l.me).map(l => { const d = l.me.score - l.opp.score; return `${l.key} ${d > 0 ? '+' : ''}${d.toFixed(1)}`; }).join(' | ') || 'Playoff scoreboard';
+  $('leagues').innerHTML = data.leagues.map(league).join('');
+  $('games').innerHTML = games();
+  status();
+}
+// "toggle" doesn't bubble, so listen while it is captured.
+$('leagues').addEventListener('toggle', e => { open[e.target.dataset.key] = e.target.open; }, true);
+
+async function get(path) {
+  try { const r = await fetch(BASE + path, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+
+/**
+ * GitHub caches each file for 5 minutes, so during games ask for the per-minute files, newest first.
+ * The current minute is skipped: asking before it exists would get its "not found" cached.
+ */
+async function newest() {
+  if (data?.games.some(g => g.sec > 0 && Date.now() >= g.kick)) {
+    const now = Math.floor(Date.now() / MIN);
+    for (let m = now - 1; m >= now - 4; m--) {
+      if (m * MIN + MIN <= data.updated) return null;
+      const s = await get(`snap/${m}.json`);
+      if (s) return s;
+    }
+  }
+  return get('latest.json');
+}
+
+async function refresh() {
+  const s = await newest();
+  if (s && (!data || s.updated > data.updated)) {
+    if (!data) {
+      if (innerWidth >= 900) s.leagues.forEach(l => { open[l.key] = true; });
+      data = s; render();
+      return refresh();
+    }
+    data = s;
+  }
+  if (data) render();
+  else { $('status').className = 'warn'; $('status').textContent = "Couldn't load scores. Trying again in 30 seconds."; }
+}
+refresh();
+setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+}
+</script>
+</body>
+</html>
