@@ -1,12 +1,12 @@
 {
   "leagueId": "25918",
   "seasonYear": "2026",
-  "currentWeek": 15,
+  "currentWeek": 16,
   "isLive": false,
   "phase": "results",
   "displayWeek": 15,
   "lastCompletedWeek": 15,
-  "lastUpdated": "2026-12-23T10:27:00.907Z",
+  "lastUpdated": "2026-12-24T10:27:03.768Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -412,11 +412,11 @@
       "emptySlots": 0
     },
     "0002": {
-      "doneScore": 248.79,
+      "doneScore": 0,
       "liveScore": 0,
       "ytp": 0,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -439,11 +439,11 @@
       "emptySlots": 0
     },
     "0005": {
-      "doneScore": 286.13,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 14,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -502,11 +502,11 @@
       "emptySlots": 0
     },
     "0012": {
-      "doneScore": 240.63,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 14,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -538,11 +538,11 @@
       "emptySlots": 0
     },
     "0016": {
-      "doneScore": 237.21,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 14,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -592,11 +592,11 @@
       "emptySlots": 0
     },
     "0022": {
-      "doneScore": 236.97,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 14,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     },
@@ -610,11 +610,11 @@
       "emptySlots": 0
     },
     "0024": {
-      "doneScore": 286.08,
+      "doneScore": 0,
       "liveScore": 0,
-      "ytp": 0,
+      "ytp": 14,
       "inGame": 0,
-      "finished": 13,
+      "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
     }
