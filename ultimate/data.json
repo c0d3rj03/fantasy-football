@@ -2,11 +2,11 @@
   "leagueId": "25918",
   "seasonYear": "2026",
   "currentWeek": 16,
-  "isLive": false,
-  "phase": "results",
-  "displayWeek": 15,
+  "isLive": true,
+  "phase": "live",
+  "displayWeek": 16,
   "lastCompletedWeek": 15,
-  "lastUpdated": "2026-12-25T01:16:17.216Z",
+  "lastUpdated": "2026-12-25T01:26:16.245Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -504,8 +504,8 @@
     "0012": {
       "doneScore": 0,
       "liveScore": 0,
-      "ytp": 14,
-      "inGame": 0,
+      "ytp": 13,
+      "inGame": 1,
       "finished": 0,
       "byeStarters": 0,
       "emptySlots": 0
