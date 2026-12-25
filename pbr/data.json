@@ -7743,7 +7743,7 @@
       "games_total": 16,
       "games_final": 2,
       "games_in_progress": 1,
-      "updated": "2026-12-25T23:15:47.997Z"
+      "updated": "2026-12-25T23:35:48.194Z"
     },
     "divisions": {
       "00": {
@@ -7764,14 +7764,14 @@
               "13": 124.89,
               "14": 176.87,
               "15": 139.94,
-              "16": 16.17
+              "16": 18.52
             },
-            "total": 486.09,
+            "total": 488.44,
             "cumulative": {
               "13": 153.11,
               "14": 329.98,
               "15": 469.92,
-              "16": 486.09
+              "16": 488.44
             },
             "place": null,
             "out_after": null,
@@ -7780,7 +7780,7 @@
               "ytp": 8,
               "in_game": 1,
               "done": 1,
-              "in_game_points": 5
+              "in_game_points": 7.35
             }
           },
           {
@@ -7855,7 +7855,7 @@
               "13": 78.69,
               "14": 151.77,
               "15": 120.55,
-              "16": 21.77
+              "16": 23.89
             },
             "total": 245.06,
             "cumulative": {
@@ -7869,7 +7869,7 @@
               "ytp": 7,
               "in_game": 1,
               "done": 2,
-              "in_game_points": 7.47
+              "in_game_points": 9.59
             }
           }
         ]
@@ -7880,6 +7880,37 @@
         "reference": 152.25,
         "ties": [],
         "teams": [
+          {
+            "id": "0009",
+            "season_total": 1769.96,
+            "avg": 147.5,
+            "diff": -4.75,
+            "bonus": 23.75,
+            "name": "Springfield Isotopes",
+            "mfl_bonus": 23.75,
+            "scores": {
+              "13": 136.67,
+              "14": 145.18,
+              "15": 158.04,
+              "16": 15.65
+            },
+            "total": 479.29,
+            "cumulative": {
+              "13": 160.42,
+              "14": 305.6,
+              "15": 463.64,
+              "16": 479.29
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 8,
+              "in_game": 2,
+              "done": 0,
+              "in_game_points": 15.65
+            }
+          },
           {
             "id": "0007",
             "season_total": 1633.91,
@@ -7910,37 +7941,6 @@
               "in_game": 0,
               "done": 2,
               "in_game_points": 0
-            }
-          },
-          {
-            "id": "0009",
-            "season_total": 1769.96,
-            "avg": 147.5,
-            "diff": -4.75,
-            "bonus": 23.75,
-            "name": "Springfield Isotopes",
-            "mfl_bonus": 23.75,
-            "scores": {
-              "13": 136.67,
-              "14": 145.18,
-              "15": 158.04,
-              "16": 11.95
-            },
-            "total": 475.59,
-            "cumulative": {
-              "13": 160.42,
-              "14": 305.6,
-              "15": 463.64,
-              "16": 475.59
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 2,
-              "done": 0,
-              "in_game_points": 11.95
             }
           },
           {
@@ -8053,14 +8053,14 @@
               "13": 88.74,
               "14": 108.18,
               "15": 91.47,
-              "16": 0
+              "16": 0.2
             },
-            "total": 388.4,
+            "total": 388.6,
             "cumulative": {
               "13": 188.75,
               "14": 296.93,
               "15": 388.4,
-              "16": 388.4
+              "16": 388.6
             },
             "place": null,
             "out_after": null,
@@ -8069,7 +8069,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0
+              "in_game_points": 0.2
             }
           },
           {
@@ -8114,7 +8114,7 @@
               "13": 80.62,
               "14": 85.09,
               "15": 69.5,
-              "16": 28.26
+              "16": 28.71
             },
             "total": 165.71,
             "cumulative": {
@@ -8128,7 +8128,7 @@
               "ytp": 6,
               "in_game": 1,
               "done": 2,
-              "in_game_points": 7.1
+              "in_game_points": 7.55
             }
           }
         ]
