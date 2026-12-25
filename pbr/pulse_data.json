@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T10:15:26.133Z",
+  "updated": "2026-12-25T10:15:33.540Z",
   "season": "2026",
   "through_week": 15,
   "rules": {
@@ -999,7 +999,7 @@
       "out_after": null,
       "last_pickup": 1797472920,
       "last_trade": 1797431374,
-      "last_move": 1797472920,
+      "last_move": 1798132982,
       "weeks": [
         {
           "week": 1,
@@ -2431,7 +2431,7 @@
   ],
   "watch": {
     "week": 16,
-    "checked": "2026-12-24T10:15:26.133Z",
+    "checked": "2026-12-25T10:15:33.540Z",
     "injuries_checked": true,
     "items": [],
     "posted_on": null
