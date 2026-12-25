@@ -7743,7 +7743,7 @@
       "games_total": 16,
       "games_final": 1,
       "games_in_progress": 1,
-      "updated": "2026-12-25T18:35:41.445Z"
+      "updated": "2026-12-25T18:45:39.080Z"
     },
     "divisions": {
       "00": {
@@ -7764,14 +7764,14 @@
               "13": 124.89,
               "14": 176.87,
               "15": 139.94,
-              "16": 0.4
+              "16": 2.4
             },
-            "total": 470.32,
+            "total": 472.32,
             "cumulative": {
               "13": 153.11,
               "14": 329.98,
               "15": 469.92,
-              "16": 470.32
+              "16": 472.32
             },
             "place": null,
             "out_after": null,
@@ -7780,7 +7780,7 @@
               "ytp": 9,
               "in_game": 1,
               "done": 0,
-              "in_game_points": 0.4
+              "in_game_points": 2.4
             }
           },
           {
@@ -7881,6 +7881,38 @@
         "ties": [],
         "teams": [
           {
+            "id": "0007",
+            "season_total": 1633.91,
+            "avg": 136.16,
+            "diff": -16.09,
+            "bonus": 80.43,
+            "name": "Norsemen",
+            "came_from": "02",
+            "mfl_bonus": 80.43,
+            "scores": {
+              "13": 111.91,
+              "14": 124.3,
+              "15": 133.07,
+              "16": 15.6
+            },
+            "total": 465.31,
+            "cumulative": {
+              "13": 192.34,
+              "14": 316.64,
+              "15": 449.71,
+              "16": 465.31
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 8,
+              "in_game": 1,
+              "done": 1,
+              "in_game_points": 2.2
+            }
+          },
+          {
             "id": "0009",
             "season_total": 1769.96,
             "avg": 147.5,
@@ -7912,38 +7944,6 @@
             }
           },
           {
-            "id": "0007",
-            "season_total": 1633.91,
-            "avg": 136.16,
-            "diff": -16.09,
-            "bonus": 80.43,
-            "name": "Norsemen",
-            "came_from": "02",
-            "mfl_bonus": 80.43,
-            "scores": {
-              "13": 111.91,
-              "14": 124.3,
-              "15": 133.07,
-              "16": 13.4
-            },
-            "total": 463.11,
-            "cumulative": {
-              "13": 192.34,
-              "14": 316.64,
-              "15": 449.71,
-              "16": 463.11
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 1,
-              "done": 1,
-              "in_game_points": 0
-            }
-          },
-          {
             "id": "0012",
             "season_total": 1826.95,
             "avg": 152.25,
@@ -7955,7 +7955,7 @@
               "13": 149.55,
               "14": 139.27,
               "15": 117.88,
-              "16": 12.6
+              "16": 18.8
             },
             "total": 406.7,
             "cumulative": {
@@ -7970,7 +7970,7 @@
               "ytp": 6,
               "in_game": 2,
               "done": 2,
-              "in_game_points": 0.8
+              "in_game_points": 7
             }
           },
           {
