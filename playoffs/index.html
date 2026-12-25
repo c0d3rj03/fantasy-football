@@ -15,7 +15,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-u
 header,main{max-width:1280px;margin:auto;padding:0 14px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;padding-block:14px 10px}
 h1{font-size:22px;line-height:1.15;margin:0}
-h2{font-size:18px;margin:22px 0 8px}
 #status{color:var(--dim);font-size:14px}
 #status.warn{color:var(--live);font-weight:600}
 #leagues{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
@@ -42,6 +41,7 @@ summary:focus-visible,a:focus-visible{outline:2px solid var(--mine);outline-offs
 .p strong{flex:none}
 .pre strong{color:var(--dim);font-weight:400}
 .on em{color:var(--live);font-weight:600}
+.watch{margin-top:12px;overflow:hidden}.watch>summary{border-top:0}.watch[open]>summary{border-bottom:1px solid var(--line)}
 .games{background:var(--card);border:1px solid var(--line);border-radius:14px}
 .g{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .g:last-child{border:0}
@@ -57,8 +57,10 @@ footer{max-width:1280px;margin:auto;padding:16px 14px 32px;color:var(--dim);font
 <header><h1 id="title">Playoff scoreboard</h1><div id="status" role="status">Loading scores…</div></header>
 <main>
   <section id="leagues" aria-label="Matchups"></section>
-  <h2>NFL games to watch</h2>
-  <section id="games" class="games"></section>
+  <details class="games watch">
+    <summary>NFL games to watch</summary>
+    <div id="games"></div>
+  </details>
 </main>
 <footer>Scores come from MFL about once a minute while games are on. PBR totals include Weeks 13 on, so that one is decided after Week 17.</footer>
 
