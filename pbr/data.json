@@ -7742,8 +7742,8 @@
     "live": {
       "games_total": 16,
       "games_final": 4,
-      "games_in_progress": 0,
-      "updated": "2026-12-26T04:35:47.886Z"
+      "games_in_progress": 1,
+      "updated": "2026-12-26T21:35:50.441Z"
     },
     "divisions": {
       "00": {
@@ -7777,8 +7777,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 8,
-              "in_game": 0,
+              "ytp": 6,
+              "in_game": 2,
               "done": 2,
               "in_game_points": 0
             }
@@ -7807,8 +7807,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 7,
+              "in_game": 2,
               "done": 1,
               "in_game_points": 0
             }
@@ -7837,8 +7837,8 @@
             "out_after": 15,
             "on_block": false,
             "live": {
-              "ytp": 10,
-              "in_game": 0,
+              "ytp": 9,
+              "in_game": 1,
               "done": 0,
               "in_game_points": 0
             }
@@ -8053,23 +8053,23 @@
               "13": 88.74,
               "14": 108.18,
               "15": 91.47,
-              "16": 13
+              "16": 19.1
             },
-            "total": 401.4,
+            "total": 407.5,
             "cumulative": {
               "13": 188.75,
               "14": 296.93,
               "15": 388.4,
-              "16": 401.4
+              "16": 407.5
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 8,
+              "in_game": 1,
               "done": 1,
-              "in_game_points": 0
+              "in_game_points": 6.1
             }
           },
           {
@@ -8097,8 +8097,8 @@
             "out_after": 15,
             "on_block": false,
             "live": {
-              "ytp": 8,
-              "in_game": 0,
+              "ytp": 7,
+              "in_game": 1,
               "done": 2,
               "in_game_points": 0
             }
