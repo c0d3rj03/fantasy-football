@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T11:46:16.632Z",
+  "updated": "2026-12-26T11:46:14.069Z",
   "season": "2026",
   "through_week": 15,
   "rules": {
@@ -2133,9 +2133,22 @@
   ],
   "watch": {
     "week": 16,
-    "checked": "2026-12-24T11:46:16.632Z",
+    "checked": "2026-12-26T11:46:14.069Z",
     "injuries_checked": true,
-    "items": [],
+    "items": [
+      {
+        "id": "0005",
+        "name": "Door Matts",
+        "flags": [
+          {
+            "kind": "inactive",
+            "player": "Carnell Tate (WR, TEN)",
+            "label": "Out",
+            "kickoff": 1798405500
+          }
+        ]
+      }
+    ],
     "posted_on": null
   },
   "injury_cache": {
