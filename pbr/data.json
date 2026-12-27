@@ -7741,9 +7741,9 @@
     "live_week": 16,
     "live": {
       "games_total": 16,
-      "games_final": 11,
-      "games_in_progress": 3,
-      "updated": "2026-12-27T21:25:41.664Z"
+      "games_final": 12,
+      "games_in_progress": 2,
+      "updated": "2026-12-27T21:35:39.196Z"
     },
     "divisions": {
       "00": {
@@ -7777,8 +7777,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 2,
-              "in_game": 1,
+              "ytp": 1,
+              "in_game": 2,
               "done": 7,
               "in_game_points": 0
             }
@@ -7794,23 +7794,23 @@
               "13": 135.72,
               "14": 148.15,
               "15": 156.14,
-              "16": 75.65
+              "16": 80
             },
-            "total": 515.66,
+            "total": 520.01,
             "cumulative": {
               "13": 135.72,
               "14": 283.87,
               "15": 440.01,
-              "16": 515.66
+              "16": 520.01
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
-              "in_game": 2,
-              "done": 5,
-              "in_game_points": 21.9
+              "ytp": 2,
+              "in_game": 1,
+              "done": 7,
+              "in_game_points": 2.45
             }
           },
           {
@@ -7825,7 +7825,7 @@
               "13": 144.83,
               "14": 133.61,
               "15": 133.52,
-              "16": 63.55
+              "16": 65.83
             },
             "total": 411.96,
             "cumulative": {
@@ -7837,10 +7837,10 @@
             "out_after": 15,
             "on_block": false,
             "live": {
-              "ytp": 4,
+              "ytp": 3,
               "in_game": 1,
-              "done": 5,
-              "in_game_points": 12.8
+              "done": 6,
+              "in_game_points": 2.28
             }
           },
           {
@@ -7866,8 +7866,8 @@
             "out_after": 14,
             "on_block": false,
             "live": {
-              "ytp": 2,
-              "in_game": 1,
+              "ytp": 1,
+              "in_game": 2,
               "done": 7,
               "in_game_points": 4.5
             }
@@ -7924,14 +7924,14 @@
               "13": 111.91,
               "14": 124.3,
               "15": 133.07,
-              "16": 53.13
+              "16": 54.47
             },
-            "total": 502.84,
+            "total": 504.18,
             "cumulative": {
               "13": 192.34,
               "14": 316.64,
               "15": 449.71,
-              "16": 502.84
+              "16": 504.18
             },
             "place": null,
             "out_after": null,
@@ -7940,7 +7940,7 @@
               "ytp": 1,
               "in_game": 3,
               "done": 6,
-              "in_game_points": 8.13
+              "in_game_points": 9.47
             }
           },
           {
@@ -7967,8 +7967,8 @@
             "out_after": 15,
             "on_block": false,
             "live": {
-              "ytp": 4,
-              "in_game": 0,
+              "ytp": 2,
+              "in_game": 2,
               "done": 6,
               "in_game_points": 0
             }
@@ -8011,37 +8011,6 @@
         "ties": [],
         "teams": [
           {
-            "id": "0008",
-            "season_total": 1395.89,
-            "avg": 116.32,
-            "diff": -16.32,
-            "bonus": 81.58,
-            "name": "The Two Tones",
-            "mfl_bonus": 81.58,
-            "scores": {
-              "13": 93.95,
-              "14": 107.8,
-              "15": 108.01,
-              "16": 112.08
-            },
-            "total": 503.42,
-            "cumulative": {
-              "13": 175.53,
-              "14": 283.33,
-              "15": 391.34,
-              "16": 503.42
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 1,
-              "in_game": 2,
-              "done": 7,
-              "in_game_points": 15.09
-            }
-          },
-          {
             "id": "0011",
             "season_total": 1351.66,
             "avg": 112.64,
@@ -8053,22 +8022,53 @@
               "13": 88.74,
               "14": 108.18,
               "15": 91.47,
-              "16": 113.45
+              "16": 115.45
             },
-            "total": 501.85,
+            "total": 503.85,
             "cumulative": {
               "13": 188.75,
               "14": 296.93,
               "15": 388.4,
-              "16": 501.85
+              "16": 503.85
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 3,
-              "in_game": 0,
+              "ytp": 1,
+              "in_game": 2,
               "done": 7,
+              "in_game_points": 2
+            }
+          },
+          {
+            "id": "0008",
+            "season_total": 1395.89,
+            "avg": 116.32,
+            "diff": -16.32,
+            "bonus": 81.58,
+            "name": "The Two Tones",
+            "mfl_bonus": 81.58,
+            "scores": {
+              "13": 93.95,
+              "14": 107.8,
+              "15": 108.01,
+              "16": 112.44
+            },
+            "total": 503.78,
+            "cumulative": {
+              "13": 175.53,
+              "14": 283.33,
+              "15": 391.34,
+              "16": 503.78
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 1,
+              "in_game": 0,
+              "done": 9,
               "in_game_points": 0
             }
           },
@@ -8098,9 +8098,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 3,
-              "done": 6,
-              "in_game_points": 16.9
+              "in_game": 1,
+              "done": 8,
+              "in_game_points": 0
             }
           },
           {
@@ -8114,7 +8114,7 @@
               "13": 80.62,
               "14": 85.09,
               "15": 69.5,
-              "16": 79.21
+              "16": 79.41
             },
             "total": 165.71,
             "cumulative": {
@@ -8126,9 +8126,9 @@
             "on_block": false,
             "live": {
               "ytp": 1,
-              "in_game": 1,
-              "done": 7,
-              "in_game_points": 7.2
+              "in_game": 0,
+              "done": 8,
+              "in_game_points": 0
             }
           }
         ]
