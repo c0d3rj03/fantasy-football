@@ -7743,7 +7743,7 @@
       "games_total": 16,
       "games_final": 5,
       "games_in_progress": 1,
-      "updated": "2026-12-27T01:05:44.637Z"
+      "updated": "2026-12-27T01:15:42.937Z"
     },
     "divisions": {
       "00": {
@@ -7794,23 +7794,23 @@
               "13": 135.72,
               "14": 148.15,
               "15": 156.14,
-              "16": 36.35
+              "16": 38.65
             },
-            "total": 476.36,
+            "total": 478.66,
             "cumulative": {
               "13": 135.72,
               "14": 283.87,
               "15": 440.01,
-              "16": 476.36
+              "16": 478.66
             },
             "place": null,
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 7,
-              "in_game": 0,
+              "ytp": 6,
+              "in_game": 1,
               "done": 3,
-              "in_game_points": 0
+              "in_game_points": 2.3
             }
           },
           {
@@ -7837,8 +7837,8 @@
             "out_after": 15,
             "on_block": false,
             "live": {
-              "ytp": 9,
-              "in_game": 0,
+              "ytp": 7,
+              "in_game": 2,
               "done": 1,
               "in_game_points": 0
             }
@@ -7866,8 +7866,8 @@
             "out_after": 14,
             "on_block": false,
             "live": {
-              "ytp": 6,
-              "in_game": 0,
+              "ytp": 5,
+              "in_game": 1,
               "done": 4,
               "in_game_points": 0
             }
@@ -7905,8 +7905,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 8,
-              "in_game": 0,
+              "ytp": 7,
+              "in_game": 1,
               "done": 2,
               "in_game_points": 0
             }
@@ -7955,7 +7955,7 @@
               "13": 149.55,
               "14": 139.27,
               "15": 117.88,
-              "16": 28.56
+              "16": 29.08
             },
             "total": 406.7,
             "cumulative": {
@@ -7967,10 +7967,10 @@
             "out_after": 15,
             "on_block": false,
             "live": {
-              "ytp": 6,
-              "in_game": 0,
+              "ytp": 5,
+              "in_game": 1,
               "done": 4,
-              "in_game_points": 0
+              "in_game_points": 0.52
             }
           },
           {
@@ -8011,6 +8011,37 @@
         "ties": [],
         "teams": [
           {
+            "id": "0011",
+            "season_total": 1351.66,
+            "avg": 112.64,
+            "diff": -20,
+            "bonus": 100.01,
+            "name": "The Wild Cards",
+            "mfl_bonus": 100.01,
+            "scores": {
+              "13": 88.74,
+              "14": 108.18,
+              "15": 91.47,
+              "16": 43.25
+            },
+            "total": 431.65,
+            "cumulative": {
+              "13": 188.75,
+              "14": 296.93,
+              "15": 388.4,
+              "16": 431.65
+            },
+            "place": null,
+            "out_after": null,
+            "on_block": false,
+            "live": {
+              "ytp": 6,
+              "in_game": 2,
+              "done": 2,
+              "in_game_points": 1.4
+            }
+          },
+          {
             "id": "0008",
             "season_total": 1395.89,
             "avg": 116.32,
@@ -8035,39 +8066,8 @@
             "out_after": null,
             "on_block": false,
             "live": {
-              "ytp": 8,
-              "in_game": 0,
-              "done": 2,
-              "in_game_points": 0
-            }
-          },
-          {
-            "id": "0011",
-            "season_total": 1351.66,
-            "avg": 112.64,
-            "diff": -20,
-            "bonus": 100.01,
-            "name": "The Wild Cards",
-            "mfl_bonus": 100.01,
-            "scores": {
-              "13": 88.74,
-              "14": 108.18,
-              "15": 91.47,
-              "16": 41.85
-            },
-            "total": 430.25,
-            "cumulative": {
-              "13": 188.75,
-              "14": 296.93,
-              "15": 388.4,
-              "16": 430.25
-            },
-            "place": null,
-            "out_after": null,
-            "on_block": false,
-            "live": {
-              "ytp": 8,
-              "in_game": 0,
+              "ytp": 7,
+              "in_game": 1,
               "done": 2,
               "in_game_points": 0
             }
