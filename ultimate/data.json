@@ -6,7 +6,7 @@
   "phase": "live",
   "displayWeek": 16,
   "lastCompletedWeek": 15,
-  "lastUpdated": "2026-12-28T01:06:13.465Z",
+  "lastUpdated": "2026-12-28T01:16:12.690Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -873,5 +873,5 @@
     }
   },
   "fetchMode": "live",
-  "gamesInProgress": 1
+  "gamesInProgress": 0
 }
