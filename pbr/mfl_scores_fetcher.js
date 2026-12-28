@@ -19,26 +19,54 @@ const divisionsFromSlots = slots => Object.fromEntries(
 );
 let activeDivisions = divisionsFromSlots(quarterSlots);
 
-function fetchAPI(command, params = {}, { nflData = false } = {}) {
-  return new Promise((resolve, reject) => {
-    let url = nflData ? `${API_URL}?TYPE=${command}&JSON=1` : `${BASE_URL}?TYPE=${command}&L=${LEAGUE_ID}&JSON=1`;
-    Object.keys(params).forEach(k => {
-      url += `&${k}=${params[k]}`;
-    });
+const RETRY_WAITS_MS = [2000, 5000, 15000];
 
-    https.get(url, (res) => {
+function getJson(url) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, (res) => {
       let data = '';
       res.on('data', chunk => data += chunk);
+      res.on('error', reject);
       res.on('end', () => {
+        if (res.statusCode !== 200) return reject(new Error(`HTTP ${res.statusCode}`));
         try {
           resolve(JSON.parse(data));
         } catch (e) {
-          reject(e);
+          reject(new Error(`not JSON (${e.message})`));
         }
       });
-    }).on('error', reject);
+    });
+    req.setTimeout(30000, () => req.destroy(new Error('timed out after 30 s')));
+    req.on('error', reject);
   });
 }
+
+/**
+ * One MFL export, retried on a network error, a non-200 answer or a non-JSON body. It throws when every
+ * try fails: a failed request must never be read as "that week isn't played yet".
+ */
+async function fetchAPI(command, params = {}, { nflData = false } = {}) {
+  let url = nflData ? `${API_URL}?TYPE=${command}&JSON=1` : `${BASE_URL}?TYPE=${command}&L=${LEAGUE_ID}&JSON=1`;
+  Object.keys(params).forEach(k => {
+    url += `&${k}=${params[k]}`;
+  });
+  const what = `MFL ${command}${params.W ? ` Week ${params.W}` : ''}`;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await getJson(url);
+    } catch (e) {
+      if (attempt >= RETRY_WAITS_MS.length) throw new Error(`${what} failed ${attempt + 1} times: ${e.message}`);
+      console.warn(`⚠️ ${what}: ${e.message}; trying again in ${RETRY_WAITS_MS[attempt] / 1000} s.`);
+      await new Promise(resolve => setTimeout(resolve, RETRY_WAITS_MS[attempt]));
+    }
+  }
+}
+
+/** Every final week in a data.json: Weeks 1-12 from weekly_data, Weeks 13-17 from postseason.final_weeks. */
+const finalWeeksOf = d => [
+  ...Object.keys(d?.weekly_data || {}).filter(w => d.weekly_data[w].played).map(Number),
+  ...(d?.postseason?.status === 'official' ? d.postseason.final_weeks || [] : [])
+];
 
 async function fetchFranchises() {
   const data = await fetchAPI('league');
@@ -62,26 +90,14 @@ async function fetchFranchises() {
  * optimalLineupPoints), never below the team's score.
  */
 async function fetchLiveWeek(starterRules) {
-  let live;
-  try {
-    live = (await fetchAPI('liveScoring', { DETAILS: '1' })).liveScoring;
-  } catch (e) {
-    console.warn('⚠️ Could not fetch MFL liveScoring (no live week):', e.message);
-    return null;
-  }
+  const live = (await fetchAPI('liveScoring', { DETAILS: '1' })).liveScoring;
   const week = parseInt(live?.week, 10);
   const rawMatchups = asArray(live?.matchup);
   // Postseason weeks have no H2H games: MFL lists each franchise on its own.
   const loneFranchises = asArray(live?.franchise).filter(f => f?.id);
   if (!week || (rawMatchups.length === 0 && loneFranchises.length === 0)) return null;
 
-  let schedule;
-  try {
-    schedule = asArray((await fetchAPI('nflSchedule', { W: String(week) }, { nflData: true })).nflSchedule?.matchup);
-  } catch (e) {
-    console.warn(`⚠️ Could not fetch the NFL schedule for Week ${week} (no live week):`, e.message);
-    return null;
-  }
+  const schedule = asArray((await fetchAPI('nflSchedule', { W: String(week) }, { nflData: true })).nflSchedule?.matchup);
   // MFL's schedule servers disagree during a game: some answers leave gameSecondsRemaining off or still say
   // 3600 (not started) well after kickoff (Week 13 2026, the Thursday game: no live week for ~20 minutes;
   // back-to-back requests later gave 3600, 3600, 3196). So once kickoff has passed, a missing or full-game
@@ -179,7 +195,7 @@ async function main() {
   }
 
   // quarter_slots["4"] is the postseason (after Q3 P&R); promotion_relegation[q] is the P&R after quarter q.
-  const leagueData = { weekly_data: {}, postseason_matrix: {}, quarter_slots: { '1': Q1_SLOTS }, promotion_relegation: {} };
+  const leagueData = { season: String(YEAR), weekly_data: {}, postseason_matrix: {}, quarter_slots: { '1': Q1_SLOTS }, promotion_relegation: {} };
 
   let quarterAccumulators = {};
   const seasonAccumulators = {};
@@ -205,12 +221,7 @@ async function main() {
       });
     }
 
-    let resultsData = null;
-    try {
-      resultsData = await fetchAPI('weeklyResults', { W: week.toString() });
-    } catch (e) {
-      console.log(`No API data for Week ${week}.`);
-    }
+    const resultsData = await fetchAPI('weeklyResults', { W: week.toString() });
 
     const rawMatchups = (resultsData && resultsData.weeklyResults && resultsData.weeklyResults.matchup) ? (Array.isArray(resultsData.weeklyResults.matchup) ? resultsData.weeklyResults.matchup : [resultsData.weeklyResults.matchup]) : [];
 
@@ -419,11 +430,13 @@ async function main() {
     }
   }
 
-  try {
-    leagueData.postseason = await buildPostseason(leagueData, franchises, liveWeek);
-  } catch (e) {
-    console.warn('⚠️ Could not build the postseason block:', e.message);
-    if (oldData?.postseason) leagueData.postseason = oldData.postseason;
+  leagueData.postseason = await buildPostseason(leagueData, franchises, liveWeek);
+
+  // A final week never goes back to unplayed. If MFL answers without one we already have, keep the old file.
+  if (String(oldData?.season) === String(YEAR)) {
+    const now = new Set(finalWeeksOf(leagueData));
+    const lost = finalWeeksOf(oldData).filter(w => !now.has(w));
+    if (lost.length) throw new Error(`MFL returned no final scores for Week ${lost.join(', ')}, which data.json already has as final.`);
   }
   // Postseason recaps (generate_post.js, Weeks 13-17) live in postseason.recaps; keep them.
   if (leagueData.postseason && oldData?.postseason?.recaps) leagueData.postseason.recaps = oldData.postseason.recaps;
@@ -489,8 +502,7 @@ async function buildPostseason(leagueData, franchises, liveWeek) {
   let live = null;
   for (const week of POSTSEASON_WEEKS) {
     const thisLive = liveWeek && liveWeek.week === week ? liveWeek : null;
-    let res = null;
-    try { res = (await fetchAPI('weeklyResults', { W: String(week) })).weeklyResults; } catch (e) { /* not played yet */ }
+    const res = (await fetchAPI('weeklyResults', { W: String(week) })).weeklyResults;
     const entries = [...asArray(res?.matchup).flatMap(m => asArray(m.franchise)), ...asArray(res?.franchise)].filter(f => f?.id);
     const scores = {};
     const adjustments = {};
@@ -554,4 +566,7 @@ async function buildPostseason(leagueData, franchises, liveWeek) {
   return out;
 }
 
-main().catch(console.error);
+main().catch(e => {
+  console.error('❌ data.json left as it was:', e.message);
+  process.exitCode = 1;
+});
