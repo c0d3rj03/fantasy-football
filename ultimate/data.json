@@ -6,7 +6,7 @@
   "phase": "live",
   "displayWeek": 16,
   "lastCompletedWeek": 15,
-  "lastUpdated": "2026-12-28T04:46:11.367Z",
+  "lastUpdated": "2026-12-28T04:56:13.592Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -502,7 +502,7 @@
       "emptySlots": 0
     },
     "0012": {
-      "doneScore": 190.16,
+      "doneScore": 190.21,
       "liveScore": 0,
       "ytp": 2,
       "inGame": 0,
@@ -873,5 +873,5 @@
     }
   },
   "fetchMode": "live",
-  "gamesInProgress": 1
+  "gamesInProgress": 0
 }
