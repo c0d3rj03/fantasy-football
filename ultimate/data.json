@@ -6,7 +6,7 @@
   "phase": "results",
   "displayWeek": 16,
   "lastCompletedWeek": 16,
-  "lastUpdated": "2026-12-29T05:36:14.654Z",
+  "lastUpdated": "2026-12-29T10:27:00.050Z",
   "franchises": {
     "0001": {
       "id": "0001",
@@ -739,6 +739,12 @@
       "rollingScore": 445.94,
       "singleScore": 248.79,
       "franchiseName": "What smells?"
+    },
+    "0022": {
+      "eliminatedWeek": 16,
+      "rollingScore": 424.73,
+      "singleScore": 187.76,
+      "franchiseName": "Questionable Descisions"
     }
   },
   "weeklyWinners": {
@@ -876,8 +882,17 @@
         "type": "cash",
         "amount": 50
       }
+    },
+    "16": {
+      "franchiseId": "0024",
+      "franchiseName": "Slayden",
+      "score": 327.42,
+      "prize": {
+        "type": "cash",
+        "amount": 50
+      }
     }
   },
-  "fetchMode": "live",
+  "fetchMode": "full",
   "gamesInProgress": 0
 }
