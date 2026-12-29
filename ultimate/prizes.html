@@ -67,6 +67,13 @@
     .badge-silver { background: rgba(203, 213, 225, 0.2); color: #e2e8f0; padding: 3px 10px; border-radius: 3px; font-weight: 800; }
     .badge-gold { background: rgba(245, 158, 11, 0.25); color: #fbbf24; padding: 4px 12px; border-radius: 4px; font-weight: 900; }
 
+    /* Total payouts */
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .award-list { list-style: none; }
+    .award-list li { display: flex; justify-content: space-between; gap: 12px; max-width: 340px; padding: 1px 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    tr.undecided-row td { font-style: italic; color: var(--text-muted); }
+    tr.total-row td { border-top: 2px solid var(--border-color); font-weight: 800; }
+
     @media (max-width: 600px) {
       header { flex-direction: column; align-items: flex-start; gap: 6px; }
       .header-right { text-align: left; }
@@ -119,6 +126,18 @@
       <tbody id="prizeTableBody"></tbody>
     </table>
 
+    <div class="section-header">Total Cash Payouts by Team</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Team</th>
+          <th>Awards</th>
+          <th class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody id="payoutTableBody"></tbody>
+    </table>
+
     <footer>
       MFL League 25918 • Total Entry Fees: $1,200 - $85 MFL Fee = $1,115 Prize Pool
     </footer>
@@ -136,25 +155,87 @@
       15: { amount: '\$50 Cash' }, 16: { amount: '\$50 Cash' }
     };
 
+    const FINISHES = [
+      { key: 'first', label: '1st place', cash: 450 },
+      { key: 'second', label: '2nd place', cash: 200 },
+      { key: 'third', label: '3rd place', cash: 85 }
+    ];
+
+    // The $85 MFL fee is paid back to the commissioner's team (Tight Ends).
+    const MFL_FEE_REFUND = { franchiseId: '0001', cash: 85 };
+
     // Recorded winner, or for a finished week not yet recorded by the Tuesday run,
     // the highest single-week score among teams alive that week (same as index.html).
     function getWeeklyWinner(data, week, lastCompletedWeek) {
       const recorded = data.weeklyWinners ? data.weeklyWinners[week] : null;
-      if (recorded) return { franchiseName: recorded.franchiseName, score: recorded.score, pending: false };
+      if (recorded) return { franchiseId: recorded.franchiseId, franchiseName: recorded.franchiseName, score: recorded.score, pending: false };
       if (week > lastCompletedWeek) return null;
       const singles = data.weeklySingleScores?.[week] || {};
       const eliminated = data.eliminatedTeams || {};
       let best = null;
       Object.keys(singles).forEach(fid => {
         if (eliminated[fid] && eliminated[fid].eliminatedWeek < week) return;
-        if (!best || singles[fid] > best.score) best = { franchiseName: data.franchises?.[fid]?.name || fid, score: singles[fid], pending: true };
+        if (!best || singles[fid] > best.score) best = { franchiseId: fid, franchiseName: data.franchises?.[fid]?.name || fid, score: singles[fid], pending: true };
       });
       return best && best.score > 0 ? best : null;
     }
 
+    // Week 17 finishers: recorded ones, or once Week 17 is final, the top three
+    // rolling scores (Week 16 + Week 17) among the teams still alive. Empty until then.
+    function getFinalFinish(data, lastCompletedWeek) {
+      const recorded = data.weeklyWinners?.[17];
+      if (recorded?.first) return recorded;
+      if (lastCompletedWeek < 17) return {};
+      const w16 = data.weeklySingleScores?.[16] || {};
+      const w17 = data.weeklySingleScores?.[17] || {};
+      const ranked = Object.keys(w17)
+        .filter(fid => !data.eliminatedTeams?.[fid])
+        .map(fid => ({ franchiseId: fid, franchiseName: data.franchises?.[fid]?.name || fid, score: (w16[fid] || 0) + w17[fid] }))
+        .sort((a, b) => b.score - a.score);
+      return { first: ranked[0], second: ranked[1], third: ranked[2] };
+    }
+
+    // Every cash award grouped by team, plus the ones nobody has won yet.
+    function getPayouts(data, lastCompletedWeek) {
+      const teams = {};
+      const undecided = { awards: [], total: 0 };
+      const add = (fid, label, cash) => {
+        const entry = fid ? (teams[fid] ??= { fid, name: (data.franchises?.[fid]?.name || fid).trim(), awards: [], total: 0 }) : undecided;
+        entry.awards.push({ label, cash });
+        entry.total += cash;
+      };
+      for (let w = 1; w <= 16; w++) {
+        const cash = Number(WEEKLY_SCHEDULE[w].amount.match(/^\$(\d+) Cash$/)?.[1]);
+        if (!cash) continue; // Weeks 1-4 pay FAAB, not money
+        add(getWeeklyWinner(data, w, lastCompletedWeek)?.franchiseId, `Week ${w} high score`, cash);
+      }
+      const finish = getFinalFinish(data, lastCompletedWeek);
+      FINISHES.forEach(f => add(finish[f.key]?.franchiseId, f.label, f.cash));
+      add(MFL_FEE_REFUND.franchiseId, 'MFL fee refund (commissioner)', MFL_FEE_REFUND.cash);
+      const rows = Object.values(teams).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+      return { rows, undecided };
+    }
+
+    function renderPayouts(data, lastCompletedWeek) {
+      const usd = n => '$' + n.toLocaleString('en-US');
+      const { rows, undecided } = getPayouts(data, lastCompletedWeek);
+      const tbody = document.getElementById('payoutTableBody');
+      tbody.innerHTML = '';
+      const addRow = (className, name, awards, total) => {
+        const tr = document.createElement('tr');
+        tr.className = className;
+        const list = awards.map(a => `<li><span>${a.label}</span><span>${usd(a.cash)}</span></li>`).join('');
+        tr.innerHTML = `<td><strong></strong></td><td><ul class="award-list">${list}</ul></td><td class="num"><strong>${usd(total)}</strong></td>`;
+        tr.querySelector('strong').textContent = name;
+        tbody.appendChild(tr);
+      };
+      rows.forEach(t => addRow('', t.name, t.awards, t.total));
+      if (undecided.awards.length) addRow('undecided-row', 'Not decided yet', undecided.awards, undecided.total);
+      addRow('total-row', 'Total', [], rows.reduce((sum, t) => sum + t.total, undecided.total));
+    }
+
     async function init() {
       let leagueData = {};
-      let winners = {};
       let activeLeagueWeek = 2;
       let remainingCount = 22;
 
@@ -163,7 +244,6 @@
         if (res.ok) {
           const data = await res.json();
           leagueData = data;
-          winners = data.weeklyWinners || {};
           activeLeagueWeek = data.lastCompletedWeek ?? data.currentWeek ?? 2;
           
           if (data.aliveFranchiseIds) {
@@ -206,7 +286,7 @@
       }
 
       // Week 17 Grand Championship Final 4: 3rd, 2nd, and 1st Place
-      const w17Data = winners[17] || {};
+      const w17Data = getFinalFinish(leagueData, activeLeagueWeek);
 
       // 1. 3rd Place Finalist
       const r3 = document.createElement('tr');
@@ -240,6 +320,8 @@
         <td><strong>${w17Data.first ? w17Data.first.score.toFixed(2) + ' pts' : '-'}</strong></td>
       `;
       tbody.appendChild(r1);
+
+      if (leagueData.franchises) renderPayouts(leagueData, activeLeagueWeek);
     }
 
     window.addEventListener('DOMContentLoaded', init);
