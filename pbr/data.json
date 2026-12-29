@@ -7743,8 +7743,8 @@
     "live": {
       "games_total": 16,
       "games_final": 15,
-      "games_in_progress": 0,
-      "updated": "2026-12-28T16:23:22.092Z"
+      "games_in_progress": 1,
+      "updated": "2026-12-29T01:15:58.511Z"
     },
     "divisions": {
       "00": {
@@ -7826,7 +7826,7 @@
               "13": 144.83,
               "14": 133.61,
               "15": 133.52,
-              "16": 78.26
+              "16": 78.29
             },
             "total": 411.96,
             "cumulative": {
