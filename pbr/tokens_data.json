@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-20T17:51:37.412Z",
+  "last_updated": "2026-12-30T17:51:43.446Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -459,10 +459,10 @@
       "name": "The Wild Cards",
       "start": 11,
       "trades": 18,
-      "waivers": 0,
+      "waivers": 2,
       "promotions": 0,
       "adjustments": 0,
-      "total": 29,
+      "total": 31,
       "by_period": {
         "Offseason": {
           "trades": 0,
@@ -490,7 +490,7 @@
         },
         "Post": {
           "trades": 6,
-          "waivers": 0,
+          "waivers": 2,
           "promotions": 0,
           "adjustments": 0
         }
@@ -2060,6 +2060,31 @@
     }
   ],
   "waivers": [
+    {
+      "id": "1798646400|0011|12140",
+      "timestamp": 1798646400,
+      "date": "2026-12-30",
+      "franchise": "0011",
+      "name": "The Wild Cards",
+      "player_id": "12140",
+      "player": "Jameis Winston (QB, NYG)",
+      "bid": 25,
+      "period": "Post",
+      "tokens": 1
+    },
+    {
+      "id": "1798646400|0011|15702",
+      "timestamp": 1798646400,
+      "date": "2026-12-30",
+      "franchise": "0011",
+      "name": "The Wild Cards",
+      "player_id": "15702",
+      "player": "Tanner McKee (QB, PHI)",
+      "dropped": "Eli Heidenreich (RB, PIT)",
+      "bid": 25,
+      "period": "Post",
+      "tokens": 1
+    },
     {
       "id": "1797436800|0009|17359",
       "timestamp": 1797436800,
