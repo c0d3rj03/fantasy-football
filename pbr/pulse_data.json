@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29T10:15:29.554Z",
+  "updated": "2026-12-30T10:15:43.667Z",
   "season": "2026",
   "through_week": 16,
   "rules": {
@@ -782,7 +782,7 @@
       "out_after": null,
       "last_pickup": 1788798432,
       "last_trade": 1797701817,
-      "last_move": 1797701846,
+      "last_move": 1798598351,
       "weeks": [
         {
           "week": 1,
