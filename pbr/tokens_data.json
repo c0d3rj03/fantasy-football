@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-30T17:51:43.446Z",
+  "last_updated": "2026-12-31T17:51:37.317Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -335,11 +335,11 @@
     "0008": {
       "name": "The Two Tones",
       "start": 11,
-      "trades": 22,
+      "trades": 24,
       "waivers": 2,
       "promotions": 0,
       "adjustments": 0,
-      "total": 35,
+      "total": 37,
       "by_period": {
         "Offseason": {
           "trades": 18,
@@ -366,7 +366,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 4,
+          "trades": 6,
           "waivers": 0,
           "promotions": 0,
           "adjustments": 0
@@ -376,11 +376,11 @@
     "0009": {
       "name": "Springfield Isotopes",
       "start": 20,
-      "trades": 22,
+      "trades": 24,
       "waivers": 3,
       "promotions": 0,
       "adjustments": 0,
-      "total": 45,
+      "total": 47,
       "by_period": {
         "Offseason": {
           "trades": 14,
@@ -407,7 +407,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 0,
+          "trades": 2,
           "waivers": 1,
           "promotions": 0,
           "adjustments": 0
@@ -539,6 +539,46 @@
     }
   },
   "trades": [
+    {
+      "id": "1798681631",
+      "date": "2026-12-30",
+      "period": "Post",
+      "ktc_month": "2026-12",
+      "sides": [
+        {
+          "franchise": "0008",
+          "name": "The Two Tones",
+          "assets": [
+            {
+              "code": "FP_0005_2027_3",
+              "name": "2027 3rd Round Pick (Peaky Fookin Blinders)",
+              "value": 2606
+            }
+          ],
+          "value": 2606
+        },
+        {
+          "franchise": "0009",
+          "name": "Springfield Isotopes",
+          "assets": [
+            {
+              "code": "16441",
+              "name": "Tommy DeVito (QB, NEP)",
+              "value": 722
+            },
+            {
+              "code": "FP_0009_2027_4",
+              "name": "2027 4th Round Pick (Springfield Isotopes)",
+              "value": 1906
+            }
+          ],
+          "value": 2628
+        }
+      ],
+      "total_value": 5234,
+      "tokens_each": 2,
+      "tokens_awarded": 2
+    },
     {
       "id": "1797720188",
       "date": "2026-12-19",
