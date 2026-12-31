@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29T11:46:12.885Z",
+  "updated": "2026-12-31T11:46:20.545Z",
   "season": "2026",
   "through_week": 16,
   "rules": {
@@ -2053,9 +2053,9 @@
       "trend": "steady",
       "out_after": 14,
       "out_note": "missed the playoffs",
-      "last_pickup": 1798045200,
+      "last_pickup": 1798650000,
       "last_trade": 1795514426,
-      "last_move": 1798045200,
+      "last_move": 1798650000,
       "weeks": [
         {
           "week": 1,
@@ -2186,7 +2186,13 @@
       ]
     }
   ],
-  "watch": null,
+  "watch": {
+    "week": 17,
+    "checked": "2026-12-31T11:46:20.545Z",
+    "injuries_checked": true,
+    "items": [],
+    "posted_on": null
+  },
   "injury_cache": {
     "1": {
       "15329": null,
