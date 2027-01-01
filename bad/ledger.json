@@ -22,8 +22,8 @@
  },
  "outlook": {
   "2026": {
-   "updated": "2026-12-21",
-   "stage": "Regular season over. Playoff field set (Weeks 15-17).",
+   "updated": "2027-01-01",
+   "stage": "Championship game is set for Week 17: Door Matts vs Damn Patriots.",
    "prizes": [
     {
      "award": "League Season Runner-Up",
@@ -71,8 +71,8 @@
     },
     {
      "award": "Dynasty Pot Award (champ 2 of last 3)",
-     "amount": null,
-     "note": "Only Walla Walla Winos can win it (2024 champ). If anyone else wins, the rest of the pool carries over to 2027."
+     "amount": 0,
+     "note": "Not won: neither finalist has a title in the last 2 seasons. The rest of the pool carries over to 2027."
     }
    ]
   }

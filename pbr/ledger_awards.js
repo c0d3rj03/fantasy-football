@@ -110,7 +110,7 @@
         if (t[season - 1] === champ.id || t[season - 2] === champ.id) {
           pending.push({ award: 'Empire Pot Award', amount: null, fid: champ.id, note: 'Champion has 2 titles in 3 seasons: the rest of the pool, paid last' });
         }
-      } else {
+      } else if (upper.teams.some(t => t.place == null && [titles(ledger)[season - 1], titles(ledger)[season - 2]].includes(t.id))) {
         pending.push({ award: 'Empire Pot Award', amount: null, note: 'Only if the champion also won one of the last 2 titles' });
       }
     } else {

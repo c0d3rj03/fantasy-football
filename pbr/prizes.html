@@ -33,7 +33,7 @@
           <p class="text-xs text-slate-400 font-semibold">2026 Season Prizes & Cash Ledger</p>
         </div>
       </div>
-      <nav class="flex gap-2">
+      <nav class="flex flex-wrap justify-center gap-2">
         <a href="index.html"
           class="px-4 py-2 text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5">
           <span>🏈</span> Results & Standings
@@ -178,6 +178,20 @@
 
     </div>
 
+    <!-- Total payouts by team -->
+    <details class="collapsible bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-6 shadow-xl" open>
+      <summary class="flex items-center justify-between gap-3 cursor-pointer select-none list-none">
+        <h2 class="text-lg font-black text-amber-400 flex items-center gap-2"><span>🧾</span> Total Cash Payouts by Team</h2>
+        <span class="chev text-slate-500 text-sm transition-transform">▼</span>
+      </summary>
+      <table class="w-full text-sm mt-4">
+        <thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-800">
+          <th class="py-2 pr-3">Team</th><th class="py-2 pr-3">Awards</th><th class="py-2 text-right">Total</th></tr></thead>
+        <tbody id="payout-table" class="divide-y divide-slate-800/70"></tbody>
+      </table>
+      <p id="payout-note" class="text-xs text-slate-500 mt-3"></p>
+    </details>
+
   </main>
 
   <script>
@@ -243,6 +257,7 @@
       renderQuarterlyGrid();
       renderPostseasonPayouts();
       renderDynasty();
+      renderPayouts();
     }
 
     function renderWeeklyGrid(weeklyWinners) {
@@ -385,13 +400,49 @@
       return n;
     }
 
-    // Pool and dynasty prizes from ledger.json. Pool left after the prizes earned so far,
-    // minus the fixed prizes still open, is what an Empire Pot winner would take.
-    function renderDynasty() {
+    // Every cash award of the season grouped by team, plus the ones nobody has won yet.
+    // Uses the booked ledger awards once they exist, before that the ones earned so far.
+    function renderPayouts() {
       if (!ledger || !earned) return;
       const y = ledger.current_season;
       const r2 = n => Math.round(n * 100) / 100;
       const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+      const booked = ledger.entries.filter(e => e.type === 'award' && e.season === y).map(e => ({ award: e.award, fid: e.fid, amount: -e.amount }));
+      const list = booked.length ? booked : earned.awards;
+      const pending = earned.pending.filter(p => !list.some(a => a.award.startsWith(p.award)));
+
+      const teams = {};
+      const undecided = { awards: [], total: 0 };
+      const add = (fid, award, amount) => {
+        const t = fid ? (teams[fid] ??= { fid, awards: [], total: 0 }) : undecided;
+        t.awards.push({ award, amount });
+        t.total = r2(t.total + amount);
+      };
+      list.forEach(a => add(a.fid, a.award, a.amount));
+      pending.filter(p => p.amount).forEach(p => add(p.fid, p.award, p.amount));
+      // Empire Pot (no fixed amount): whatever the pool has left after every other prize.
+      const sumAll = () => r2(Object.values(teams).reduce((a, t) => a + t.total, undecided.total));
+      const empire = pending.find(p => p.award === 'Empire Pot Award');
+      if (empire?.fid) add(empire.fid, empire.award, r2(seasonPool(y) - sumAll()));
+
+      const rows = Object.values(teams).sort((a, b) => b.total - a.total || teamName(a.fid).localeCompare(teamName(b.fid)));
+      const row = (name, t, cls) => `<tr class="align-top ${cls}"><td class="py-2 pr-3 font-bold">${name}</td>
+        <td class="py-2 pr-3"><ul class="max-w-md text-xs text-slate-400 space-y-0.5">${t.awards.map(a =>
+          `<li class="flex justify-between gap-3"><span>${a.award}</span><span>${money(a.amount)}</span></li>`).join('')}</ul></td>
+        <td class="py-2 text-right font-black whitespace-nowrap">${money(t.total)}</td></tr>`;
+      document.getElementById('payout-table').innerHTML =
+        rows.map(t => row(teamName(t.fid), t, 'text-slate-100')).join('') +
+        (undecided.awards.length ? row('Not decided yet', undecided, 'text-slate-400 italic') : '') +
+        row('Total', { awards: [], total: sumAll() }, 'text-emerald-400');
+      const left = r2(seasonPool(y) - sumAll());
+      document.getElementById('payout-note').textContent = left > 0
+        ? `The other ${money(left)} in the pool carries over to ${y + 1}${empire && !empire.fid ? ', unless the Empire Pot is won' : ''}. The MFL fee was already paid from the pool.`
+        : 'The MFL fee was already paid from the pool.';
+    }
+
+    // A season's pool before its prizes: carryover + dues - MFL fee.
+    function seasonPool(y) {
+      const r2 = n => Math.round(n * 100) / 100;
       let carry = 0, pool = 0;
       for (let s = 2021; s <= y; s++) {
         const es = ledger.entries.filter(e => e.season === s);
@@ -400,6 +451,17 @@
         pool = r2(carry + cash);
         carry = r2(pool + paid);
       }
+      return pool;
+    }
+
+    // Pool and dynasty prizes from ledger.json. Pool left after the prizes earned so far,
+    // minus the fixed prizes still open, is what an Empire Pot winner would take.
+    function renderDynasty() {
+      if (!ledger || !earned) return;
+      const y = ledger.current_season;
+      const r2 = n => Math.round(n * 100) / 100;
+      const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+      const pool = seasonPool(y);
       const used = earned.awards.reduce((a, e) => a + e.amount, 0);
       const open = earned.pending.filter(p => p.amount).reduce((a, p) => a + p.amount, 0);
       document.getElementById('pool-total').textContent = money(pool);
