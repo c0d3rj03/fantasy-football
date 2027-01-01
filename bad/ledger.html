@@ -54,6 +54,9 @@
     <!-- Season statement (laid out like the old 20xx Prizes tabs) -->
     <section id="statement" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl"></section>
 
+    <!-- Season prizes grouped by team -->
+    <section id="payouts" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl"></section>
+
     <!-- Tabs -->
     <section class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
       <div class="p-3 sm:px-5 flex flex-wrap gap-2 border-b border-slate-800" id="tabs">
@@ -296,6 +299,38 @@
         <p class="text-xs text-slate-500 mt-2">Consecutive playoff award: 2 straight years $50, 3 years $100, 4 or more $150. Updated ${esc(o.updated)}.</p>`;
     }
 
+    // Every cash prize of the season grouped by team. Booked prizes, or before that the
+    // outlook's: rows with no fid are not decided yet, $0 rows are left out.
+    function renderPayouts(y) {
+      const booked = seasonAwards(y);
+      const list = booked.length ? booked : ((S.ledger.outlook || {})[y]?.prizes || []);
+      const teams = {};
+      const undecided = { awards: [], total: 0 };
+      for (const a of list.filter(a => a.amount)) {
+        const t = a.fid ? (teams[a.fid] ??= { fid: a.fid, awards: [], total: 0 }) : undecided;
+        t.awards.push({ label: a.streak ? `${a.award} (${a.streak} yrs)` : a.award, amount: a.amount, note: a.note });
+        t.total = r2(t.total + a.amount);
+      }
+      const el = document.getElementById('payouts');
+      el.classList.toggle('hidden', !list.length);
+      if (!list.length) return;
+      const rows = Object.values(teams).sort((a, b) => b.total - a.total || teamName(a.fid, y).localeCompare(teamName(b.fid, y)));
+      const row = (name, t, cls) => `<tr class="align-top ${cls}"><td class="py-2 pr-3 font-bold">${name}</td>
+        <td class="py-2 pr-3"><ul class="max-w-md text-xs text-slate-400 space-y-0.5">${t.awards.map(a =>
+          `<li><div class="flex justify-between gap-3"><span>${esc(a.label)}</span><span class="num">${money(a.amount)}</span></div>${a.note ? `<div class="text-[11px] text-slate-500">${esc(a.note)}</div>` : ''}</li>`).join('')}</ul></td>
+        <td class="py-2 text-right num font-black whitespace-nowrap">${money(t.total)}</td></tr>`;
+      el.innerHTML = `
+        <h2 class="text-base font-black text-emerald-400 flex items-center gap-2 mb-1"><span>🏆</span> ${y} total cash payouts by team</h2>
+        <table class="w-full text-sm"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-800">
+          <th class="py-2 pr-3">Team</th><th class="py-2 pr-3">Awards</th><th class="py-2 text-right">Total</th></tr></thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${rows.map(t => row(esc(teamName(t.fid, y)), t, 'text-slate-100')).join('')}
+            ${undecided.awards.length ? row('Not decided yet', undecided, 'text-slate-400 italic') : ''}
+            ${row('Total', { awards: [], total: sum([...rows, undecided], t => t.total) }, 'text-emerald-400')}
+          </tbody></table>
+        <p class="text-xs text-slate-500 mt-2">Prizes won, before anything a team keeps toward its next dues.</p>`;
+    }
+
     // ---- Tabs
     function seasonTab(y) {
       const cols = fids().map(f => {
@@ -368,6 +403,7 @@
       const P = pools();
       renderYears();
       renderStatement(P[S.year]);
+      renderPayouts(S.year);
       renderTab();
     }
 
