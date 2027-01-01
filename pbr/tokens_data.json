@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2026-12-31T17:51:37.317Z",
+  "last_updated": "2027-01-01T17:51:42.230Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -48,11 +48,11 @@
     "0001": {
       "name": "Orcan Terror",
       "start": 15,
-      "trades": 32,
+      "trades": 36,
       "waivers": 11,
       "promotions": 0,
       "adjustments": 0,
-      "total": 58,
+      "total": 62,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -79,7 +79,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 12,
+          "trades": 16,
           "waivers": 3,
           "promotions": 0,
           "adjustments": 0
@@ -335,11 +335,11 @@
     "0008": {
       "name": "The Two Tones",
       "start": 11,
-      "trades": 24,
+      "trades": 28,
       "waivers": 2,
       "promotions": 0,
       "adjustments": 0,
-      "total": 37,
+      "total": 41,
       "by_period": {
         "Offseason": {
           "trades": 18,
@@ -366,7 +366,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 6,
+          "trades": 10,
           "waivers": 0,
           "promotions": 0,
           "adjustments": 0
@@ -539,6 +539,77 @@
     }
   },
   "trades": [
+    {
+      "id": "1798762350",
+      "date": "2026-12-31",
+      "period": "Post",
+      "ktc_month": "2026-12",
+      "comments": "Immediate change of heart.",
+      "sides": [
+        {
+          "franchise": "0001",
+          "name": "Orcan Terror",
+          "assets": [
+            {
+              "code": "FP_0008_2027_4",
+              "name": "2027 4th Round Pick (The Two Tones)",
+              "value": 1906
+            }
+          ],
+          "value": 1906
+        },
+        {
+          "franchise": "0008",
+          "name": "The Two Tones",
+          "assets": [
+            {
+              "code": "14086",
+              "name": "Justice Hill (RB, BAL)",
+              "value": 2206
+            }
+          ],
+          "value": 2206
+        }
+      ],
+      "total_value": 4112,
+      "tokens_each": 2,
+      "tokens_awarded": 2
+    },
+    {
+      "id": "1798761872",
+      "date": "2026-12-31",
+      "period": "Post",
+      "ktc_month": "2026-12",
+      "sides": [
+        {
+          "franchise": "0001",
+          "name": "Orcan Terror",
+          "assets": [
+            {
+              "code": "14086",
+              "name": "Justice Hill (RB, BAL)",
+              "value": 2206
+            }
+          ],
+          "value": 2206
+        },
+        {
+          "franchise": "0008",
+          "name": "The Two Tones",
+          "assets": [
+            {
+              "code": "FP_0008_2027_4",
+              "name": "2027 4th Round Pick (The Two Tones)",
+              "value": 1906
+            }
+          ],
+          "value": 1906
+        }
+      ],
+      "total_value": 4112,
+      "tokens_each": 2,
+      "tokens_awarded": 2
+    },
     {
       "id": "1798681631",
       "date": "2026-12-30",
@@ -2807,7 +2878,8 @@
     "2026-09",
     "2026-10",
     "2026-11",
-    "2026-12"
+    "2026-12",
+    "2027-01"
   ],
   "warnings": []
 }
