@@ -1,7 +1,7 @@
 {
   "version": 2,
   "season": "2026",
-  "last_updated": "2027-01-01T17:51:42.230Z",
+  "last_updated": "2027-01-02T08:25:02.423Z",
   "rules": {
     "waiver_min_bid": 25,
     "waiver_quarter_cap": 5,
@@ -48,11 +48,11 @@
     "0001": {
       "name": "Orcan Terror",
       "start": 15,
-      "trades": 36,
+      "trades": 38,
       "waivers": 11,
       "promotions": 0,
       "adjustments": 0,
-      "total": 62,
+      "total": 64,
       "by_period": {
         "Offseason": {
           "trades": 12,
@@ -79,7 +79,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 16,
+          "trades": 18,
           "waivers": 3,
           "promotions": 0,
           "adjustments": 0
@@ -335,11 +335,11 @@
     "0008": {
       "name": "The Two Tones",
       "start": 11,
-      "trades": 28,
+      "trades": 30,
       "waivers": 2,
       "promotions": 0,
       "adjustments": 0,
-      "total": 41,
+      "total": 43,
       "by_period": {
         "Offseason": {
           "trades": 18,
@@ -366,7 +366,7 @@
           "adjustments": 0
         },
         "Post": {
-          "trades": 10,
+          "trades": 12,
           "waivers": 0,
           "promotions": 0,
           "adjustments": 0
@@ -540,6 +540,57 @@
   },
   "trades": [
     {
+      "id": "1798841331",
+      "date": "2027-01-01",
+      "period": "Post",
+      "ktc_month": "2027-01",
+      "comments": "Orcan gets the higher of the 2027 Springfield-Norsemen firsts. A separate trade to swap picks will happen if Norsemen's pick is higher than Springfield.",
+      "sides": [
+        {
+          "franchise": "0001",
+          "name": "Orcan Terror",
+          "assets": [
+            {
+              "code": "9431",
+              "name": "Matthew Stafford (QB, LAR)",
+              "value": 2912
+            },
+            {
+              "code": "11244",
+              "name": "Travis Kelce (TE, KCC)",
+              "value": 3097
+            },
+            {
+              "code": "FP_0007_2027_1",
+              "name": "2027 1st Round Pick (Norsemen)",
+              "value": 5619
+            }
+          ],
+          "value": 11628
+        },
+        {
+          "franchise": "0008",
+          "name": "The Two Tones",
+          "assets": [
+            {
+              "code": "FP_0009_2027_1",
+              "name": "2027 1st Round Pick (Springfield Isotopes)",
+              "value": 5619
+            },
+            {
+              "code": "FP_0008_2028_3",
+              "name": "2028 3rd Round Pick (The Two Tones)",
+              "value": 2458
+            }
+          ],
+          "value": 8077
+        }
+      ],
+      "total_value": 19705,
+      "tokens_each": 6,
+      "tokens_awarded": 6
+    },
+    {
       "id": "1798762350",
       "date": "2026-12-31",
       "period": "Post",
@@ -573,7 +624,9 @@
       ],
       "total_value": 4112,
       "tokens_each": 2,
-      "tokens_awarded": 2
+      "tokens_awarded": 0,
+      "voided": true,
+      "void_reason": "Reversal of the Justice Hill for The Two Tones 2027 4th trade; both trades voided by the commissioner 1/2/2027"
     },
     {
       "id": "1798761872",
@@ -608,7 +661,9 @@
       ],
       "total_value": 4112,
       "tokens_each": 2,
-      "tokens_awarded": 2
+      "tokens_awarded": 0,
+      "voided": true,
+      "void_reason": "Justice Hill for The Two Tones 2027 4th, reversed 8 minutes later (change of heart); both trades voided by the commissioner 1/2/2027"
     },
     {
       "id": "1798681631",
