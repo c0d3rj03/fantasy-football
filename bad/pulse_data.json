@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31T11:46:20.545Z",
+  "updated": "2027-01-02T11:46:22.902Z",
   "season": "2026",
   "through_week": 16,
   "rules": {
@@ -366,9 +366,9 @@
       "level_label": "Bruised",
       "trend": "worsening",
       "out_after": null,
-      "last_pickup": 1795134769,
+      "last_pickup": 1798848361,
       "last_trade": 1788142777,
-      "last_move": 1795134769,
+      "last_move": 1798848361,
       "weeks": [
         {
           "week": 1,
@@ -2053,9 +2053,9 @@
       "trend": "steady",
       "out_after": 14,
       "out_note": "missed the playoffs",
-      "last_pickup": 1798650000,
+      "last_pickup": 1798829416,
       "last_trade": 1795514426,
-      "last_move": 1798650000,
+      "last_move": 1798829416,
       "weeks": [
         {
           "week": 1,
@@ -2188,7 +2188,7 @@
   ],
   "watch": {
     "week": 17,
-    "checked": "2026-12-31T11:46:20.545Z",
+    "checked": "2027-01-02T11:46:22.902Z",
     "injuries_checked": true,
     "items": [],
     "posted_on": null
